@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace VesperTwilightCourier
@@ -21,6 +22,7 @@ namespace VesperTwilightCourier
         public GameObject hudPanel;
         public GameObject pausePanel;
         public GameObject settingsPanel;
+        public GameObject levelSelectPanel;
         public GameObject winPanel;
         public GameObject gameOverPanel;
 
@@ -82,7 +84,13 @@ namespace VesperTwilightCourier
         public Text settingsMuteButtonText;
 
         [Header("Win Screen Stats")]
+        public Text winTitleText;
         public Text winSummaryText;
+        public Button winContinueButton;
+
+        [Header("Level Select")]
+        public Button[] levelButtons;
+        public Text[] levelLabels;
 
         [Header("Menu & HUD Buttons")]
         public Button startRunButton;
@@ -153,6 +161,9 @@ namespace VesperTwilightCourier
             RegisterAudioListeners();
             RegisterButtonListeners();
             SyncAudioControls();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (titleQuitButton != null) titleQuitButton.gameObject.SetActive(false);
+#endif
             if (bannerContainer != null && bannerRoutine == null)
             {
                 bannerContainer.SetActive(false);
@@ -242,7 +253,7 @@ namespace VesperTwilightCourier
 
             BindButton(ref startRunButton, "StartRunButton", allButtons, () =>
             {
-                if (GameManager.Instance != null) GameManager.Instance.BeginDeliveryFromTitle();
+                if (GameManager.Instance != null) GameManager.Instance.ShowLevelSelect();
             });
             BindButton(ref titleStoryButton, "TitleStoryButton", allButtons, () =>
             {
@@ -306,7 +317,7 @@ namespace VesperTwilightCourier
             });
             BindButton(ref winMenuButton, "WinMenuButton", allButtons, () =>
             {
-                if (GameManager.Instance != null) GameManager.Instance.ReturnToTitle();
+                if (GameManager.Instance != null) GameManager.Instance.ReturnToLevelSelect();
             });
             BindButton(ref retryCheckpointButton, "RetryCheckpointButton", allButtons, () =>
             {
@@ -362,6 +373,7 @@ namespace VesperTwilightCourier
             if (hudPanel != null) hudPanel.SetActive(state == GameState.Playing);
             if (pausePanel != null) pausePanel.SetActive(state == GameState.Paused);
             if (settingsPanel != null) settingsPanel.SetActive(state == GameState.Settings);
+            if (levelSelectPanel != null) levelSelectPanel.SetActive(state == GameState.LevelSelect);
             if (winPanel != null) winPanel.SetActive(state == GameState.Victory);
             if (gameOverPanel != null) gameOverPanel.SetActive(state == GameState.GameOver);
 
@@ -373,6 +385,7 @@ namespace VesperTwilightCourier
                 GameState.Tutorial => tutorialPanel,
                 GameState.Paused => pausePanel,
                 GameState.Settings => settingsPanel,
+                GameState.LevelSelect => levelSelectPanel,
                 GameState.Victory => winPanel,
                 GameState.GameOver => gameOverPanel,
                 _ => null
@@ -395,6 +408,41 @@ namespace VesperTwilightCourier
                     panelAnimRoutine = StartCoroutine(AnimateModalInRoutine(cg, modalChild));
                 }
             }
+        }
+
+        public void ShowLevelSelect()
+        {
+            int completed = Campaign.CompletedLevels;
+            for (int level = 0; level < levelButtons.Length; level++)
+            {
+                bool canEnter = Campaign.CanEnter(level);
+                levelButtons[level].interactable = canEnter;
+                string status = level < completed ? "COMPLETE" : canEnter ? "UNLOCKED" : "LOCKED";
+                levelLabels[level].text = $"{level + 1}  ·  {Campaign.Title(level).ToUpperInvariant()}   /   {status}";
+            }
+            ShowOnlyPanel(GameState.LevelSelect);
+            if (EventSystem.current != null && levelButtons.Length > 0)
+            {
+                int recommended = Mathf.Min(completed, levelButtons.Length - 1);
+                if (!levelButtons[recommended].interactable) recommended = 0;
+                EventSystem.current.SetSelectedGameObject(levelButtons[recommended].gameObject);
+            }
+        }
+
+        public void ShowVictory(int level, int shards, int total, float seconds, int deaths)
+        {
+            bool isFinale = level < 0 || level == Campaign.LevelCount - 1;
+            if (winTitleText != null)
+            {
+                winTitleText.text = isFinale ? "DAWN RESTORED" :
+                    level == 0 ? "FIRST BEACON LIT" : "ARCHIVE RECLAIMED";
+            }
+            if (winContinueButton != null)
+            {
+                winContinueButton.gameObject.SetActive(!isFinale && Campaign.CanEnter(level + 1));
+            }
+            PopulateWinStats(shards, total, seconds, deaths);
+            ShowOnlyPanel(GameState.Victory);
         }
 
         private IEnumerator AnimateModalInRoutine(CanvasGroup cg, Transform modalChild)
@@ -784,9 +832,10 @@ namespace VesperTwilightCourier
 
             int mins = Mathf.FloorToInt(elapsedSeconds / 60f);
             int secs = Mathf.FloorToInt(elapsedSeconds % 60f);
-            string rank = (collectedShards >= 36 && deaths == 0)
+            float shardRatio = totalShards > 0 ? (float)collectedShards / totalShards : 0f;
+            string rank = (shardRatio >= 0.8f && deaths == 0)
                 ? "RANK S · TWILIGHT LEGEND"
-                : collectedShards >= 24
+                : shardRatio >= (24f / 45f)
                     ? "RANK A · SANCTUM VANGUARD"
                     : "RANK B · SHADOW COURIER";
 

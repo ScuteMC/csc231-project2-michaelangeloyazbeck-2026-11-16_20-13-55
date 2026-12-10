@@ -1,6 +1,22 @@
-# Vesper: Twilight Courier (CSC 231 Project 2 — Platformer MVP)
+# Vesper: Twilight Courier · CSC 231 Project 3
 
-A 2D Gothic action-platformer built in **Unity 6000.5.1f1** (URP 2D, Unity Input System, uGUI) for **CSC 231 Project 2: Platformer MVP (Level 1)**.
+A 2D Gothic action-platformer for **Unity 6000.5.1f1** (URP 2D, Unity Input System, uGUI). Project 3 expands the original Project 2 level into a three-level campaign.
+
+## Campaign
+
+| Level | Route |
+| :--- | :--- |
+| **1 · Noctis Reach** | Cross the original six rooftop districts, face Malakor, and light the first beacon. The opening Courtyard now shows the core controls as you enter. |
+| **2 · Floodgate Archive** | Ride the intake and sump shuttles, cross the flooded stacks, and shoot Storm-Lightning relays to open the floodgates. Recharging wisps keep the route recoverable if you spend your ammunition. |
+| **3 · Eclipse Crown** | Glide with tailwinds across broken spires and work through the Aerie headwind. In the finale, shoot the relays to open the gates and power two long wind crossings to the final beacon. |
+
+Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Play** button opens level select. The campaign saves each level completion automatically and unlocks the next route. The pause menu has settings, resume, restart, level select, and quit. The Windows build and demonstration linked below are from Project 2.
+
+### Code walkthrough
+
+- `Campaign.cs` tracks the highest consecutive completion in Unity's `PlayerPrefs`. `GameManager.cs` records it when a beacon is reached and controls selection, replay, and continue. `UIManager.cs` reads the same save to mark each route locked, unlocked, or complete.
+- `PlayerLightningBolt.cs` detects a relay using the existing swept projectile collision. `StormRelay.cs` opens its linked gate once and can turn on a wind corridor. `PlayerController.cs` reads `GlideCurrent.cs` volumes and applies their horizontal drift and slower descent while gliding.
+- `CampaignBuilder.cs` lays out the two new scenes from individually placed platform spans, checkpoints, hazards, and wind volumes. **Vesper → Build Campaign Scenes** rebuilds those routes and updates the campaign menus. Codex assisted with the Project 3 route design, implementation, and verification.
 
 ---
 

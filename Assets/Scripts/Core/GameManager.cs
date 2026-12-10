@@ -16,7 +16,8 @@ namespace VesperTwilightCourier
         Paused,
         GameOver,
         Victory,
-        Settings
+        Settings,
+        LevelSelect
     }
 
     /// <summary>
@@ -27,7 +28,9 @@ namespace VesperTwilightCourier
     {
         public static GameManager Instance { get; private set; }
 
-        private static bool skipTitleOnNextLoad;
+        private enum SceneEntry { Title, LevelSelect, Play }
+
+        private static SceneEntry nextSceneEntry;
         private static bool hasSeenStoryIntroThisSession;
 
         [Header("Player References")]
@@ -48,10 +51,12 @@ namespace VesperTwilightCourier
         public FinalBossAI finalBoss;
 
         private bool subScreenOpenedFromPause;
+        private bool changingScene;
         private int checkpointLightningSnapshot = 3;
 
         public GameState CurrentState { get; private set; } = GameState.Title;
         public bool IsPlaying => CurrentState == GameState.Playing;
+        public int CurrentLevel => Campaign.FindLevel(SceneManager.GetActiveScene().name);
         public int CollectedShards { get; private set; }
         public int CurrentLives { get; private set; } = 3;
         public int LightningAmmo { get; private set; } = 3;
@@ -104,14 +109,19 @@ namespace VesperTwilightCourier
                 UIManager.Instance.UpdateShards(CollectedShards, totalShards);
             }
 
-            if (skipTitleOnNextLoad)
+            SceneEntry entry = nextSceneEntry;
+            nextSceneEntry = SceneEntry.Title;
+            switch (entry)
             {
-                skipTitleOnNextLoad = false;
-                StartGame();
-            }
-            else
-            {
-                ShowTitleScreen();
+                case SceneEntry.Play:
+                    StartGame();
+                    break;
+                case SceneEntry.LevelSelect:
+                    ShowLevelSelect();
+                    break;
+                default:
+                    ShowTitleScreen();
+                    break;
             }
         }
 
@@ -161,7 +171,7 @@ namespace VesperTwilightCourier
 
             if (CurrentState == GameState.Title && confirmPressed)
             {
-                BeginDeliveryFromTitle();
+                ShowLevelSelect();
                 return;
             }
 
@@ -189,7 +199,8 @@ namespace VesperTwilightCourier
 
             if (pausePressed && (CurrentState == GameState.Lore ||
                                  CurrentState == GameState.Tutorial ||
-                                 CurrentState == GameState.Settings))
+                                 CurrentState == GameState.Settings ||
+                                 CurrentState == GameState.LevelSelect))
             {
                 CloseSubScreen();
                 return;
@@ -206,7 +217,10 @@ namespace VesperTwilightCourier
 
             if (CurrentState == GameState.Victory && confirmPressed)
             {
-                RestartLevel();
+                if (CurrentLevel >= 0 && Campaign.CanEnter(CurrentLevel + 1))
+                    ContinueCampaign();
+                else
+                    RestartLevel();
                 return;
             }
 
@@ -247,6 +261,41 @@ namespace VesperTwilightCourier
             else
             {
                 StartGame();
+            }
+        }
+
+        public void ShowLevelSelect()
+        {
+            if (UIManager.Instance == null || UIManager.Instance.levelSelectPanel == null)
+            {
+                BeginDeliveryFromTitle();
+                return;
+            }
+
+            subScreenOpenedFromPause = false;
+            CurrentState = GameState.LevelSelect;
+            Time.timeScale = 0f;
+            UIManager.Instance.ShowLevelSelect();
+        }
+
+        public void EnterLevel(int level)
+        {
+            if (!Campaign.CanEnter(level)) return;
+
+            if (level == 0 && level == CurrentLevel && CurrentState == GameState.LevelSelect)
+            {
+                BeginDeliveryFromTitle();
+                return;
+            }
+
+            ChangeScene(Campaign.SceneName(level), SceneEntry.Play);
+        }
+
+        public void ContinueCampaign()
+        {
+            if (CurrentState == GameState.Victory && CurrentLevel >= 0)
+            {
+                EnterLevel(CurrentLevel + 1);
             }
         }
 
@@ -334,7 +383,8 @@ namespace VesperTwilightCourier
                 UIManager.Instance.UpdateLives(CurrentLives, maxLives);
                 UIManager.Instance.UpdateLightningAmmo(LightningAmmo, CollectedShards, totalShards);
                 UIManager.Instance.UpdateSanctumProgress(0f);
-                UIManager.Instance.UpdateObjective("I · COURTYARDS", string.Empty);
+                UIManager.Instance.UpdateObjective(CurrentLevel > 0 ? Campaign.Title(CurrentLevel).ToUpperInvariant() :
+                    "I · COURTYARDS", string.Empty);
                 UIManager.Instance.UpdateBossHud(false, 0, 220, 0, 3, 1, string.Empty);
                 if (playerHealth != null)
                 {
@@ -537,26 +587,38 @@ namespace VesperTwilightCourier
 
         public void RestartLevel()
         {
-            skipTitleOnNextLoad = true;
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            ChangeScene(SceneManager.GetActiveScene().name, SceneEntry.Play);
         }
 
         public void ReturnToTitle()
         {
-            skipTitleOnNextLoad = false;
+            ChangeScene(Campaign.SceneName(0), SceneEntry.Title);
+        }
+
+        public void ReturnToLevelSelect()
+        {
+            ChangeScene(Campaign.SceneName(0), SceneEntry.LevelSelect);
+        }
+
+        private void ChangeScene(string scene, SceneEntry entry)
+        {
+            if (changingScene) return;
+
+            changingScene = true;
+            nextSceneEntry = entry;
             Time.timeScale = 1f;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(scene);
         }
 
         public void CompleteLevel()
         {
-            if (CurrentState == GameState.Victory)
+            if (!IsPlaying)
             {
                 return;
             }
 
             CurrentState = GameState.Victory;
+            Campaign.RecordCompletion(CurrentLevel);
             Time.timeScale = 1f;
 
             if (playerController != null)
@@ -566,8 +628,7 @@ namespace VesperTwilightCourier
 
             if (UIManager.Instance != null)
             {
-                UIManager.Instance.PopulateWinStats(CollectedShards, totalShards, ElapsedTime, DeathsCount);
-                UIManager.Instance.ShowOnlyPanel(GameState.Victory);
+                UIManager.Instance.ShowVictory(CurrentLevel, CollectedShards, totalShards, ElapsedTime, DeathsCount);
             }
         }
 
@@ -575,6 +636,8 @@ namespace VesperTwilightCourier
         {
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
+#elif UNITY_WEBGL
+            ReturnToTitle();
 #else
             Application.Quit();
 #endif

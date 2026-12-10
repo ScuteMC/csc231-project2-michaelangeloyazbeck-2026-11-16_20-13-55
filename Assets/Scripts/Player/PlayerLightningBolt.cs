@@ -136,6 +136,15 @@ namespace VesperTwilightCourier
                 return false;
             }
 
+            StormRelay relay = other.GetComponentInParent<StormRelay>();
+            if (relay != null && relay.TryCharge())
+            {
+                consumed = true;
+                SpawnImpactFlash(transform.position, new Color(0.62f, 1f, 0.84f));
+                Destroy(gameObject);
+                return true;
+            }
+
             FinalBossAI boss = other.GetComponentInParent<FinalBossAI>();
             if (boss != null)
             {

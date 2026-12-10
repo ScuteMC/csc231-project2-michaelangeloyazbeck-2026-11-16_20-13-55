@@ -16,7 +16,7 @@ using UnityEngine.InputSystem.UI;
 #endif
 using VesperTwilightCourier;
 
-public static class LevelBuilder
+public static partial class LevelBuilder
 {
     private const string ScenePath = "Assets/Scenes/SampleScene.unity";
     private const string AnimatorPath = "Assets/Animations/VesperAnimator.controller";
@@ -106,28 +106,32 @@ public static class LevelBuilder
         {
             if (!buildScene.enabled) continue;
 
-            Scene scene = EditorSceneManager.OpenScene(buildScene.path, OpenSceneMode.Single);
-            GameManager game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
-            Camera camera = Camera.main;
-            if (game == null || camera == null)
-            {
-                throw new InvalidOperationException($"Missing game manager or main camera in {buildScene.path}.");
-            }
-
-            foreach (GameObject root in scene.GetRootGameObjects())
-            {
-                if (root.GetComponent<UIManager>() != null || root.GetComponent<EventSystem>() != null)
-                {
-                    UnityEngine.Object.DestroyImmediate(root);
-                }
-            }
-            BuildUiCanvas(assets, game, camera);
-            if (!EditorSceneManager.SaveScene(scene))
-            {
-                throw new IOException($"Could not save {buildScene.path}.");
-            }
-            Debug.Log($"Rebuilt menus and HUD in {buildScene.path}.");
+            RebuildMenus(assets, EditorSceneManager.OpenScene(buildScene.path, OpenSceneMode.Single));
         }
+    }
+
+    private static void RebuildMenus(BuiltAssets assets, Scene scene)
+    {
+        GameManager game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+        Camera camera = Camera.main;
+        if (game == null || camera == null)
+        {
+            throw new InvalidOperationException($"Missing game manager or main camera in {scene.path}.");
+        }
+
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            if (root.GetComponent<UIManager>() != null || root.GetComponent<EventSystem>() != null)
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+        BuildUiCanvas(assets, game, camera);
+        if (!EditorSceneManager.SaveScene(scene))
+        {
+            throw new IOException($"Could not save {scene.path}.");
+        }
+        Debug.Log($"Rebuilt menus and HUD in {scene.path}.");
     }
 
     private static void EnsureDirectories()
@@ -429,11 +433,6 @@ public static class LevelBuilder
             LoadSprite($"{UiFolder}/UI_StoryCard_3.png")
         };
 
-        if (!createGameplayAssets)
-        {
-            return a;
-        }
-
         a.bgmClip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/bgm_twilight_rooftops.wav");
         a.jumpClip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/sfx_jump.wav");
         a.landClip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/sfx_land.wav");
@@ -454,6 +453,22 @@ public static class LevelBuilder
 
         // Particle Material using soft radial texture + Sprites/Default (unlit & transparent in URP 2D)
         string matPath = $"{ArtFolder}/VFX_ParticleMat.mat";
+        string physMatPath = $"{SettingsFolder}/PlayerFrictionless.physicsMaterial2D";
+        if (!createGameplayAssets)
+        {
+            a.particleMaterial = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            a.frictionlessMaterial = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(physMatPath);
+            a.vesperAnimator = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(AnimatorPath);
+            a.gargoyleAnimator = LoadController("GargoyleAnimator");
+            a.casterAnimator = LoadController("CasterAnimator");
+            a.sentinelAnimator = LoadController("SentinelAnimator");
+            a.shardAnimator = LoadController("ShardAnimator");
+            a.checkpointAnimator = LoadController("CheckpointAnimator");
+            a.goalBeaconAnimator = LoadController("GoalBeaconAnimator");
+            a.waterAnimator = LoadController("WaterCanalAnimator");
+            return a;
+        }
+
         Material pMat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
         if (pMat == null)
         {
@@ -466,7 +481,6 @@ public static class LevelBuilder
         a.particleMaterial = pMat;
 
         // Zero-friction PhysicsMaterial2D for smooth rooftop edge contact
-        string physMatPath = $"{SettingsFolder}/PlayerFrictionless.physicsMaterial2D";
         PhysicsMaterial2D physMat = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(physMatPath);
         if (physMat == null)
         {
@@ -491,6 +505,9 @@ public static class LevelBuilder
         AssetDatabase.SaveAssets();
         return a;
     }
+
+    private static RuntimeAnimatorController LoadController(string name) =>
+        AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{AnimationFolder}/{name}.controller");
 
     private static Sprite[] LoadSpriteSequence(string prefix, int count)
     {
@@ -782,9 +799,13 @@ public static class LevelBuilder
         return clip;
     }
 
-    private static void BuildLevelOneScene(BuiltAssets a)
+    private static void BuildLevelOneScene(BuiltAssets a) => BuildCampaignScene(a, 0);
+
+    private static void BuildCampaignScene(BuiltAssets a, int level)
     {
-        Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        string path = CampaignScenePath(level);
+        Scene scene = level == 0 ? EditorSceneManager.OpenScene(path, OpenSceneMode.Single)
+            : EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
         // Clear all existing objects except keep reusable references or rebuild cleanly
         GameObject[] existingRoots = scene.GetRootGameObjects();
@@ -813,12 +834,12 @@ public static class LevelBuilder
         camGo.AddComponent<AudioListener>();
         camGo.AddComponent<UniversalAdditionalCameraData>();
         CameraController camController = camGo.AddComponent<CameraController>();
-        camController.maxX = 488f;
+        camController.maxX = level == 0 ? 488f : level == 1 ? 435f : 468f;
 
         CreateAmbientParticles(camGo.transform, a.particleMaterial);
 
         // 3. Parallax Background Layers
-        CreateParallaxRig(a);
+        CreateParallaxRig(a, level);
 
         // 4. AudioManager & GameManager
         GameObject audioGo = new GameObject("AudioManager");
@@ -853,22 +874,39 @@ public static class LevelBuilder
         camController.target = playerGo.transform;
 
         // 6. Level Geometry, Hazards, Enemies, Updrafts, Collectibles, Checkpoints, Goal
-        BuildLevelGeometryAndProps(a);
-        gm.levelGoalX = 490.5f;
-        gm.finalBoss = UnityEngine.Object.FindFirstObjectByType<FinalBossAI>();
+        if (level == 0)
+        {
+            BuildLevelGeometryAndProps(a);
+            gm.levelGoalX = 490.5f;
+            gm.finalBoss = UnityEngine.Object.FindFirstObjectByType<FinalBossAI>();
+        }
+        else
+        {
+            gm.levelGoalX = level == 1 ? 432f : 464f;
+            GameObject route = new GameObject(Campaign.SceneName(level));
+            if (level == 1)
+            {
+                cam.backgroundColor = new Color(0.035f, 0.10f, 0.13f);
+                BuildFloodgateArchive(a, route.transform, gm.levelGoalX);
+            }
+            else
+            {
+                cam.backgroundColor = new Color(0.13f, 0.06f, 0.16f);
+                BuildEclipseCrown(a, route.transform, gm.levelGoalX);
+            }
+            gm.totalShards = UnityEngine.Object.FindObjectsByType<CollectibleShard>(FindObjectsSortMode.None).Length;
+        }
 
         // 7. Complete UI Canvas (Title, HUD, Pause, Win, Game Over) + EventSystem
         BuildUiCanvas(a, gm, cam);
 
         EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene, ScenePath);
-
-        EditorBuildSettings.scenes = new[]
+        if (!EditorSceneManager.SaveScene(scene, path))
         {
-            new EditorBuildSettingsScene(ScenePath, true)
-        };
-
-        Debug.Log("[LevelBuilder] Saved SampleScene.unity and registered in EditorBuildSettings.");
+            throw new IOException($"Could not save {path}.");
+        }
+        RefreshCampaignBuildSettings();
+        Debug.Log($"[LevelBuilder] Saved {path} and registered it in EditorBuildSettings.");
     }
 
     private static void CreateAmbientParticles(Transform parent, Material particleMat)
@@ -913,13 +951,15 @@ public static class LevelBuilder
         ConfigureParticleFade(ps, 0.76f, true);
     }
 
-    private static void CreateParallaxRig(BuiltAssets a)
+    private static void CreateParallaxRig(BuiltAssets a, int level)
     {
         GameObject bgRoot = new GameObject("ParallaxBackgrounds");
 
-        CreateParallaxLayer("BG_FarSky", a.bgFarSky, bgRoot.transform, 0.86f, 0.72f, 1.0f, -30, 2.25f, new Color(1f, 1f, 1f, 1f));
-        CreateParallaxLayer("BG_MidCity", a.bgMidCity, bgRoot.transform, 0.58f, 0.48f, 3.2f, -20, 1.65f, new Color(0.92f, 0.92f, 1f, 0.96f));
-        CreateParallaxLayer("BG_NearSilhouettes", a.bgNearSilhouettes, bgRoot.transform, 0.32f, 0.28f, 1.4f, -10, 1.45f, new Color(0.95f, 0.94f, 1f, 0.98f));
+        Color tint = level == 1 ? new Color(0.65f, 1f, 0.91f) :
+            level == 2 ? new Color(1f, 0.70f, 0.86f) : Color.white;
+        CreateParallaxLayer("BG_FarSky", a.bgFarSky, bgRoot.transform, 0.86f, 0.72f, 1.0f, -30, 2.25f, tint);
+        CreateParallaxLayer("BG_MidCity", a.bgMidCity, bgRoot.transform, 0.58f, 0.48f, 3.2f, -20, 1.65f, tint * new Color(0.92f, 0.92f, 1f, 0.96f));
+        CreateParallaxLayer("BG_NearSilhouettes", a.bgNearSilhouettes, bgRoot.transform, 0.32f, 0.28f, 1.4f, -10, 1.45f, tint * new Color(0.95f, 0.94f, 1f, 0.98f));
     }
 
     private static void CreateParallaxLayer(
@@ -1074,7 +1114,7 @@ public static class LevelBuilder
         CreateStreetLamp("Lamp_1D", new Vector2(49.0f, 1.2f), a, levelRoot.transform);
 
         CreateTutorialTrigger("Tut_1_Controls", new Vector2(3.5f, 1.5f), new Vector2(4f, 4f),
-            string.Empty,
+            CourtyardControls,
             "I · COURTYARDS", string.Empty,
             levelRoot.transform);
         CreateSentinel("Sentinel_0_Courtyard", new Vector2(18.5f, 2.25f), -2.2f, 2.2f, 2.6f, a, levelRoot.transform);
@@ -2868,7 +2908,7 @@ public static class LevelBuilder
         Button startBtn = CreateOrnateButton("StartRunButton", titlePanel.transform, a.uiBtnPrimary, uiFont,
             "PLAY", new Vector2(0f, -80f), new Vector2(276f, 52f), 20, Color.white);
         uiMgr.startRunButton = startBtn;
-        UnityEventTools.AddPersistentListener(startBtn.onClick, gm.BeginDeliveryFromTitle);
+        UnityEventTools.AddPersistentListener(startBtn.onClick, gm.ShowLevelSelect);
 
         Button titleStoryBtn = CreateOrnateButton("TitleStoryButton", titlePanel.transform, a.uiBtnSecondary, uiFont,
             "STORY", new Vector2(0f, -136f), new Vector2(246f, 44f), 17, goldTrim);
@@ -2888,6 +2928,31 @@ public static class LevelBuilder
             "QUIT", new Vector2(68f, -242f), new Vector2(126f, 42f), 15, warmWhite);
         uiMgr.titleQuitButton = titleQuitBtn;
         UnityEventTools.AddPersistentListener(titleQuitBtn.onClick, gm.QuitGame);
+
+        GameObject levelSelect = CreateFullScreenPanel("LevelSelectPanel", canvasGo.transform, a.uiWhiteSprite,
+            new Color(0.03f, 0.04f, 0.11f, 0.82f));
+        uiMgr.levelSelectPanel = levelSelect;
+        GameObject levelModal = CreateOrnatePanel("LevelSelectModal", levelSelect.transform, a.uiPanelOrnate,
+            Vector2.zero, new Vector2(650f, 430f));
+        Vector2 menuCenter = new Vector2(0.5f, 0.5f);
+        CreateText("LevelSelectTitle", levelModal.transform, uiFont, "CHOOSE A LEVEL", 32, FontStyle.Bold,
+            goldTrim, TextAnchor.MiddleCenter, menuCenter, new Vector2(0f, 151f), new Vector2(560f, 44f));
+        CreateUiImage("LevelSelectDivider", levelModal.transform, a.uiDivider, menuCenter,
+            new Vector2(0f, 118f), new Vector2(420f, 16f));
+        uiMgr.levelButtons = new Button[Campaign.LevelCount];
+        uiMgr.levelLabels = new Text[Campaign.LevelCount];
+        for (int level = 0; level < Campaign.LevelCount; level++)
+        {
+            Button option = CreateOrnateButton("CampaignLevel" + (level + 1), levelModal.transform, a.uiBtnSecondary,
+                uiFont, Campaign.Title(level), new Vector2(0f, 68f - 57f * level),
+                new Vector2(470f, 48f), 17, warmWhite);
+            UnityEventTools.AddIntPersistentListener(option.onClick, gm.EnterLevel, level);
+            uiMgr.levelButtons[level] = option;
+            uiMgr.levelLabels[level] = option.GetComponentInChildren<Text>();
+        }
+        Button levelsBack = CreateOrnateButton("LevelSelectBack", levelModal.transform, a.uiBtnSecondary, uiFont,
+            "BACK", new Vector2(0f, -135f), new Vector2(220f, 42f), 17, warmWhite);
+        UnityEventTools.AddPersistentListener(levelsBack.onClick, gm.CloseSubScreen);
 
         // ============================================================
         // 2. INTERACTIVE 3-CARD STORY INTRO PROLOGUE PANEL
@@ -3350,9 +3415,9 @@ public static class LevelBuilder
         UnityEventTools.AddPersistentListener(pauseRestartBtn.onClick, gm.RestartLevel);
 
         Button pauseTitleBtn = CreateOrnateButton("PauseTitleButton", pauseModal.transform, a.uiBtnSecondary, uiFont,
-            "MENU", new Vector2(0f, -104f), new Vector2(260f, 42f), 17, warmWhite);
+            "LEVEL SELECT", new Vector2(0f, -104f), new Vector2(260f, 42f), 17, warmWhite);
         uiMgr.pauseTitleButton = pauseTitleBtn;
-        UnityEventTools.AddPersistentListener(pauseTitleBtn.onClick, gm.ReturnToTitle);
+        UnityEventTools.AddPersistentListener(pauseTitleBtn.onClick, gm.ReturnToLevelSelect);
 
         Button pauseQuitBtn = CreateOrnateButton("PauseQuitButton", pauseModal.transform, a.uiBtnDanger, uiFont,
             "QUIT", new Vector2(0f, -160f), new Vector2(220f, 40f), 16, warmWhite);
@@ -3396,6 +3461,7 @@ public static class LevelBuilder
         Text winTitle = CreateText("WinTitle", winModal.transform, uiFont, "DAWN RESTORED", 32, FontStyle.Bold,
             goldTrim, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0f, 126f), new Vector2(520f, 44f));
         AddUiShadow(winTitle, new Color(0f, 0f, 0f, 0.85f), new Vector2(2f, -2f));
+        uiMgr.winTitleText = winTitle;
         CreateUiImage("WinDivider", winModal.transform, a.uiDivider, new Vector2(0.5f, 0.5f), new Vector2(0f, 94f), new Vector2(420f, 18f));
 
         uiMgr.winSummaryText = CreateText("WinSummaryText", winModal.transform, uiFont,
@@ -3403,15 +3469,19 @@ public static class LevelBuilder
             20, FontStyle.Bold, warmWhite, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 22f), new Vector2(580f, 96f));
 
-        Button winPlayAgainBtn = CreateOrnateButton("WinPlayAgainButton", winModal.transform, a.uiBtnPrimary, uiFont,
-            "PLAY AGAIN", new Vector2(0f, -68f), new Vector2(250f, 48f), 19, Color.white);
+        uiMgr.winContinueButton = CreateOrnateButton("WinContinueButton", winModal.transform, a.uiBtnPrimary, uiFont,
+            "CONTINUE", new Vector2(0f, -67f), new Vector2(250f, 48f), 19, Color.white);
+        UnityEventTools.AddPersistentListener(uiMgr.winContinueButton.onClick, gm.ContinueCampaign);
+
+        Button winPlayAgainBtn = CreateOrnateButton("WinPlayAgainButton", winModal.transform, a.uiBtnSecondary, uiFont,
+            "REPLAY", new Vector2(-114f, -127f), new Vector2(206f, 44f), 17, Color.white);
         uiMgr.winPlayAgainButton = winPlayAgainBtn;
         UnityEventTools.AddPersistentListener(winPlayAgainBtn.onClick, gm.RestartLevel);
 
         Button winMenuBtn = CreateOrnateButton("WinMenuButton", winModal.transform, a.uiBtnSecondary, uiFont,
-            "MENU", new Vector2(0f, -126f), new Vector2(220f, 42f), 17, warmWhite);
+            "LEVEL SELECT", new Vector2(114f, -127f), new Vector2(206f, 44f), 17, warmWhite);
         uiMgr.winMenuButton = winMenuBtn;
-        UnityEventTools.AddPersistentListener(winMenuBtn.onClick, gm.ReturnToTitle);
+        UnityEventTools.AddPersistentListener(winMenuBtn.onClick, gm.ReturnToLevelSelect);
 
         // ============================================================
         // 8. GAME OVER PANEL ("ECLIPSE FALLS")
@@ -3465,6 +3535,7 @@ public static class LevelBuilder
         hudPanel.SetActive(false);
         pausePanel.SetActive(false);
         settingsPanel.SetActive(false);
+        levelSelect.SetActive(false);
         winPanel.SetActive(false);
         gameOverPanel.SetActive(false);
     }
@@ -4293,7 +4364,7 @@ public static class LevelBuilder
     {
         BuildPlayerOptions options = new BuildPlayerOptions
         {
-            scenes = new[] { ScenePath },
+            scenes = EnabledBuildScenes(),
             locationPathName = "Builds/Windows/VesperTwilightCourier.exe",
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.None
@@ -4317,12 +4388,6 @@ public static class LevelBuilder
         }
 
         const string output = "Builds/WebGL";
-        List<string> scenes = new List<string>();
-        foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
-        {
-            if (scene.enabled) scenes.Add(scene.path);
-        }
-
         // itch.io serves files from the ZIP without Unity-specific encoding headers.
         bool previousFallback = PlayerSettings.WebGL.decompressionFallback;
         PlayerSettings.WebGL.decompressionFallback = true;
@@ -4330,7 +4395,7 @@ public static class LevelBuilder
         {
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = scenes.ToArray(),
+                scenes = EnabledBuildScenes(),
                 locationPathName = output,
                 target = BuildTarget.WebGL,
                 options = BuildOptions.None

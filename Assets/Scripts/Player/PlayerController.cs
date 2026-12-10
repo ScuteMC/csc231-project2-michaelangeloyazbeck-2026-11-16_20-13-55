@@ -200,7 +200,7 @@ namespace VesperTwilightCourier
                 ExecuteJump();
             }
 
-            float currentUpdraftSpeed = GetActiveUpdraftSpeed();
+            float currentUpdraftSpeed = GetActiveWind(out float glideDrift);
             bool inUpdraft = currentUpdraftSpeed > 0f;
 
             // Variable jump height cut when jump key is released early while ascending
@@ -217,6 +217,7 @@ namespace VesperTwilightCourier
             // Horizontal acceleration
             float maxSpeed = isGliding ? moveSpeed * glideSpeedMultiplier : moveSpeed;
             float targetVelX = horizontalInput * maxSpeed;
+            if (isGliding) targetVelX += glideDrift;
             float accel = isGrounded ? groundAcceleration : airAcceleration;
             float nextVelX = Mathf.MoveTowards(rb.linearVelocity.x, targetVelX, accel * Time.fixedDeltaTime);
             float nextVelY = rb.linearVelocity.y;
@@ -255,9 +256,10 @@ namespace VesperTwilightCourier
                 rb.gravityScale = nearApex ? baseGravityScale * 0.52f : baseGravityScale;
                 if (isGliding)
                 {
-                    if (nextVelY < glideFallSpeed)
+                    float fallLimit = glideDrift != 0f ? -0.40f : glideFallSpeed;
+                    if (nextVelY < fallLimit)
                     {
-                        nextVelY = glideFallSpeed;
+                        nextVelY = fallLimit;
                     }
                 }
                 else if (nextVelY < maxFallSpeed)
@@ -743,9 +745,10 @@ namespace VesperTwilightCourier
             }
         }
 
-        private float GetActiveUpdraftSpeed()
+        private float GetActiveWind(out float glideDrift)
         {
             float maxSpeed = 0f;
+            glideDrift = 0f;
             for (int i = activeUpdrafts.Count - 1; i >= 0; i--)
             {
                 if (activeUpdrafts[i] == null)
@@ -777,6 +780,11 @@ namespace VesperTwilightCourier
                 if (vent != null && vent.updraftSpeed > maxSpeed)
                 {
                     maxSpeed = vent.updraftSpeed;
+                }
+                GlideCurrent current = col.GetComponent<GlideCurrent>();
+                if (current != null && Mathf.Abs(current.horizontalSpeed) > Mathf.Abs(glideDrift))
+                {
+                    glideDrift = current.horizontalSpeed;
                 }
             }
 
