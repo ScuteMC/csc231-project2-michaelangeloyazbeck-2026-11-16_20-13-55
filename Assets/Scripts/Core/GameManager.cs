@@ -15,7 +15,8 @@ namespace VesperTwilightCourier
         Playing,
         Paused,
         GameOver,
-        Victory
+        Victory,
+        Settings
     }
 
     /// <summary>
@@ -46,7 +47,7 @@ namespace VesperTwilightCourier
         [Header("Boss Encounter")]
         public FinalBossAI finalBoss;
 
-        private bool tutorialOpenedFromPause;
+        private bool subScreenOpenedFromPause;
         private int checkpointLightningSnapshot = 3;
 
         public GameState CurrentState { get; private set; } = GameState.Title;
@@ -186,7 +187,9 @@ namespace VesperTwilightCourier
                 }
             }
 
-            if ((CurrentState == GameState.Lore || CurrentState == GameState.Tutorial) && pausePressed)
+            if (pausePressed && (CurrentState == GameState.Lore ||
+                                 CurrentState == GameState.Tutorial ||
+                                 CurrentState == GameState.Settings))
             {
                 CloseSubScreen();
                 return;
@@ -215,7 +218,7 @@ namespace VesperTwilightCourier
 
         public void ShowTitleScreen()
         {
-            tutorialOpenedFromPause = false;
+            subScreenOpenedFromPause = false;
             CurrentState = GameState.Title;
             Time.timeScale = 0f;
             if (UIManager.Instance != null)
@@ -259,7 +262,7 @@ namespace VesperTwilightCourier
 
         public void ShowLoreScreen()
         {
-            tutorialOpenedFromPause = false;
+            subScreenOpenedFromPause = false;
             CurrentState = GameState.Lore;
             Time.timeScale = 0f;
             if (UIManager.Instance != null)
@@ -273,7 +276,7 @@ namespace VesperTwilightCourier
 
         public void ShowTutorialScreen(bool fromPause)
         {
-            tutorialOpenedFromPause = fromPause;
+            subScreenOpenedFromPause = fromPause;
             CurrentState = GameState.Tutorial;
             Time.timeScale = 0f;
             if (UIManager.Instance != null)
@@ -282,11 +285,20 @@ namespace VesperTwilightCourier
             }
         }
 
+        public void OpenSettings()
+        {
+            subScreenOpenedFromPause = CurrentState == GameState.Paused;
+            CurrentState = GameState.Settings;
+            Time.timeScale = 0f;
+            UIManager.Instance?.ShowOnlyPanel(GameState.Settings);
+            UIManager.Instance?.SyncAudioControls();
+        }
+
         public void CloseSubScreen()
         {
-            if (tutorialOpenedFromPause)
+            if (subScreenOpenedFromPause)
             {
-                tutorialOpenedFromPause = false;
+                subScreenOpenedFromPause = false;
                 CurrentState = GameState.Paused;
                 Time.timeScale = 0f;
                 if (UIManager.Instance != null)
@@ -303,7 +315,7 @@ namespace VesperTwilightCourier
 
         public void StartGame()
         {
-            tutorialOpenedFromPause = false;
+            subScreenOpenedFromPause = false;
             CurrentState = GameState.Playing;
             Time.timeScale = 1f;
             CurrentLives = startingLives;

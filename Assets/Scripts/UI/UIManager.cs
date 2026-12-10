@@ -20,6 +20,7 @@ namespace VesperTwilightCourier
         public GameObject tutorialPanel;
         public GameObject hudPanel;
         public GameObject pausePanel;
+        public GameObject settingsPanel;
         public GameObject winPanel;
         public GameObject gameOverPanel;
 
@@ -75,10 +76,10 @@ namespace VesperTwilightCourier
         public Image screenFadeImage;
 
         [Header("Audio Controls")]
-        public Slider hudVolumeSlider;
-        public Slider pauseVolumeSlider;
+        public Slider musicVolumeSlider;
+        public Slider effectsVolumeSlider;
         public Text hudMuteButtonText;
-        public Text pauseMuteButtonText;
+        public Text settingsMuteButtonText;
 
         [Header("Win Screen Stats")]
         public Text winSummaryText;
@@ -97,7 +98,7 @@ namespace VesperTwilightCourier
         public Button pauseTutorialButton;
         public Button hudMuteButton;
         public Button hudPauseButton;
-        public Button pauseMuteButton;
+        public Button settingsMuteButton;
         public Button resumeButton;
         public Button pauseRestartButton;
         public Button pauseTitleButton;
@@ -111,7 +112,6 @@ namespace VesperTwilightCourier
         private Coroutine bannerRoutine;
         private Coroutine ammoPopRoutine;
         private Coroutine panelAnimRoutine;
-        private bool syncingAudioUi;
         private int currentStorySlide;
 
         private float damageFlashAlpha;
@@ -225,16 +225,14 @@ namespace VesperTwilightCourier
 
         private void RegisterAudioListeners()
         {
-            if (hudVolumeSlider != null)
+            if (musicVolumeSlider != null)
             {
-                hudVolumeSlider.onValueChanged.RemoveAllListeners();
-                hudVolumeSlider.onValueChanged.AddListener(OnVolumeSliderChanged);
+                musicVolumeSlider.onValueChanged.AddListener(value => AudioManager.Instance?.SetMusicVolume(value));
             }
 
-            if (pauseVolumeSlider != null)
+            if (effectsVolumeSlider != null)
             {
-                pauseVolumeSlider.onValueChanged.RemoveAllListeners();
-                pauseVolumeSlider.onValueChanged.AddListener(OnVolumeSliderChanged);
+                effectsVolumeSlider.onValueChanged.AddListener(value => AudioManager.Instance?.SetEffectsVolume(value));
             }
         }
 
@@ -285,7 +283,7 @@ namespace VesperTwilightCourier
             {
                 if (GameManager.Instance != null) GameManager.Instance.TogglePause();
             });
-            BindButton(ref pauseMuteButton, "PauseMuteButton", allButtons, OnToggleMuteClicked);
+            BindButton(ref settingsMuteButton, "SettingsMuteButton", allButtons, OnToggleMuteClicked);
             BindButton(ref resumeButton, "ResumeButton", allButtons, () =>
             {
                 if (GameManager.Instance != null) GameManager.Instance.ResumeGame();
@@ -363,6 +361,7 @@ namespace VesperTwilightCourier
             if (tutorialPanel != null) tutorialPanel.SetActive(state == GameState.Tutorial);
             if (hudPanel != null) hudPanel.SetActive(state == GameState.Playing);
             if (pausePanel != null) pausePanel.SetActive(state == GameState.Paused);
+            if (settingsPanel != null) settingsPanel.SetActive(state == GameState.Settings);
             if (winPanel != null) winPanel.SetActive(state == GameState.Victory);
             if (gameOverPanel != null) gameOverPanel.SetActive(state == GameState.GameOver);
 
@@ -373,6 +372,7 @@ namespace VesperTwilightCourier
                 GameState.Lore => lorePanel,
                 GameState.Tutorial => tutorialPanel,
                 GameState.Paused => pausePanel,
+                GameState.Settings => settingsPanel,
                 GameState.Victory => winPanel,
                 GameState.GameOver => gameOverPanel,
                 _ => null
@@ -795,17 +795,6 @@ namespace VesperTwilightCourier
                 $"⚡ {collectedShards}/{totalShards}    ·    ⏱ {mins:00}:{secs:00}    ·    ♥ ×{Mathf.Max(0, deaths)} RETRIES";
         }
 
-        public void OnVolumeSliderChanged(float value)
-        {
-            if (syncingAudioUi || AudioManager.Instance == null)
-            {
-                return;
-            }
-
-            AudioManager.Instance.SetMasterVolume(value);
-            SyncAudioControls();
-        }
-
         public void OnToggleMuteClicked()
         {
             if (AudioManager.Instance == null)
@@ -824,18 +813,13 @@ namespace VesperTwilightCourier
                 return;
             }
 
-            syncingAudioUi = true;
-            float vol = AudioManager.Instance.masterVolume;
-            bool muted = AudioManager.Instance.isMuted;
+            AudioManager audio = AudioManager.Instance;
+            musicVolumeSlider?.SetValueWithoutNotify(audio.MusicVolume);
+            effectsVolumeSlider?.SetValueWithoutNotify(audio.EffectsVolume);
 
-            if (hudVolumeSlider != null) hudVolumeSlider.value = vol;
-            if (pauseVolumeSlider != null) pauseVolumeSlider.value = vol;
-
-            string muteLabel = muted ? "MUTED" : "AUDIO";
+            string muteLabel = audio.isMuted ? "MUTED" : "AUDIO";
             if (hudMuteButtonText != null) hudMuteButtonText.text = muteLabel;
-            if (pauseMuteButtonText != null) pauseMuteButtonText.text = muteLabel;
-
-            syncingAudioUi = false;
+            if (settingsMuteButtonText != null) settingsMuteButtonText.text = audio.isMuted ? "UNMUTE" : "MUTE";
         }
     }
 }

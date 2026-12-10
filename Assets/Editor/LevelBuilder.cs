@@ -93,6 +93,43 @@ public static class LevelBuilder
         RenderVerificationScreenshots(assets);
     }
 
+    [MenuItem("Vesper/Rebuild Menus and HUD")]
+    public static void RebuildSceneMenus()
+    {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+        {
+            return;
+        }
+
+        BuiltAssets assets = LoadAndCreateAssets(createGameplayAssets: false);
+        foreach (EditorBuildSettingsScene buildScene in EditorBuildSettings.scenes)
+        {
+            if (!buildScene.enabled) continue;
+
+            Scene scene = EditorSceneManager.OpenScene(buildScene.path, OpenSceneMode.Single);
+            GameManager game = UnityEngine.Object.FindFirstObjectByType<GameManager>();
+            Camera camera = Camera.main;
+            if (game == null || camera == null)
+            {
+                throw new InvalidOperationException($"Missing game manager or main camera in {buildScene.path}.");
+            }
+
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                if (root.GetComponent<UIManager>() != null || root.GetComponent<EventSystem>() != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(root);
+                }
+            }
+            BuildUiCanvas(assets, game, camera);
+            if (!EditorSceneManager.SaveScene(scene))
+            {
+                throw new IOException($"Could not save {buildScene.path}.");
+            }
+            Debug.Log($"Rebuilt menus and HUD in {buildScene.path}.");
+        }
+    }
+
     private static void EnsureDirectories()
     {
         string[] folders =
@@ -304,7 +341,7 @@ public static class LevelBuilder
         importer.SaveAndReimport();
     }
 
-    private static BuiltAssets LoadAndCreateAssets()
+    private static BuiltAssets LoadAndCreateAssets(bool createGameplayAssets = true)
     {
         BuiltAssets a = new BuiltAssets();
 
@@ -391,6 +428,11 @@ public static class LevelBuilder
             LoadSprite($"{UiFolder}/UI_StoryCard_2.png"),
             LoadSprite($"{UiFolder}/UI_StoryCard_3.png")
         };
+
+        if (!createGameplayAssets)
+        {
+            return a;
+        }
 
         a.bgmClip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/bgm_twilight_rooftops.wav");
         a.jumpClip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioFolder}/sfx_jump.wav");
@@ -2838,8 +2880,12 @@ public static class LevelBuilder
         uiMgr.titleTutorialButton = titleTutBtn;
         UnityEventTools.AddPersistentListener(titleTutBtn.onClick, gm.OpenTutorialFromTitle);
 
+        Button titleSettingsBtn = CreateOrnateButton("TitleSettingsButton", titlePanel.transform, a.uiBtnSecondary, uiFont,
+            "SETTINGS", new Vector2(-68f, -242f), new Vector2(126f, 42f), 15, warmWhite);
+        UnityEventTools.AddPersistentListener(titleSettingsBtn.onClick, gm.OpenSettings);
+
         Button titleQuitBtn = CreateOrnateButton("TitleQuitButton", titlePanel.transform, a.uiBtnDanger, uiFont,
-            "QUIT", new Vector2(0f, -242f), new Vector2(190f, 40f), 16, warmWhite);
+            "QUIT", new Vector2(68f, -242f), new Vector2(126f, 42f), 15, warmWhite);
         uiMgr.titleQuitButton = titleQuitBtn;
         UnityEventTools.AddPersistentListener(titleQuitBtn.onClick, gm.QuitGame);
 
@@ -3208,7 +3254,6 @@ public static class LevelBuilder
         bossPlaque.SetActive(false);
 
         // Top-right Compact Timer, Audio & Pause Controls (Volume slider lives cleanly in Pause menu)
-        uiMgr.hudVolumeSlider = null;
 
         uiMgr.timerText = CreateText("TimerText", hudPanel.transform, uiFont, "00:00", 16, FontStyle.Bold,
             goldTrim, TextAnchor.MiddleRight,
@@ -3285,43 +3330,61 @@ public static class LevelBuilder
         AddUiShadow(pauseTitle, new Color(0f, 0f, 0f, 0.85f), new Vector2(2f, -2f));
         CreateUiImage("PauseDivider", pauseModal.transform, a.uiDivider, new Vector2(0.5f, 0.5f), new Vector2(0f, 178f), new Vector2(360f, 16f));
 
-        CreateText("PauseVolLabel", pauseModal.transform, uiFont, "VOLUME", 16, FontStyle.Bold,
-            goldTrim, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0f, 146f), new Vector2(260f, 26f));
-
-        uiMgr.pauseVolumeSlider = CreateSlider("PauseVolumeSlider", pauseModal.transform, a.uiWhiteSprite,
-            new Vector2(0.5f, 0.5f), new Vector2(0f, 114f), new Vector2(260f, 24f),
-            out _);
-
-        Button pauseMuteBtn = CreateOrnateButton("PauseMuteButton", pauseModal.transform, a.uiBtnSecondary, uiFont,
-            "MUTE", new Vector2(0f, 64f), new Vector2(240f, 42f), 16, warmWhite);
-        uiMgr.pauseMuteButton = pauseMuteBtn;
-        uiMgr.pauseMuteButtonText = pauseMuteBtn.GetComponentInChildren<Text>();
-        UnityEventTools.AddPersistentListener(pauseMuteBtn.onClick, uiMgr.OnToggleMuteClicked);
-
         Button resumeBtn = CreateOrnateButton("ResumeButton", pauseModal.transform, a.uiBtnPrimary, uiFont,
-            "RESUME", new Vector2(0f, 4f), new Vector2(260f, 52f), 20, Color.white);
+            "RESUME", new Vector2(0f, 126f), new Vector2(260f, 52f), 20, Color.white);
         uiMgr.resumeButton = resumeBtn;
         UnityEventTools.AddPersistentListener(resumeBtn.onClick, gm.ResumeGame);
 
+        Button pauseSettingsBtn = CreateOrnateButton("PauseSettingsButton", pauseModal.transform, a.uiBtnSecondary, uiFont,
+            "SETTINGS", new Vector2(0f, 64f), new Vector2(260f, 44f), 17, warmWhite);
+        UnityEventTools.AddPersistentListener(pauseSettingsBtn.onClick, gm.OpenSettings);
+
         Button pauseTutBtn = CreateOrnateButton("PauseTutorialButton", pauseModal.transform, a.uiBtnSecondary, uiFont,
-            "GUIDE", new Vector2(0f, -56f), new Vector2(260f, 44f), 17, cyanGlow);
+            "GUIDE", new Vector2(0f, 8f), new Vector2(260f, 44f), 17, cyanGlow);
         uiMgr.pauseTutorialButton = pauseTutBtn;
         UnityEventTools.AddPersistentListener(pauseTutBtn.onClick, gm.OpenTutorialFromPause);
 
         Button pauseRestartBtn = CreateOrnateButton("PauseRestartButton", pauseModal.transform, a.uiBtnSecondary, uiFont,
-            "RESTART", new Vector2(0f, -110f), new Vector2(260f, 44f), 17, warmWhite);
+            "RESTART", new Vector2(0f, -48f), new Vector2(260f, 44f), 17, warmWhite);
         uiMgr.pauseRestartButton = pauseRestartBtn;
         UnityEventTools.AddPersistentListener(pauseRestartBtn.onClick, gm.RestartLevel);
 
         Button pauseTitleBtn = CreateOrnateButton("PauseTitleButton", pauseModal.transform, a.uiBtnSecondary, uiFont,
-            "MENU", new Vector2(0f, -164f), new Vector2(260f, 42f), 17, warmWhite);
+            "MENU", new Vector2(0f, -104f), new Vector2(260f, 42f), 17, warmWhite);
         uiMgr.pauseTitleButton = pauseTitleBtn;
         UnityEventTools.AddPersistentListener(pauseTitleBtn.onClick, gm.ReturnToTitle);
 
         Button pauseQuitBtn = CreateOrnateButton("PauseQuitButton", pauseModal.transform, a.uiBtnDanger, uiFont,
-            "QUIT", new Vector2(0f, -216f), new Vector2(220f, 40f), 16, warmWhite);
+            "QUIT", new Vector2(0f, -160f), new Vector2(220f, 40f), 16, warmWhite);
         uiMgr.pauseQuitButton = pauseQuitBtn;
         UnityEventTools.AddPersistentListener(pauseQuitBtn.onClick, gm.QuitGame);
+
+        GameObject settingsPanel = CreateFullScreenPanel("SettingsPanel", canvasGo.transform, a.uiWhiteSprite,
+            new Color(0.03f, 0.04f, 0.11f, 0.78f));
+        uiMgr.settingsPanel = settingsPanel;
+        GameObject settingsModal = CreateOrnatePanel("SettingsModal", settingsPanel.transform, a.uiPanelOrnate,
+            Vector2.zero, new Vector2(510f, 410f));
+        Vector2 center = new Vector2(0.5f, 0.5f);
+        CreateText("SettingsTitle", settingsModal.transform, uiFont, "SETTINGS", 34, FontStyle.Bold, cyanGlow,
+            TextAnchor.MiddleCenter, center, new Vector2(0f, 145f), new Vector2(420f, 46f));
+        CreateUiImage("SettingsDivider", settingsModal.transform, a.uiDivider, center,
+            new Vector2(0f, 113f), new Vector2(350f, 16f));
+        CreateText("MusicLabel", settingsModal.transform, uiFont, "MUSIC", 16, FontStyle.Bold, goldTrim,
+            TextAnchor.MiddleCenter, center, new Vector2(0f, 82f), new Vector2(280f, 26f));
+        uiMgr.musicVolumeSlider = CreateSlider("MusicVolumeSlider", settingsModal.transform, a.uiWhiteSprite,
+            center, new Vector2(0f, 51f), new Vector2(280f, 24f), out _);
+        CreateText("EffectsLabel", settingsModal.transform, uiFont, "SOUND EFFECTS", 16, FontStyle.Bold, goldTrim,
+            TextAnchor.MiddleCenter, center, new Vector2(0f, 10f), new Vector2(280f, 26f));
+        uiMgr.effectsVolumeSlider = CreateSlider("EffectsVolumeSlider", settingsModal.transform, a.uiWhiteSprite,
+            center, new Vector2(0f, -21f), new Vector2(280f, 24f), out _);
+        Button settingsMuteBtn = CreateOrnateButton("SettingsMuteButton", settingsModal.transform, a.uiBtnSecondary, uiFont,
+            "MUTE", new Vector2(0f, -72f), new Vector2(220f, 38f), 16, warmWhite);
+        uiMgr.settingsMuteButton = settingsMuteBtn;
+        uiMgr.settingsMuteButtonText = settingsMuteBtn.GetComponentInChildren<Text>();
+        UnityEventTools.AddPersistentListener(settingsMuteBtn.onClick, uiMgr.OnToggleMuteClicked);
+        Button settingsBackBtn = CreateOrnateButton("SettingsBackButton", settingsModal.transform, a.uiBtnPrimary, uiFont,
+            "BACK", new Vector2(0f, -132f), new Vector2(220f, 42f), 17, Color.white);
+        UnityEventTools.AddPersistentListener(settingsBackBtn.onClick, gm.CloseSubScreen);
 
         // ============================================================
         // 7. WIN SCREEN PANEL ("DAWN RESTORED")
@@ -3401,6 +3464,7 @@ public static class LevelBuilder
         tutorialPanel.SetActive(false);
         hudPanel.SetActive(false);
         pausePanel.SetActive(false);
+        settingsPanel.SetActive(false);
         winPanel.SetActive(false);
         gameOverPanel.SetActive(false);
     }
@@ -4242,5 +4306,43 @@ public static class LevelBuilder
         }
 
         Debug.Log($"[LevelBuilder] BuildSucceeded: Builds/Windows/VesperTwilightCourier.exe ({report.summary.totalSize / (1024f * 1024f):F2} MB)");
+    }
+
+    [MenuItem("Vesper/Build Web Player")]
+    public static void BuildWebPlayer()
+    {
+        if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.WebGL, BuildTarget.WebGL))
+        {
+            throw new InvalidOperationException("Install Web Build Support for this Unity Editor version.");
+        }
+
+        const string output = "Builds/WebGL";
+        List<string> scenes = new List<string>();
+        foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
+        {
+            if (scene.enabled) scenes.Add(scene.path);
+        }
+
+        // itch.io serves files from the ZIP without Unity-specific encoding headers.
+        bool previousFallback = PlayerSettings.WebGL.decompressionFallback;
+        PlayerSettings.WebGL.decompressionFallback = true;
+        try
+        {
+            BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = scenes.ToArray(),
+                locationPathName = output,
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None
+            });
+            if (report.summary.result != BuildResult.Succeeded)
+            {
+                throw new InvalidOperationException($"Web build failed: {report.summary.result} ({report.summary.totalErrors} errors).");
+            }
+        }
+        finally
+        {
+            PlayerSettings.WebGL.decompressionFallback = previousFallback;
+        }
     }
 }

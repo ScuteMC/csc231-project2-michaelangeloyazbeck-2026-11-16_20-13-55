@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace VesperTwilightCourier
 {
@@ -8,7 +9,9 @@ namespace VesperTwilightCourier
     /// </summary>
     public class AudioManager : MonoBehaviour
     {
-        private const string VolumePrefKey = "Vesper_MasterVolume";
+        private const string LegacyVolumePrefKey = "Vesper_MasterVolume";
+        private const string MusicVolumePrefKey = "Vesper_MusicVolume";
+        private const string EffectsVolumePrefKey = "Vesper_EffectsVolume";
         private const string MutePrefKey = "Vesper_IsMuted";
         private const int SfxPoolSize = 6;
 
@@ -50,9 +53,13 @@ namespace VesperTwilightCourier
         public AudioClip bossBgmClip;
 
         [Header("Levels")]
-        [Range(0f, 1f)] public float masterVolume = 0.75f;
+        [FormerlySerializedAs("masterVolume")]
+        [Range(0f, 1f)] [SerializeField] private float defaultVolume = 0.75f;
         [Range(0f, 1f)] public float bgmRelativeVolume = 0.68f;
         public bool isMuted;
+
+        public float MusicVolume { get; private set; }
+        public float EffectsVolume { get; private set; }
 
         private AudioSource[] sfxPool;
         private int nextPoolIndex;
@@ -73,7 +80,9 @@ namespace VesperTwilightCourier
             }
 
             Instance = this;
-            masterVolume = PlayerPrefs.GetFloat(VolumePrefKey, masterVolume);
+            float legacyVolume = PlayerPrefs.GetFloat(LegacyVolumePrefKey, defaultVolume);
+            MusicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumePrefKey, legacyVolume));
+            EffectsVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(EffectsVolumePrefKey, legacyVolume));
             isMuted = PlayerPrefs.GetInt(MutePrefKey, 0) == 1;
 
             EnsureAudioSources();
@@ -135,10 +144,18 @@ namespace VesperTwilightCourier
             }
         }
 
-        public void SetMasterVolume(float volume)
+        public void SetMusicVolume(float volume)
         {
-            masterVolume = Mathf.Clamp01(volume);
-            PlayerPrefs.SetFloat(VolumePrefKey, masterVolume);
+            MusicVolume = Mathf.Clamp01(volume);
+            PlayerPrefs.SetFloat(MusicVolumePrefKey, MusicVolume);
+            PlayerPrefs.Save();
+            ApplyAudioSettings();
+        }
+
+        public void SetEffectsVolume(float volume)
+        {
+            EffectsVolume = Mathf.Clamp01(volume);
+            PlayerPrefs.SetFloat(EffectsVolumePrefKey, EffectsVolume);
             PlayerPrefs.Save();
             ApplyAudioSettings();
         }
@@ -158,10 +175,9 @@ namespace VesperTwilightCourier
 
         private void ApplyAudioSettings()
         {
-            float effective = isMuted ? 0f : masterVolume;
             if (bgmSource != null)
             {
-                bgmSource.volume = Mathf.Clamp01(effective * bgmRelativeVolume * musicBoost * bgmDuckMultiplier);
+                bgmSource.volume = Mathf.Clamp01(MusicVolume * bgmRelativeVolume * musicBoost * bgmDuckMultiplier);
                 bgmSource.mute = isMuted;
             }
 
@@ -170,13 +186,13 @@ namespace VesperTwilightCourier
                 for (int i = 0; i < sfxPool.Length; i++)
                 {
                     if (sfxPool[i] == null) continue;
-                    sfxPool[i].volume = effective;
+                    sfxPool[i].volume = EffectsVolume;
                     sfxPool[i].mute = isMuted;
                 }
             }
             else if (sfxSource != null)
             {
-                sfxSource.volume = effective;
+                sfxSource.volume = EffectsVolume;
                 sfxSource.mute = isMuted;
             }
         }
@@ -239,7 +255,7 @@ namespace VesperTwilightCourier
 
         public void PlaySfxVaried(AudioClip clip, float volumeScale = 1f, float pitchMin = 0.94f, float pitchMax = 1.06f)
         {
-            if (isMuted || clip == null)
+            if (isMuted || EffectsVolume <= 0f || clip == null)
             {
                 return;
             }
@@ -253,9 +269,10 @@ namespace VesperTwilightCourier
             }
 
             voice.pitch = pitchMin >= pitchMax ? pitchMin : Random.Range(pitchMin, pitchMax);
-            voice.PlayOneShot(clip, Mathf.Clamp01(masterVolume * volumeScale));
+            float gain = Mathf.Clamp01(volumeScale);
+            voice.PlayOneShot(clip, gain);
 #if UNITY_EDITOR
-            OnEditorSfxEvent?.Invoke(clip.name, Mathf.Clamp01(masterVolume * volumeScale), voice.pitch);
+            OnEditorSfxEvent?.Invoke(clip.name, EffectsVolume * gain, voice.pitch);
 #endif
         }
 
