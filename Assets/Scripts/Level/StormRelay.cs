@@ -9,13 +9,13 @@ namespace VesperTwilightCourier
         public GameObject poweredCurrent;
         public string message = "RELAY CHARGED";
 
-        private bool charged;
+        public bool IsCharged { get; private set; }
 
         public bool TryCharge()
         {
-            if (charged) return false;
+            if (IsCharged) return false;
 
-            charged = true;
+            IsCharged = true;
             GetComponent<SpriteRenderer>().color = new Color(0.62f, 1f, 0.84f);
             if (gate != null) gate.SetActive(false);
             if (poweredCurrent != null) poweredCurrent.SetActive(true);

@@ -834,7 +834,7 @@ public static partial class LevelBuilder
         camGo.AddComponent<AudioListener>();
         camGo.AddComponent<UniversalAdditionalCameraData>();
         CameraController camController = camGo.AddComponent<CameraController>();
-        camController.maxX = level == 0 ? 488f : level == 1 ? 435f : 468f;
+        camController.maxX = 488f;
 
         CreateAmbientParticles(camGo.transform, a.particleMaterial);
 
@@ -882,7 +882,8 @@ public static partial class LevelBuilder
         }
         else
         {
-            gm.levelGoalX = level == 1 ? 432f : 464f;
+            gm.levelGoalX = level == 1 ? ArchiveBeaconX : CrownBeaconX;
+            camController.maxX = gm.levelGoalX + 4f;
             GameObject route = new GameObject(Campaign.SceneName(level));
             if (level == 1)
             {
@@ -957,9 +958,11 @@ public static partial class LevelBuilder
 
         Color tint = level == 1 ? new Color(0.65f, 1f, 0.91f) :
             level == 2 ? new Color(1f, 0.70f, 0.86f) : Color.white;
-        CreateParallaxLayer("BG_FarSky", a.bgFarSky, bgRoot.transform, 0.86f, 0.72f, 1.0f, -30, 2.25f, tint);
-        CreateParallaxLayer("BG_MidCity", a.bgMidCity, bgRoot.transform, 0.58f, 0.48f, 3.2f, -20, 1.65f, tint * new Color(0.92f, 0.92f, 1f, 0.96f));
-        CreateParallaxLayer("BG_NearSilhouettes", a.bgNearSilhouettes, bgRoot.transform, 0.32f, 0.28f, 1.4f, -10, 1.45f, tint * new Color(0.95f, 0.94f, 1f, 0.98f));
+        int lastTile = level == 0 ? 28 : 52;
+        float skyScale = level == 2 ? 2.7f : 2.25f;
+        CreateParallaxLayer("BG_FarSky", a.bgFarSky, bgRoot.transform, 0.86f, 0.72f, 1.0f, -30, skyScale, tint, lastTile);
+        CreateParallaxLayer("BG_MidCity", a.bgMidCity, bgRoot.transform, 0.58f, 0.48f, 3.2f, -20, 1.65f, tint * new Color(0.92f, 0.92f, 1f, 0.96f), lastTile);
+        CreateParallaxLayer("BG_NearSilhouettes", a.bgNearSilhouettes, bgRoot.transform, 0.32f, 0.28f, 1.4f, -10, 1.45f, tint * new Color(0.95f, 0.94f, 1f, 0.98f), lastTile);
     }
 
     private static void CreateParallaxLayer(
@@ -971,7 +974,8 @@ public static partial class LevelBuilder
         float baseY,
         int sortingOrder,
         float scale,
-        Color tint)
+        Color tint,
+        int lastTile)
     {
         GameObject layerGo = new GameObject(layerName);
         layerGo.transform.SetParent(parent, false);
@@ -983,7 +987,7 @@ public static partial class LevelBuilder
 
         float tileWidth = (sprite != null ? sprite.bounds.size.x : 20f) * scale;
         // Mirror alternating panels for seamless panoramic parallax across the entire extended level
-        for (int i = -1; i <= 28; i++)
+        for (int i = -1; i <= lastTile; i++)
         {
             GameObject tileGo = new GameObject($"{layerName}_{i + 1}");
             tileGo.transform.SetParent(layerGo.transform, false);
@@ -2135,7 +2139,8 @@ public static partial class LevelBuilder
         );
     }
 
-    private static void CreateCheckpoint(int index, string checkpointName, Vector2 basePos, BuiltAssets a, Transform parent)
+    private static void CreateCheckpoint(int index, string checkpointName, Vector2 basePos, BuiltAssets a, Transform parent,
+        float triggerHeight = 2.4f)
     {
         GameObject go = new GameObject($"Checkpoint_{index}_{checkpointName.Replace(" ", "")}");
         go.transform.SetParent(parent, false);
@@ -2150,8 +2155,8 @@ public static partial class LevelBuilder
 
         BoxCollider2D col = go.AddComponent<BoxCollider2D>();
         col.isTrigger = true;
-        col.offset = new Vector2(0f, 1.1f);
-        col.size = new Vector2(1.6f, 2.4f);
+        col.offset = new Vector2(0f, triggerHeight * 0.5f - 0.1f);
+        col.size = new Vector2(1.6f, triggerHeight);
 
         Checkpoint cp = go.AddComponent<Checkpoint>();
         cp.checkpointIndex = index;
@@ -2922,6 +2927,7 @@ public static partial class LevelBuilder
 
         Button titleSettingsBtn = CreateOrnateButton("TitleSettingsButton", titlePanel.transform, a.uiBtnSecondary, uiFont,
             "SETTINGS", new Vector2(-68f, -242f), new Vector2(126f, 42f), 15, warmWhite);
+        uiMgr.titleSettingsButton = titleSettingsBtn;
         UnityEventTools.AddPersistentListener(titleSettingsBtn.onClick, gm.OpenSettings);
 
         Button titleQuitBtn = CreateOrnateButton("TitleQuitButton", titlePanel.transform, a.uiBtnDanger, uiFont,
@@ -3181,7 +3187,7 @@ public static partial class LevelBuilder
         Image shardMini = CreateUiImage("HudShardIcon", hudPanel.transform, a.shardFrames[0],
             new Vector2(0f, 1f), new Vector2(272f, -94f), new Vector2(20f, 20f));
         shardMini.preserveAspect = true;
-        uiMgr.shardCounterText = CreateText("ShardCounterText", hudPanel.transform, uiFont, "0/45", 15, FontStyle.Bold,
+        uiMgr.shardCounterText = CreateText("ShardCounterText", hudPanel.transform, uiFont, $"0/{gm.totalShards}", 15, FontStyle.Bold,
             goldTrim, TextAnchor.MiddleLeft,
             new Vector2(0f, 1f), new Vector2(314f, -94f), new Vector2(68f, 24f));
         AddUiShadow(uiMgr.shardCounterText, new Color(0f, 0f, 0f, 0.92f), new Vector2(1f, -1f));
@@ -3465,7 +3471,7 @@ public static partial class LevelBuilder
         CreateUiImage("WinDivider", winModal.transform, a.uiDivider, new Vector2(0.5f, 0.5f), new Vector2(0f, 94f), new Vector2(420f, 18f));
 
         uiMgr.winSummaryText = CreateText("WinSummaryText", winModal.transform, uiFont,
-            "RANK S  ·  TWILIGHT LEGEND\n\n45/45   ·   00:00   ·   x0 RETRIES",
+            $"RANK S · TWILIGHT LEGEND\n\n{gm.totalShards}/{gm.totalShards} SHARDS · 00:00 · 0 RETRIES",
             20, FontStyle.Bold, warmWhite, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 22f), new Vector2(580f, 96f));
 
@@ -3700,13 +3706,8 @@ public static partial class LevelBuilder
 
     private static Font ResolveUiFont()
     {
-        Font f = Font.CreateDynamicFontFromOSFont(new[] { "Palatino Linotype", "Georgia", "Cambria", "Times New Roman", "Arial" }, 24);
-        if (f != null) return f;
-
-        f = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        if (f != null) return f;
-
-        return Resources.GetBuiltinResource<Font>("Arial.ttf");
+        return AssetDatabase.LoadAssetAtPath<Font>($"{UiFolder}/Fonts/CrimsonText-Regular.ttf")
+            ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
     }
 
     private static GameObject CreateFullScreenPanel(string name, Transform parent, Sprite whiteSprite, Color color)
@@ -3742,6 +3743,15 @@ public static partial class LevelBuilder
         GameObject go = new GameObject(name);
         go.transform.SetParent(parent, false);
         Text txt = go.AddComponent<Text>();
+        if (style == FontStyle.Bold)
+        {
+            Font bold = AssetDatabase.LoadAssetAtPath<Font>($"{UiFolder}/Fonts/CrimsonText-Bold.ttf");
+            if (bold != null)
+            {
+                font = bold;
+                style = FontStyle.Normal;
+            }
+        }
         txt.font = font;
         txt.text = content;
         txt.fontSize = fontSize;

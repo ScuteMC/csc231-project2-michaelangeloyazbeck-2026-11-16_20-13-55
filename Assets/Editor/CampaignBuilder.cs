@@ -9,6 +9,8 @@ using VesperTwilightCourier;
 public static partial class LevelBuilder
 {
     private const float RoofFoundation = -9f;
+    private const float ArchiveBeaconX = 925f;
+    private const float CrownBeaconX = 923f;
 
     [MenuItem("Vesper/Build Campaign Scenes")]
     public static void BuildCampaignScenes()
@@ -57,70 +59,128 @@ public static partial class LevelBuilder
             ("CounterweightDeck", 272, 284, 9.4f), ("CounterweightRun", 289, 306, 8.4f),
             ("DrainWatch", 312, 330, 7.2f), ("SpillwayStart", 334, 346, 9),
             ("SpillwayLedge", 352, 363, 8.5f), ("WestMachinery", 368, 387, 9.5f),
-            ("SwitchCrawl", 391, 408, 10), ("ArchiveBeaconWalk", 414, 442, 10));
+            ("SwitchCrawl", 391, 408, 10), ("ReliefWalk", 414, 442, 10),
+            ("PressureYard", 447, 466, 11), ("BrokenConduit", 471, 483, 12.5f),
+            ("FarConduit", 503, 522, 11.5f), ("TurbineShelf", 526, 543, 13), ("TurbineDeck", 549, 573, 12),
+            ("ValveBridge", 578, 590, 13.5f), ("Regulator", 596, 617, 14.6f),
+            ("DrainPipe", 639, 657, 14.1f), ("OverflowWalk", 663, 678, 15.3f),
+            ("SiltRamp", 683, 704, 13.8f), ("FallenStacks", 711, 725, 12.9f), ("SiltDock", 730, 754, 12),
+            ("WestLock", 760, 782, 13), ("GateTrestle", 789, 803, 14.5f), ("Drainhold", 810, 834, 15),
+            ("SluiceVault", 840, 861, 16), ("LastSluice", 867, 880, 14.8f), ("SpillwayRoof", 887, 904, 15.5f),
+            ("ArchiveBeaconRoof", 910, 935, 16.2f));
 
         MarkSection("INTAKE", 5, 0, "SHOOT THE RELAY TO OPEN THE FLOODGATE", assets, route);
         BuildRelayGate("Intake", 17, 24, 0, assets, route);
         BuildShuttle("IntakeLift", 64, 73, 1.8f, assets, route, roofs);
-        CreateCheckpoint(1, "Valve House", new Vector2(119, 5), assets, route);
+        PlaceLantern(1, "Valve House", 119, 5, assets, route);
         MarkSection("VALVE HOUSE", 122, 5, "RECHARGING WISPS REFILL YOUR BOLTS", assets, route);
         BuildRelayGate("Valve", 130, 136, 5, assets, route);
         CreatePlagueCaster("ValveHouseCaster", new Vector2(150, 6.5f), assets, route);
         CreatePendulumScythe("StackScythe", new Vector2(162, 12.8f), 5.2f, 37f, 2f, 0f, assets, route);
-        CreateCheckpoint(2, "Archive Landing", new Vector2(180, 5), assets, route);
+        PlaceLantern(2, "Archive Landing", 180, 5, assets, route);
         MarkSection("ARCHIVE STACKS", 185, 5, "CLEAR THE STACKS AND REACH THE PUMP STATION", assets, route);
         CreatePopUpSpikes("StacksGrate", new Vector2(205, 6.5f), 2.1f, PopUpSpikes.TrapMode.TimedCycle, 0.32f, assets, route);
         BuildShuttle("SumpShuttle", 230, 242, 7.0f, assets, route, roofs);
-        CreateCheckpoint(3, "Pump Station", new Vector2(251, 8), assets, route);
+        PlaceLantern(3, "Pump Station", 251, 8, assets, route);
         BuildRelayGate("Pump", 260, 266, 8, assets, route);
         CreateGargoyle("SumpGargoyle", new Vector2(296, 12.6f), 7f, 3.4f, assets, route);
         MarkSection("SPILLWAY", 321, 7.2f, "WAIT FOR THE SCYTHES TO PASS", assets, route);
-        CreateCheckpoint(4, "Spillway", new Vector2(317, 7.2f), assets, route);
+        PlaceLantern(4, "Spillway", 317, 7.2f, assets, route);
         CreatePendulumScythe("SpillwayScythe", new Vector2(358, 14.5f), 4.5f, 42f, 2.5f, 1f, assets, route);
         CreatePopUpSpikes("MachineryGrate", new Vector2(379, 9.5f), 3.3f, PopUpSpikes.TrapMode.TimedCycle, 0.52f, assets, route);
-        BuildRelayGate("Archive", 399, 405, 10, assets, route);
+        BuildRelayGate("Archive", 402.5f, 405, 10, assets, route);
         CreatePlagueCaster("ArchiveCaster", new Vector2(420, 10), assets, route);
-        FinishRoute(assets, route, roofs, exit, 10, 443, new Color(0.50f, 0.95f, 0.85f));
+
+        PlaceLantern(5, "Pressure Yard", 432, 10, assets, route);
+        MarkSection("PRESSURE YARD", 453, 11, "TAKE THE SHUTTLE OVER THE CONDUIT", assets, route);
+        CreatePopUpSpikes("PressureYardGrate", new Vector2(462, 11), 2.4f, PopUpSpikes.TrapMode.TimedCycle, 0.14f, assets, route);
+        BuildShuttle("ConduitShuttle", 486, 500, 11.5f, assets, route, roofs);
+        PlaceLantern(6, "Turbine Bay", 512, 11.5f, assets, route);
+        CreatePendulumScythe("TurbineScythe", new Vector2(536, 19.1f), 4.8f, 41f, 2.4f, 0.5f, assets, route);
+        BuildRelayGate("Turbine", 562, 570, 12, assets, route);
+        CreatePlagueCaster("RegulatorCaster", new Vector2(605, 14.6f), assets, route);
+        CreateRooftopUpdraft("RegulatorVent", new Vector2(613, 14.6f), 2.7f, 5.8f, 7.8f, assets, route);
+        BuildShuttle("RegulatorLift", 620, 636, 13.6f, assets, route, roofs);
+        PlaceLantern(7, "Overflow", 650, 14.1f, assets, route);
+        MarkSection("OVERFLOW", 653, 14.1f, "GLIDE OVER THE OVERFLOW STACKS", assets, route);
+        CreateGargoyle("OverflowGargoyle", new Vector2(695, 18), 8f, 3.6f, assets, route);
+        CreatePendulumScythe("SiltScythe", new Vector2(717, 18.7f), 4.7f, 42f, 2.7f, 0.7f, assets, route);
+        BuildRelayGate("West Lock", 769, 779, 13, assets, route);
+        PlaceLantern(8, "Drainhold", 816, 15, assets, route);
+        MarkSection("SLUICE VAULT", 821, 15, "OPEN THE LAST GATE TO THE BEACON", assets, route);
+        CreatePopUpSpikes("VaultGrate", new Vector2(848, 16), 2.9f, PopUpSpikes.TrapMode.TimedCycle, 0.55f, assets, route);
+        BuildRelayGate("Vault", 853, 859, 16, assets, route);
+        CreateSentinel("FinalSluiceSentinel", new Vector2(895, 16.5f), -4f, 4f, 3.2f, assets, route);
+        FinishRoute(assets, route, roofs, exit, 16.2f, 936, new Color(0.50f, 0.95f, 0.85f));
     }
 
     private static void BuildEclipseCrown(BuiltAssets assets, Transform route, float exit)
     {
         List<PlatformFootprint> roofs = new List<PlatformFootprint>();
         PlaceRoofs(assets, route, roofs,
-            ("WindwardWalk", -2, 23, 0), ("TrainingBasin", 24, 38, -1.5f), ("TrainingLedge", 40, 55, 0.8f),
+            ("WindwardWalk", -2, 23, 0), ("TrainingBasin", 23.1f, 38.6f, -1.5f),
+            ("TrainingStair", 38.6f, 40.8f, -0.4f), ("TrainingLedge", 40.8f, 55, 0.8f),
             ("SpiresLanding", 86, 107, 1), ("GlassStairs", 111, 125, 2.5f), ("BrokenSpire", 130, 140, 4.2f),
             ("Aerie", 168, 187, 4.5f), ("WestAerie", 191, 202, 6), ("AscentWalk", 207, 222, 7.4f),
             ("Windbreak", 251, 268, 7.8f), ("CrownWall", 272, 288, 9.3f), ("WardEntry", 293, 320, 11),
             ("WardLanding", 352, 373, 10.8f), ("StormSpire", 378, 390, 12.2f), ("CrownSwitch", 395, 417, 13),
-            ("DawnBridge", 449, 475, 12.9f));
+            ("CrownApproach", 449, 475, 12.9f), ("BelfryStair", 481, 495, 14.3f),
+            ("HighBell", 501, 515, 15.5f), ("GlassCanopy", 543, 563, 16.1f),
+            ("CrosswindStep", 567, 581, 17.4f), ("NarrowBell", 587, 598, 18.5f),
+            ("AshLedge", 624, 643, 18.1f), ("SpiralWall", 649, 665, 19.3f), ("MoonwardRoof", 670, 689, 20),
+            ("OldWardenRail", 718, 733, 19.4f), ("MarchRoof", 739, 752, 21), ("CrownPerch", 757, 775, 22),
+            ("UnlitDuct", 808, 827, 22), ("TempestLookout", 833, 846, 23.5f), ("WindwardSeal", 852, 870, 24.6f),
+            ("CrownAltar", 908, 937, 24.4f));
 
         MarkSection("WINDWARD WALK", 5, 0, "GLIDE INSIDE THE WIND TO RIDE IT", assets, route);
         CreateWind("PracticeTailwind", 21, 43, -1, 5.5f, 4f, assets, route);
         MarkSection("OUTER SPIRES", 46, 0.8f, "HOLD GLIDE THROUGH THE FULL CROSSING", assets, route);
         CreateWind("SpiresTailwind", 53, 88, -1.5f, 6.6f, 7f, assets, route);
-        CreateCheckpoint(1, "Outer Spires", new Vector2(91, 1), assets, route);
+        PlaceLantern(1, "Outer Spires", 91, 1, assets, route);
         CreatePopUpSpikes("GlassGrate", new Vector2(118, 2.5f), 2.7f, PopUpSpikes.TrapMode.TimedCycle, 0.4f, assets, route);
         CreateWind("AerieTailwind", 138, 170, 2.5f, 10, 7.5f, assets, route);
         CreateGargoyle("SpiresGargoyle", new Vector2(169, 8), 6.3f, 3.5f, assets, route);
-        CreateCheckpoint(2, "Aerie", new Vector2(177, 4.5f), assets, route);
+        PlaceLantern(2, "Aerie", 177, 4.5f, assets, route);
         MarkSection("THE AERIE", 181, 4.5f, "HEADWIND SLOWS YOUR GLIDE", assets, route);
         CreateWind("AerieHeadwind", 185, 203, 4f, 9f, -4f, assets, route);
         CreatePendulumScythe("AerieScythe", new Vector2(211, 14f), 4.6f, 36f, 2.3f, 0.4f, assets, route);
         CreateWind("WindbreakCrossing", 220, 253, 6.1f, 14, 7f, assets, route);
         CreatePlagueCaster("WindbreakCaster", new Vector2(261, 7.8f), assets, route);
         CreatePopUpSpikes("CrownGateSpikes", new Vector2(281, 9.3f), 2.9f, PopUpSpikes.TrapMode.TimedCycle, 0.75f, assets, route);
-        CreateCheckpoint(3, "Crown Ward", new Vector2(297, 11), assets, route);
+        PlaceLantern(3, "Crown Ward", 297, 11, assets, route);
         MarkSection("CROWN WARD", 299, 11, "SHOOT THE RELAY TO START THE WIND", assets, route);
         GameObject wardWind = CreateWind("WardTailwind", 318, 354, 9.3f, 17, 8f, assets, route);
         BuildRelayGate("Ward", 307, 317, 11, assets, route, wardWind);
-        CreateCheckpoint(4, "Storm Spire", new Vector2(357, 10.8f), assets, route);
+        PlaceLantern(4, "Storm Spire", 357, 10.8f, assets, route);
         CreateSentinel("CrownSentry", new Vector2(366, 11.8f), -3f, 3f, 3.5f, assets, route);
         CreatePendulumScythe("CrownScythe", new Vector2(385, 19f), 5.1f, 44f, 2.7f, 1f, assets, route);
-        MarkSection("DAWN BRIDGE", 397, 13, "CHARGE THE RELAY. GLIDE TO THE BEACON.", assets, route);
+        MarkSection("CROWN APPROACH", 397, 13, "CHARGE THE RELAY. RIDE THE CROSSING.", assets, route);
         GameObject dawnWind = CreateWind("DawnTailwind", 415, 451, 10.8f, 19.5f, 8f, assets, route);
         BuildRelayGate("Dawn", 405, 413, 13, assets, route, dawnWind);
         CreateGargoyle("DawnGargoyle", new Vector2(453, 16), 7f, 4.2f, assets, route);
-        FinishRoute(assets, route, roofs, exit, 12.9f, 476, new Color(0.94f, 0.68f, 1f));
+
+        PlaceLantern(5, "High Belfry", 464, 12.9f, assets, route);
+        MarkSection("HIGH BELFRY", 486, 14.3f, "TIME YOUR TAKEOFF BETWEEN THE SCYTHES", assets, route);
+        CreatePendulumScythe("HighBellScythe", new Vector2(510, 21.8f), 4.6f, 31f, 2.1f, 0f, assets, route);
+        CreateWind("BelfrySlipstream", 513, 545, 13.6f, 22.6f, 7.4f, assets, route);
+        PlaceLantern(6, "Glass Canopy", 550, 16.1f, assets, route);
+        CreateWind("CanopyHeadwind", 557, 583, 15.2f, 22.8f, -5f, assets, route);
+        CreatePopUpSpikes("CanopySpikes", new Vector2(576, 17.4f), 2.8f, PopUpSpikes.TrapMode.TimedCycle, 0.32f, assets, route);
+        CreateWind("AshSpan", 596, 626, 16.6f, 25.4f, 7.1f, assets, route);
+        PlaceLantern(7, "Ash Ledge", 632, 18.1f, assets, route);
+        CreatePlagueCaster("AshCustodian", new Vector2(656, 19.3f), assets, route);
+        CreateWind("RailCrosswind", 687, 720, 18f, 27.2f, 7.7f, assets, route);
+        CreateGargoyle("RailGargoyle", new Vector2(718, 24), 6.5f, 4.3f, assets, route);
+        MarkSection("TEMPEST SPIRE", 744, 21, "LIGHT BOTH RELAYS TO CROSS THE TEMPEST", assets, route);
+        PlaceLantern(8, "Tempest Spire", 747, 21, assets, route);
+        GameObject tempestWind = CreateWind("TempestTailwind", 773, 810, 20.4f, 28.8f, 8f, assets, route);
+        BuildRelayGate("Tempest", 766, 772, 22, assets, route, tempestWind);
+        CreatePendulumScythe("TempestScythe", new Vector2(838, 29.9f), 5.2f, 33f, 2.55f, 0.2f, assets, route);
+        MarkSection("LAST LIGHT", 854, 24.6f, "POWER THE DAWN WIND AND GLIDE", assets, route);
+        GameObject altarWind = CreateWind("AltarTailwind", 868, 910, 22.3f, 32f, 8.8f, assets, route);
+        BuildRelayGate("Altar", 862.8f, 867.5f, 24.6f, assets, route, altarWind);
+        CreateGargoyle("AltarGargoyle", new Vector2(911, 28), 6.9f, 4.5f, assets, route);
+        FinishRoute(assets, route, roofs, exit, 24.4f, 938, new Color(0.94f, 0.68f, 1f));
     }
 
     private static void PlaceRoofs(BuiltAssets assets, Transform route, List<PlatformFootprint> footprints,
@@ -140,6 +200,11 @@ public static partial class LevelBuilder
         CreateDistrictArch(label + " Arch", new Vector2(x + 1.2f, y), assets, route);
         CreateTutorialTrigger(label + " Instructions", new Vector2(x, y + 1.5f), new Vector2(3f, 4f),
             hint, label, string.Empty, route);
+    }
+
+    private static void PlaceLantern(int index, string label, float x, float y, BuiltAssets assets, Transform route)
+    {
+        CreateCheckpoint(index, label, new Vector2(x, y), assets, route, triggerHeight: 5.2f);
     }
 
     private static void BuildShuttle(string name, float start, float end, float y, BuiltAssets assets,

@@ -675,7 +675,9 @@ namespace VesperTwilightCourier
                     continue;
                 }
 
-                bool validTarget = col.GetComponentInParent<FinalBossAI>() != null ||
+                StormRelay relay = col.GetComponentInParent<StormRelay>();
+                bool validTarget = (relay != null && !relay.IsCharged) ||
+                                   col.GetComponentInParent<FinalBossAI>() != null ||
                                    col.GetComponentInParent<SwoopEnemy>() != null ||
                                    col.GetComponentInParent<AetherShooterEnemy>() != null ||
                                    col.GetComponentInParent<PatrolEnemy>() != null;

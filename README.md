@@ -7,8 +7,8 @@ A 2D Gothic action-platformer for **Unity 6000.5.1f1** (URP 2D, Unity Input Syst
 | Level | Route |
 | :--- | :--- |
 | **1 · Noctis Reach** | Cross the original six rooftop districts, face Malakor, and light the first beacon. The opening Courtyard now shows the core controls as you enter. |
-| **2 · Floodgate Archive** | Ride the intake and sump shuttles, cross the flooded stacks, and shoot Storm-Lightning relays to open the floodgates. Recharging wisps keep the route recoverable if you spend your ammunition. |
-| **3 · Eclipse Crown** | Glide with tailwinds across broken spires and work through the Aerie headwind. In the finale, shoot the relays to open the gates and power two long wind crossings to the final beacon. |
+| **2 · Floodgate Archive** | Ride shuttles through the intake, flooded stacks, and pressure yard. Shoot Storm-Lightning relays to open the floodgates all the way to the sluice vault. Recharging wisps keep the route recoverable if you spend your ammunition. |
+| **3 · Eclipse Crown** | Glide with tailwinds across broken spires and through the high belfry's crosswinds. In the finale, shoot the relays to power the gusts across Tempest Spire and reach the final beacon. |
 
 Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Play** button opens level select. The campaign saves each level completion automatically and unlocks the next route. The pause menu has settings, resume, restart, level select, and quit. The Windows build and demonstration linked below are from Project 2.
 
@@ -125,4 +125,5 @@ A deep design synthesis in [`GAME_DESIGN_RULES.md`](GAME_DESIGN_RULES.md) docume
   - **Google Antigravity / Gemini**: Assisted with C# gameplay/editor scripting, level architecture iteration, and PlayMode test/video automation harnesses; all game design rules, character identity (*Vesper*), boss mechanics, and creative direction are original.
   - **AI Image Generation (`image-generator`) + Python (`Pillow` / `NumPy`)**: Used to generate base illustrations for *Vesper*, enemies, tiles, Malakor keyframes, and sculpted Gothic UI frames (`Assets/Art/`), followed by Python chroma-keying, rim cleanup, and 9-slice framing.
   - **Custom Python DSP Audio Synthesis (`NumPy` / `wave`)**: All 17 stereo `44100 Hz` `.wav` sound effects and music tracks (`Assets/Audio/`) were procedurally synthesized cleanly in Python (zero copyrighted audio).
-- **External Third-Party Assets**: None — all artwork, audio, scripts, and scenes were created specifically for this project.
+- **Font**: Crimson Text by the Crimson Text Project Authors. The regular and bold fonts ship with the game under the SIL Open Font License. [Font license](Assets/StreamingAssets/Licenses/CrimsonText-OFL.txt)
+- **Artwork and audio**: Created specifically for this project.

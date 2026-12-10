@@ -240,7 +240,9 @@ namespace VesperTwilightCourier
             GameObject burst = new GameObject("LightningImpactSpark");
             burst.transform.position = pos;
             ParticleSystem ps = burst.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main;
+            main.playOnAwake = false;
             main.loop = false;
             main.duration = 0.25f;
             main.startLifetime = new ParticleSystem.MinMaxCurve(0.14f, 0.28f);

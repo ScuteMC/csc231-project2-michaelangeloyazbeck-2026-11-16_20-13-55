@@ -96,6 +96,7 @@ namespace VesperTwilightCourier
         public Button startRunButton;
         public Button titleStoryButton;
         public Button titleTutorialButton;
+        public Button titleSettingsButton;
         public Button titleQuitButton;
         public Button storyNextButton;
         public Button storyBackButton;
@@ -163,6 +164,11 @@ namespace VesperTwilightCourier
             SyncAudioControls();
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (titleQuitButton != null) titleQuitButton.gameObject.SetActive(false);
+            if (titleSettingsButton != null)
+            {
+                RectTransform settingsPosition = (RectTransform)titleSettingsButton.transform;
+                settingsPosition.anchoredPosition = new Vector2(0f, settingsPosition.anchoredPosition.y);
+            }
 #endif
             if (bannerContainer != null && bannerRoutine == null)
             {
@@ -640,7 +646,7 @@ namespace VesperTwilightCourier
 
             if (aetherLightBadgeText != null)
             {
-                aetherLightBadgeText.text = $"⚡ {ammo}  [CLICK / E]";
+                aetherLightBadgeText.text = $"BOLTS {ammo}  [CLICK / E]";
             }
 
             if (Application.isPlaying && ammo > 0 && lightningAmmoText != null && gameObject.activeInHierarchy)
@@ -841,7 +847,7 @@ namespace VesperTwilightCourier
 
             winSummaryText.text =
                 $"{rank}\n\n" +
-                $"⚡ {collectedShards}/{totalShards}    ·    ⏱ {mins:00}:{secs:00}    ·    ♥ ×{Mathf.Max(0, deaths)} RETRIES";
+                $"{collectedShards}/{totalShards} SHARDS  ·  {mins:00}:{secs:00}  ·  {Mathf.Max(0, deaths)} RETRIES";
         }
 
         public void OnToggleMuteClicked()

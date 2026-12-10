@@ -1363,7 +1363,7 @@ namespace VesperTwilightCourier
                 BossState.Dashing => "PHANTOM CROSS-DASH",
                 BossState.Leaping => "METEOR LEAP SLAM",
                 BossState.Casting => activeCastPattern == AttackPattern.EclipseOrbFan ? "ECLIPSE ORB BARRAGE" : "SKY-SPEAR STORM",
-                _ => currentWardPips > 0 ? "BREAK WARD WITH ⚡" : "STUN READY"
+                _ => currentWardPips > 0 ? "BREAK WARD WITH BOLTS" : "STUN READY"
             };
         }
 

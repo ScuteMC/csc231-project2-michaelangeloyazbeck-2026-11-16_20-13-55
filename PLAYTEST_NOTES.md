@@ -1,4 +1,17 @@
-# Playtest Notes — Vesper: Twilight Courier (Level 1)
+# Playtest Notes — Vesper: Twilight Courier
+
+## Project 3 — Campaign route checks
+
+An initial scripted input run crossed the early Archive in under a minute and reached its last gate before landing a clean hit on the relay. The revised route adds the Pressure Yard, Turbine Bay, Overflow, and Sluice Vault. The Crown route now climbs through the High Belfry and Glass Canopy before the final relay-powered crossings. Uncharged relays now participate in the player's existing aim assist. Taller checkpoint triggers catch players who glide past the lanterns.
+
+| Route | Scripted completion | Respawns | Game overs |
+| :--- | ---: | ---: | ---: |
+| Floodgate Archive | 1:32.8 | 0 | 0 |
+| Eclipse Crown | 1:23.6 | 0 | 0 |
+
+The script used normal jump, glide, movement, and firing inputs through Unity physics. It used the known route and took every checkpoint. These are reference runs for route geometry and progression. First-time human timing, Level 1's complete run, and the itch.io browser build still need verification.
+
+## Project 2 — Original Level 1 playtests
 
 **Testers**: Michaelangelo Yazbeck (author, keyboard & mouse playtests across Districts I–VI) plus two peer playthroughs during iterative tuning.
 
