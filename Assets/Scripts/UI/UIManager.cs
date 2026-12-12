@@ -86,6 +86,7 @@ namespace VesperTwilightCourier
         [Header("Win Screen Stats")]
         public Text winTitleText;
         public Text winSummaryText;
+        public Text winEndingText;
         public Button winContinueButton;
 
         [Header("Level Select")]
@@ -446,6 +447,10 @@ namespace VesperTwilightCourier
             if (winContinueButton != null)
             {
                 winContinueButton.gameObject.SetActive(!isFinale && Campaign.CanEnter(level + 1));
+            }
+            if (winEndingText != null)
+            {
+                winEndingText.gameObject.SetActive(level == Campaign.LevelCount - 1);
             }
             PopulateWinStats(shards, total, seconds, deaths);
             ShowOnlyPanel(GameState.Victory);

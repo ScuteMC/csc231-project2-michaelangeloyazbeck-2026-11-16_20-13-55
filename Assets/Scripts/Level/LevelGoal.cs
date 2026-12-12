@@ -12,6 +12,7 @@ namespace VesperTwilightCourier
         [Header("Celebration Particles")]
         public ParticleSystem idleBeaconParticles;
         public ParticleSystem victoryBurstParticles;
+        public DawnEnding dawnEnding;
 
         [Header("Final Boss Seal")]
         public bool isLockedByBoss;
@@ -94,6 +95,7 @@ namespace VesperTwilightCourier
             {
                 GameManager.Instance.CompleteLevel();
             }
+            if (dawnEnding != null) dawnEnding.Reveal();
         }
     }
 }

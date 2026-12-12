@@ -893,7 +893,8 @@ public static partial class LevelBuilder
             else
             {
                 cam.backgroundColor = new Color(0.13f, 0.06f, 0.16f);
-                BuildEclipseCrown(a, route.transform, gm.levelGoalX);
+                LevelGoal crownBeacon = BuildEclipseCrown(a, route.transform, gm.levelGoalX);
+                AddCrownDawn(crownBeacon, cam, globalLight, a);
             }
             gm.totalShards = UnityEngine.Object.FindObjectsByType<CollectibleShard>(FindObjectsSortMode.None).Length;
         }
@@ -3475,6 +3476,11 @@ public static partial class LevelBuilder
             20, FontStyle.Bold, warmWhite, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 22f), new Vector2(580f, 96f));
 
+        uiMgr.winEndingText = CreateText("WinEndingText", winModal.transform, uiFont,
+            "The last beacon breaks the eclipse. Noctis Reach sees dawn again.", 18, FontStyle.Normal,
+            warmWhite, TextAnchor.MiddleCenter, menuCenter, new Vector2(0f, -58f), new Vector2(540f, 36f));
+        uiMgr.winEndingText.gameObject.SetActive(false);
+
         uiMgr.winContinueButton = CreateOrnateButton("WinContinueButton", winModal.transform, a.uiBtnPrimary, uiFont,
             "CONTINUE", new Vector2(0f, -67f), new Vector2(250f, 48f), 19, Color.white);
         UnityEventTools.AddPersistentListener(uiMgr.winContinueButton.onClick, gm.ContinueCampaign);
@@ -4372,10 +4378,11 @@ public static partial class LevelBuilder
     [MenuItem("Vesper/Build Windows Standalone Player")]
     public static void BuildWindowsPlayer()
     {
+        const string output = "Builds/Project3Windows/VesperTwilightCourier.exe";
         BuildPlayerOptions options = new BuildPlayerOptions
         {
             scenes = EnabledBuildScenes(),
-            locationPathName = "Builds/Windows/VesperTwilightCourier.exe",
+            locationPathName = output,
             target = BuildTarget.StandaloneWindows64,
             options = BuildOptions.None
         };
@@ -4386,38 +4393,7 @@ public static partial class LevelBuilder
             throw new Exception($"[LevelBuilder] Windows build failed: {report.summary.result} ({report.summary.totalErrors} errors)");
         }
 
-        Debug.Log($"[LevelBuilder] BuildSucceeded: Builds/Windows/VesperTwilightCourier.exe ({report.summary.totalSize / (1024f * 1024f):F2} MB)");
+        Debug.Log($"[LevelBuilder] BuildSucceeded: {output} ({report.summary.totalSize / (1024f * 1024f):F2} MB)");
     }
 
-    [MenuItem("Vesper/Build Web Player")]
-    public static void BuildWebPlayer()
-    {
-        if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.WebGL, BuildTarget.WebGL))
-        {
-            throw new InvalidOperationException("Install Web Build Support for this Unity Editor version.");
-        }
-
-        const string output = "Builds/WebGL";
-        // itch.io serves files from the ZIP without Unity-specific encoding headers.
-        bool previousFallback = PlayerSettings.WebGL.decompressionFallback;
-        PlayerSettings.WebGL.decompressionFallback = true;
-        try
-        {
-            BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
-            {
-                scenes = EnabledBuildScenes(),
-                locationPathName = output,
-                target = BuildTarget.WebGL,
-                options = BuildOptions.None
-            });
-            if (report.summary.result != BuildResult.Succeeded)
-            {
-                throw new InvalidOperationException($"Web build failed: {report.summary.result} ({report.summary.totalErrors} errors).");
-            }
-        }
-        finally
-        {
-            PlayerSettings.WebGL.decompressionFallback = previousFallback;
-        }
-    }
 }

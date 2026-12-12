@@ -8,15 +8,16 @@ A 2D Gothic action-platformer for **Unity 6000.5.1f1** (URP 2D, Unity Input Syst
 | :--- | :--- |
 | **1 · Noctis Reach** | Cross the original six rooftop districts, face Malakor, and light the first beacon. The opening Courtyard now shows the core controls as you enter. |
 | **2 · Floodgate Archive** | Ride shuttles through the intake, flooded stacks, and pressure yard. Shoot Storm-Lightning relays to open the floodgates all the way to the sluice vault. Recharging wisps keep the route recoverable if you spend your ammunition. |
-| **3 · Eclipse Crown** | Glide with tailwinds across broken spires and through the high belfry's crosswinds. In the finale, shoot the relays to power the gusts across Tempest Spire and reach the final beacon. |
+| **3 · Eclipse Crown** | Glide with tailwinds across broken spires and through the high belfry's crosswinds. In the finale, shoot the relays to power the gusts across Tempest Spire and light the last beacon to bring dawn back to Noctis Reach. |
 
-Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Play** button opens level select. The campaign saves each level completion automatically and unlocks the next route. The pause menu has settings, resume, restart, level select, and quit. The Windows build and demonstration linked below are from Project 2.
+Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Play** button opens level select. The campaign saves each level completion automatically and unlocks the next route. The pause menu has settings, resume, restart, level select, and quit. The screenshots and gameplay demonstration below are from Project 2.
 
 ### Code walkthrough
 
 - `Campaign.cs` tracks the highest consecutive completion in Unity's `PlayerPrefs`. `GameManager.cs` records it when a beacon is reached and controls selection, replay, and continue. `UIManager.cs` reads the same save to mark each route locked, unlocked, or complete.
 - `PlayerLightningBolt.cs` detects a relay using the existing swept projectile collision. `StormRelay.cs` opens its linked gate once and can turn on a wind corridor. `PlayerController.cs` reads `GlideCurrent.cs` volumes and applies their horizontal drift and slower descent while gliding.
 - `CampaignBuilder.cs` lays out the two new scenes from individually placed platform spans, checkpoints, hazards, and wind volumes. **Vesper → Build Campaign Scenes** rebuilds those routes and updates the campaign menus. Codex assisted with the Project 3 route design, implementation, and verification.
+- `LevelGoal.cs` accepts the player's arrival at a beacon once. In Eclipse Crown it also calls `DawnEnding.cs`, which fades in a warm horizon and changes the scene lighting as the victory screen appears.
 
 ---
 
@@ -110,11 +111,11 @@ A deep design synthesis in [`GAME_DESIGN_RULES.md`](GAME_DESIGN_RULES.md) docume
 
 ---
 
-## Standalone Build
+## Builds and itch.io release
 
-- **Executable**: `Builds/Windows/VesperTwilightCourier.exe` (`StandaloneWindows64`)
-- **Archived Distribution**: `Builds/VesperTwilightCourier_WindowsBuild.zip`
-- Automated validation in `LevelBuilder.BuildAll` passed cleanly with **0 overlapping footprints and `>= 2.10u` walking headroom across all 45 footprints**, `VerifyCombatAndBossSystems()` passing (`45` shards, `36.5s` stereo boss music, swept bolt hits across all 4 enemy classes, full `220->0 HP` boss kill cycle unsealing the Beacon), and exit code `0`.
+- **Windows**. Choose **Vesper → Build Windows Standalone Player**. The executable and its support files go in `Builds/Project3Windows`.
+- **Browser**. Add **Web Build Support** to Unity 6000.5.1f1 in Unity Hub. Choose **Vesper → Build itch.io Web ZIP** to create `Builds/VesperTwilightCourier-WebGL.zip`. This includes `index.html` at the archive root and all three campaign scenes.
+- **itch.io**. Create an HTML Game, upload the WebGL ZIP, and mark the file for browser play. For restricted access, use itch.io's password option and verify the link in a signed-out browser before sharing it. [itch.io HTML5 upload guide](https://itch.io/docs/creators/html5) · [Project access controls](https://itch.io/docs/creators/access-control)
 
 ---
 

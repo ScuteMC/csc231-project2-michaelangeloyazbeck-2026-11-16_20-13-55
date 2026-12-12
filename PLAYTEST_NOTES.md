@@ -11,6 +11,13 @@ An initial scripted input run crossed the early Archive in under a minute and re
 
 The script used normal jump, glide, movement, and firing inputs through Unity physics. It used the known route and took every checkpoint. These are reference runs for route geometry and progression. First-time human timing, Level 1's complete run, and the itch.io browser build still need verification.
 
+## Project 3 — Release checks
+
+- Unity built a Windows player containing all three campaign scenes. The standalone executable started successfully with Direct3D 11.
+- The Level 1 editor check defeated all three of Malakor's phases, verified swept hits against the enemy colliders, and confirmed the first beacon unsealed. It exercised the boss logic directly.
+- The finale Play Mode check triggered the last beacon, verified the dawn transition and completion save, and replayed the Crown. It also confirmed that changing the two audio sliders produces independent values that survive a scene reload.
+- A ZIP fixture verified the browser package layout, archive replacement, and recovery from an incomplete export. Web Build Support and a hosted itch.io run are still required for browser verification.
+
 ## Project 2 — Original Level 1 playtests
 
 **Testers**: Michaelangelo Yazbeck (author, keyboard & mouse playtests across Districts I–VI) plus two peer playthroughs during iterative tuning.

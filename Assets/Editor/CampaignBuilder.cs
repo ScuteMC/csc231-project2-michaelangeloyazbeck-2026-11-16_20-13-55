@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using VesperTwilightCourier;
 
 public static partial class LevelBuilder
@@ -114,7 +115,7 @@ public static partial class LevelBuilder
         FinishRoute(assets, route, roofs, exit, 16.2f, 936, new Color(0.50f, 0.95f, 0.85f));
     }
 
-    private static void BuildEclipseCrown(BuiltAssets assets, Transform route, float exit)
+    private static LevelGoal BuildEclipseCrown(BuiltAssets assets, Transform route, float exit)
     {
         List<PlatformFootprint> roofs = new List<PlatformFootprint>();
         PlaceRoofs(assets, route, roofs,
@@ -180,7 +181,7 @@ public static partial class LevelBuilder
         GameObject altarWind = CreateWind("AltarTailwind", 868, 910, 22.3f, 32f, 8.8f, assets, route);
         BuildRelayGate("Altar", 862.8f, 867.5f, 24.6f, assets, route, altarWind);
         CreateGargoyle("AltarGargoyle", new Vector2(911, 28), 6.9f, 4.5f, assets, route);
-        FinishRoute(assets, route, roofs, exit, 24.4f, 938, new Color(0.94f, 0.68f, 1f));
+        return FinishRoute(assets, route, roofs, exit, 24.4f, 938, new Color(0.94f, 0.68f, 1f));
     }
 
     private static void PlaceRoofs(BuiltAssets assets, Transform route, List<PlatformFootprint> footprints,
@@ -277,7 +278,7 @@ public static partial class LevelBuilder
         return wind;
     }
 
-    private static void FinishRoute(BuiltAssets assets, Transform route, List<PlatformFootprint> roofs, float exit,
+    private static LevelGoal FinishRoute(BuiltAssets assets, Transform route, List<PlatformFootprint> roofs, float exit,
         float exitY, float endWall, Color beaconColor)
     {
         CreateWaterCanal(-14, endWall + 18, -4.6f, assets, route);
@@ -289,5 +290,24 @@ public static partial class LevelBuilder
         goal.eclipseSealVisual.SetActive(false);
         goal.GetComponent<SpriteRenderer>().color = beaconColor;
         ValidateNoPlatformOverlaps(roofs);
+        return goal;
+    }
+
+    private static void AddCrownDawn(LevelGoal beacon, Camera camera, Light2D sceneLight, BuiltAssets assets)
+    {
+        GameObject glow = new GameObject("Dawn Horizon");
+        glow.transform.SetParent(camera.transform, false);
+        glow.transform.localPosition = new Vector3(0f, -5.5f, 10f);
+        SpriteRenderer horizon = glow.AddComponent<SpriteRenderer>();
+        horizon.sprite = assets.softParticleSprite;
+        Vector2 spriteSize = horizon.sprite.bounds.size;
+        glow.transform.localScale = new Vector3(46f / spriteSize.x, 20f / spriteSize.y, 1f);
+        horizon.sortingOrder = -22;
+        horizon.color = new Color(1f, 0.61f, 0.29f, 0f);
+
+        DawnEnding dawn = beacon.gameObject.AddComponent<DawnEnding>();
+        dawn.horizonGlow = horizon;
+        dawn.sceneLight = sceneLight;
+        beacon.dawnEnding = dawn;
     }
 }
