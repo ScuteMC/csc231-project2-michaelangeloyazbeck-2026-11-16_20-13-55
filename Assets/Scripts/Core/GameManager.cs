@@ -503,7 +503,9 @@ namespace VesperTwilightCourier
             if (UIManager.Instance != null)
             {
                 UIManager.Instance.UpdateLightningAmmo(LightningAmmo, CollectedShards, totalShards);
-                UIManager.Instance.ShowBanner($"+{ammoGain} LIGHTNING", 1.2f);
+                if (playerController)
+                    GameFeelManager.Instance?.SpawnFloatingText(playerController.transform.position + Vector3.up*2.4f,
+                        $"+{ammoGain} LIGHTNING", EclipseArt.Ice, .8f);
             }
         }
 

@@ -25,6 +25,14 @@ namespace VesperTwilightCourier
             var shader = Resources.Load<Shader>("StarLoom");
             if (!shader || !shader.isSupported) { enabled = false; return; }
             sky = new Material(shader);
+            if (game.CurrentLevel > 0)
+            {
+                string district = game.CurrentLevel == 1 ? "Archive" : "Crown";
+                sky.SetTexture("_Vista", Resources.Load<Texture2D>("Visions/" + district));
+                sky.SetTexture("_Ascent", Resources.Load<Texture2D>(game.CurrentLevel==1 ? "Visions/Ledger" : "Visions/Choir"));
+                sky.SetTexture("_Arena", Resources.Load<Texture2D>(game.CurrentLevel==1 ? "Visions/Vault" : "Visions/Zenith"));
+                sky.SetFloat("_District", game.CurrentLevel);
+            }
             var white = Texture2D.whiteTexture;
             quad = Sprite.Create(white, new Rect(0,0,white.width,white.height),
                 new Vector2(.5f,.5f), white.width, 0, SpriteMeshType.FullRect);
@@ -100,9 +108,11 @@ namespace VesperTwilightCourier
                 }
             }
             Vector3 pulse = view.WorldToViewportPoint(waveOrigin);
+            sky.SetFloat("_Route", Mathf.InverseLerp(game.levelStartX,game.levelGoalX-54,transform.position.x));
+            sky.SetFloat("_Focus", Mathf.SmoothStep(0,1,Mathf.InverseLerp(game.levelGoalX-84,game.levelGoalX-36,transform.position.x)));
             sky.SetVector("_Pulse", new Vector4(wave,pulse.x,pulse.y,warm ? 1 : 0));
-            sky.SetVector("_Sky", new Vector4(elapsed,view.aspect,transform.position.x*.004f,sunrise));
-            sky.SetVector("_Sun", new Vector4(center.x,center.y,.105f+.018f*game.CurrentLevel+.043f*align,1));
+            sky.SetVector("_Sky", new Vector4(elapsed,transform.position.y,transform.position.x*.004f,sunrise));
+            sky.SetVector("_Sun", new Vector4(center.x,center.y,.105f+.018f*game.CurrentLevel+.043f*align,game.CurrentLevel==1 ? 0 : game.CurrentLevel==2 ? .15f+.85f*align+sunrise : 1));
         }
 
         void OnDestroy()

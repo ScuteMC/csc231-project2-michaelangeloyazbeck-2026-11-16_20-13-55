@@ -15,10 +15,20 @@ namespace VesperTwilightCourier
         private const string MutePrefKey = "Vesper_IsMuted";
         private const int SfxPoolSize = 6;
 
+        // D, F, G, A, C, D. Pickups remain in key during a fast chain.
         private static readonly float[] PentatonicPitches =
         {
-            1.00f, 1.06f, 1.122f, 1.189f, 1.26f, 1.335f, 1.414f, 1.498f
+            1.00f, 1.189207f, 1.33484f, 1.498307f, 1.781797f, 2f
         };
+
+        private AudioClip surge, resonance, stitch, warning, rupture;
+        private bool hasChapterScore;
+        private AudioSource outgoingMusic;
+        private AudioSource ambience;
+        private float ambienceGain;
+        private float fade, outgoingBoost;
+        private float lastWarning = -10f;
+        private float lastZap = -10f;
 
         public static AudioManager Instance { get; private set; }
 
@@ -86,11 +96,46 @@ namespace VesperTwilightCourier
             isMuted = PlayerPrefs.GetInt(MutePrefKey, 0) == 1;
 
             EnsureAudioSources();
+            LoadChapterAudio();
             ApplyAudioSettings();
+        }
+
+        private static AudioClip Sound(string clip, AudioClip fallback)
+        {
+            AudioClip loaded = Resources.Load<AudioClip>("Sound/" + clip);
+            return loaded != null ? loaded : fallback;
+        }
+
+        private void LoadChapterAudio()
+        {
+            int level = Campaign.FindLevel(gameObject.scene.name);
+            stitch = Sound("Stitch", wardShatterClip);
+            if (level != 1 && level != 2) return;
+            hasChapterScore = true;
+            bgmClip = Sound(level == 1 ? "Tideglass" : "AboveTheBells", bgmClip);
+            bossBgmClip = Sound(level == 1 ? "Escapement" : "BlackMeridian", bossBgmClip);
+            collectClip = Sound("Shard", collectClip);
+            surge = Sound("Surge", glideClip);
+            resonance = Sound("Resonance", checkpointClip);
+            warning = Sound("Warning", bossTelegraphClip);
+            rupture = Sound("Rupture", wardShatterClip);
+            bossRoarClip = Sound("Awakening", bossRoarClip);
+            wardShatterClip = Sound("Fracture", wardShatterClip);
+            glideClip = Sound("Silk", glideClip);
+            zapClip = Sound("Bolt", zapClip);
+            outgoingMusic = gameObject.AddComponent<AudioSource>();
+            outgoingMusic.playOnAwake = false;
+            outgoingMusic.loop = true;
+
+            ambience = gameObject.AddComponent<AudioSource>();
+            ambience.playOnAwake = false;
+            ambience.loop = true;
+            ambience.clip = Sound(level == 1 ? "Cistern" : "Aerie", null);
         }
 
         private void Start()
         {
+            if (ambience && ambience.clip) ambience.Play();
             if (bgmSource != null && bgmClip != null && !bgmSource.isPlaying)
             {
                 bgmSource.clip = bgmClip;
@@ -101,6 +146,25 @@ namespace VesperTwilightCourier
 
         private void Update()
         {
+            if (ambience)
+            {
+                var game = GameManager.Instance;
+                float target = .055f;
+                if (game && game.IsPlaying && game.playerController)
+                {
+                    target = game.playerController.IsGliding ? .29f : .175f;
+                    if (bgmSource.clip == bossBgmClip) target *= .55f;
+                }
+                ambienceGain = Mathf.MoveTowards(ambienceGain, target, Time.unscaledDeltaTime * .31f);
+                ambience.volume = EffectsVolume * ambienceGain;
+            }
+            if (fade > 0f)
+            {
+                fade = Mathf.Max(0, fade - Time.unscaledDeltaTime / .72f);
+                if (fade == 0) outgoingMusic.Stop();
+                ApplyAudioSettings();
+            }
+
             if (bgmDuckHoldTimer > 0f)
             {
                 bgmDuckHoldTimer -= Time.unscaledDeltaTime;
@@ -177,8 +241,20 @@ namespace VesperTwilightCourier
         {
             if (bgmSource != null)
             {
-                bgmSource.volume = Mathf.Clamp01(MusicVolume * bgmRelativeVolume * musicBoost * bgmDuckMultiplier);
+                float gain = MusicVolume * bgmRelativeVolume * bgmDuckMultiplier;
+                if (outgoingMusic != null)
+                {
+                    outgoingMusic.volume = Mathf.Clamp01(gain * outgoingBoost * Mathf.Sqrt(fade));
+                    outgoingMusic.mute = isMuted;
+                }
+                bgmSource.volume = Mathf.Clamp01(gain * musicBoost * Mathf.Sqrt(1f - fade));
                 bgmSource.mute = isMuted;
+            }
+
+            if (ambience)
+            {
+                ambience.mute = isMuted;
+                ambience.volume = EffectsVolume * ambienceGain;
             }
 
             if (sfxPool != null)
@@ -206,47 +282,42 @@ namespace VesperTwilightCourier
             ApplyAudioSettings();
         }
 
+        // Swap the two music sources, leaving the outgoing one playing from its
+        // exact current sample. Phase changes within a track never restart it.
+        private void Score(AudioClip next, float pitch, float boost)
+        {
+            if (next == null || bgmSource == null) return;
+            if (bgmSource.clip != next && bgmSource.isPlaying && outgoingMusic != null)
+            {
+                AudioSource old = bgmSource;
+                bgmSource = outgoingMusic;
+                outgoingMusic = old;
+                outgoingBoost = musicBoost;
+                fade = 1f;
+                bgmSource.Stop();
+            }
+            musicBoost = boost;
+            bgmSource.pitch = pitch;
+            ApplyAudioSettings();
+            if (bgmSource.clip != next || !bgmSource.isPlaying)
+            {
+                bgmSource.clip = next;
+                bgmSource.loop = true;
+                bgmSource.Play();
+            }
+#if UNITY_EDITOR
+            OnEditorBgmEvent?.Invoke(next.name, pitch);
+#endif
+        }
+
         public void PlayBossMusic(int phase = 1)
         {
-            if (bgmSource == null || bossBgmClip == null)
-            {
-                return;
-            }
-
-            musicBoost = 1.22f;
-            bgmSource.pitch = phase >= 3 ? 1.12f : (phase == 2 ? 1.06f : 1.0f);
-            if (bgmSource.clip != bossBgmClip || !bgmSource.isPlaying)
-            {
-                bgmSource.clip = bossBgmClip;
-                bgmSource.loop = true;
-                bgmSource.Play();
-            }
-#if UNITY_EDITOR
-            OnEditorBgmEvent?.Invoke("bgm_boss_warden", bgmSource.pitch);
-#endif
-            ApplyAudioSettings();
+            // The new arrangement intensifies in the score. Preserve its tuning.
+            float pitch = hasChapterScore ? 1f : phase >= 3 ? 1.12f : phase == 2 ? 1.06f : 1f;
+            Score(bossBgmClip, pitch, hasChapterScore ? 1f + .04f * Mathf.Clamp(phase, 1, 3) : 1.22f);
         }
 
-        public void PlayLevelMusic()
-        {
-            musicBoost = 1.0f;
-            if (bgmSource == null)
-            {
-                return;
-            }
-
-            bgmSource.pitch = 1.0f;
-            if (bgmClip != null && (bgmSource.clip != bgmClip || !bgmSource.isPlaying))
-            {
-                bgmSource.clip = bgmClip;
-                bgmSource.loop = true;
-                bgmSource.Play();
-            }
-#if UNITY_EDITOR
-            OnEditorBgmEvent?.Invoke("bgm_twilight_rooftops", 1.0f);
-#endif
-            ApplyAudioSettings();
-        }
+        public void PlayLevelMusic() => Score(bgmClip, 1f, 1f);
 
         public void PlaySfx(AudioClip clip, float volumeScale = 1f)
         {
@@ -298,9 +369,36 @@ namespace VesperTwilightCourier
         public void PlayHurt() => PlaySfxVaried(hurtClip, 0.98f, 0.93f, 1.04f);
         public void PlayCheckpoint() => PlaySfxVaried(checkpointClip, 0.95f, 0.98f, 1.03f);
         public void PlayGlide() => PlaySfxVaried(glideClip, 0.65f, 0.95f, 1.06f);
-        public void PlayZap() => PlaySfxVaried(zapClip, 0.88f, 0.94f, 1.10f);
+        public void PlayZap()
+        {
+            if (hasChapterScore && Time.unscaledTime - lastZap < .046f) return;
+            lastZap = Time.unscaledTime;
+            PlaySfxVaried(zapClip, .8f, .94f, 1.08f);
+        }
+
+        public void PlaySurge() => PlaySfxVaried(surge ?? glideClip, .9f, .97f, 1.03f);
+        public void PlayResonance() => PlaySfx(resonance ?? checkpointClip, .92f);
+        public void PlayStitch() => PlaySfx(stitch ?? wardShatterClip, .9f);
+
+        public void PlayWarning()
+        {
+            // A whole wall of simultaneous hazards should produce one readable cue.
+            if (Time.unscaledTime - lastWarning < .16f) return;
+            lastWarning = Time.unscaledTime;
+            PlaySfx(warning ?? bossTelegraphClip, .84f);
+        }
+
+        public void PlayRupture()
+        {
+            DuckBgm(.24f, .72f, .88f);
+            PlaySfx(rupture ?? wardShatterClip);
+        }
         public void PlayFootstep() => PlaySfxVaried(footstepClip, 0.42f, 0.88f, 1.14f);
-        public void PlayBossTelegraph() => PlaySfxVaried(bossTelegraphClip, 0.92f, 0.96f, 1.04f);
+        public void PlayBossTelegraph()
+        {
+            if (hasChapterScore) PlayWarning();
+            else PlaySfxVaried(bossTelegraphClip, .92f, .96f, 1.04f);
+        }
         public void PlayUiHover() => PlaySfxVaried(uiHoverClip, 0.55f, 0.98f, 1.04f);
         public void PlayUiClick() => PlaySfxVaried(uiClickClip, 0.78f, 0.98f, 1.03f);
 

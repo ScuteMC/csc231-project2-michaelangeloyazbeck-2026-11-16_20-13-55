@@ -1,0 +1,2197 @@
+fileFormatVersion: 2
+guid: 3f9d458d145e2554291f798cfab321f4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8847511328382704733
+    second: Shelf_0
+  - first:
+      213: 8090683895115659924
+    second: Shelf_1
+  - first:
+      213: 3379541039902798709
+    second: Shelf_2
+  - first:
+      213: 7485627835441116216
+    second: Shelf_3
+  - first:
+      213: -5943475433895065152
+    second: Shelf_4
+  - first:
+      213: -1641662244204258241
+    second: Shelf_5
+  - first:
+      213: 7790397832055858765
+    second: Shelf_6
+  - first:
+      213: -2278137188840716326
+    second: Shelf_7
+  - first:
+      213: 6944524608161231344
+    second: Shelf_8
+  - first:
+      213: -6168978835056691025
+    second: Shelf_9
+  - first:
+      213: -3027723837301106211
+    second: Shelf_10
+  - first:
+      213: -1749141667633484907
+    second: Shelf_11
+  - first:
+      213: -5646079505542378253
+    second: Shelf_12
+  - first:
+      213: -1838419585000878629
+    second: Shelf_13
+  - first:
+      213: 8932786624494718764
+    second: Shelf_14
+  - first:
+      213: -6799379317972874347
+    second: Shelf_15
+  - first:
+      213: 94795370194361251
+    second: Shelf_16
+  - first:
+      213: -3801395404850391686
+    second: Shelf_17
+  - first:
+      213: 8046214769171779619
+    second: Shelf_18
+  - first:
+      213: 4824961864962076925
+    second: Shelf_19
+  - first:
+      213: -7306002421201926227
+    second: Shelf_20
+  - first:
+      213: 4457890442995373995
+    second: Shelf_21
+  - first:
+      213: 1794016947274818484
+    second: Shelf_22
+  - first:
+      213: -8853306552192100127
+    second: Shelf_23
+  - first:
+      213: -8519300375227573832
+    second: Shelf_24
+  - first:
+      213: -191052455396854825
+    second: Shelf_25
+  - first:
+      213: -6328016973300308475
+    second: Shelf_26
+  - first:
+      213: 569373080441989480
+    second: Shelf_27
+  - first:
+      213: -1706950023145728489
+    second: Shelf_28
+  - first:
+      213: -3005133436686682228
+    second: Shelf_29
+  - first:
+      213: -5853601333608483115
+    second: Shelf_30
+  - first:
+      213: 4314198529670717102
+    second: Shelf_31
+  - first:
+      213: 8252050681871988484
+    second: Shelf_32
+  - first:
+      213: 5814224825243207265
+    second: Shelf_33
+  - first:
+      213: -6499837657997472116
+    second: Shelf_34
+  - first:
+      213: -2485559887143828872
+    second: Shelf_35
+  - first:
+      213: 8349816763537025730
+    second: Shelf_36
+  - first:
+      213: -1764412230097050674
+    second: Shelf_37
+  - first:
+      213: -8457808702243770545
+    second: Shelf_38
+  - first:
+      213: -5865124061455689261
+    second: Shelf_39
+  - first:
+      213: -1970677645144183161
+    second: Shelf_40
+  - first:
+      213: 3543709018164042807
+    second: Shelf_41
+  - first:
+      213: 6711438819294358185
+    second: Shelf_42
+  - first:
+      213: 3269005207247838663
+    second: Shelf_43
+  - first:
+      213: -2253879839756275970
+    second: Shelf_44
+  - first:
+      213: 5410463631900069286
+    second: Shelf_45
+  - first:
+      213: -565269004831091265
+    second: Shelf_46
+  - first:
+      213: 2770922216420213039
+    second: Shelf_47
+  - first:
+      213: -3423770644115674394
+    second: Shelf_48
+  - first:
+      213: 7855398257820847827
+    second: Shelf_49
+  - first:
+      213: 4340787971411821371
+    second: Shelf_50
+  - first:
+      213: 7550888777099962636
+    second: Shelf_51
+  - first:
+      213: -6199677397997983655
+    second: Shelf_52
+  - first:
+      213: -6040989026320937786
+    second: Shelf_53
+  - first:
+      213: -2122208600373974267
+    second: Shelf_54
+  - first:
+      213: 4072692478853614099
+    second: Shelf_55
+  - first:
+      213: 8672664886685757291
+    second: Shelf_56
+  - first:
+      213: 4572769232617467989
+    second: Shelf_57
+  - first:
+      213: 1303258854962761852
+    second: Shelf_58
+  - first:
+      213: -7095074007267766655
+    second: Shelf_59
+  - first:
+      213: 7997879317336204327
+    second: Shelf_60
+  - first:
+      213: -6180810939967972575
+    second: Shelf_61
+  - first:
+      213: 271495673544279204
+    second: Shelf_62
+  - first:
+      213: 1899389846836552265
+    second: Shelf_63
+  - first:
+      213: 7142360412226675461
+    second: Shelf_64
+  - first:
+      213: -436774336337763056
+    second: Shelf_65
+  - first:
+      213: 7032661681432122173
+    second: Shelf_66
+  - first:
+      213: 5608571471873181753
+    second: Shelf_67
+  - first:
+      213: -1429608249951727381
+    second: Shelf_68
+  - first:
+      213: 5095473660759864377
+    second: Shelf_69
+  - first:
+      213: -5099787757544494055
+    second: Shelf_70
+  - first:
+      213: -1480953970849647918
+    second: Shelf_71
+  - first:
+      213: -8915967130321865106
+    second: Shelf_72
+  - first:
+      213: -525999085153450009
+    second: Shelf_73
+  - first:
+      213: 3913171018561311591
+    second: Shelf_74
+  - first:
+      213: 5172341738558449295
+    second: Shelf_75
+  - first:
+      213: -3233826646009253884
+    second: Shelf_76
+  - first:
+      213: 7893309264459316210
+    second: Shelf_77
+  - first:
+      213: 3376161451079976096
+    second: Shelf_78
+  - first:
+      213: -4501031578800535543
+    second: Shelf_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Shelf_0
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 609
+        width: 116
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a3218da253573580800000000000000
+      internalID: -8847511328382704733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_1
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 709
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ab756e222e74070800000000000000
+      internalID: 8090683895115659924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_2
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 570
+        width: 156
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573b2439baa86ee20800000000000000
+      internalID: 3379541039902798709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_3
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 580
+        width: 219
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8347e341bda42e760800000000000000
+      internalID: 7485627835441116216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_4
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 642
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c98c6f2598848da0800000000000000
+      internalID: -5943475433895065152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_5
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 642
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cd80503e4a739e0800000000000000
+      internalID: -1641662244204258241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_6
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 556
+        width: 351
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d46a9ae8d8d0d1c60800000000000000
+      internalID: 7790397832055858765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_7
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 594
+        width: 136
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad7ca8dfb4e6260e0800000000000000
+      internalID: -2278137188840716326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_8
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 638
+        width: 178
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1b8636658ef5060800000000000000
+      internalID: 6944524608161231344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_9
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 642
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8fa852f62636aa0800000000000000
+      internalID: -6168978835056691025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_10
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 578
+        width: 148
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd95fa7263d5bf5d0800000000000000
+      internalID: -3027723837301106211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_11
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 626
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b2fdeabecc9b7e0800000000000000
+      internalID: -1749141667633484907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_12
+      rect:
+        serializedVersion: 2
+        x: 1553
+        y: 609
+        width: 33
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc888a9a9815a1b0800000000000000
+      internalID: -5646079505542378253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_13
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 596
+        width: 178
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddc6e7b02f9c76e0800000000000000
+      internalID: -1838419585000878629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_14
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 608
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2f4e576b12a7fb70800000000000000
+      internalID: 8932786624494718764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_15
+      rect:
+        serializedVersion: 2
+        x: 1780
+        y: 594
+        width: 176
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bc613f880c3a1a0800000000000000
+      internalID: -6799379317972874347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_16
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 677
+        width: 80
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ab59ce03e7c05100800000000000000
+      internalID: 94795370194361251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_17
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 610
+        width: 138
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75171b150bbe3bc0800000000000000
+      internalID: -3801395404850391686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_18
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 580
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3205cfea3b5e9af60800000000000000
+      internalID: 8046214769171779619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_19
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 562
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0fedf9045b5f240800000000000000
+      internalID: 4824961864962076925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2163
+        height: 551
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da78d1cb18ddb9a90800000000000000
+      internalID: -7306002421201926227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_21
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 61
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7195e2dbb9ddd30800000000000000
+      internalID: 4457890442995373995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_22
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 51
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3a85f88e0a5e810800000000000000
+      internalID: 1794016947274818484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_23
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 13
+        width: 79
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e893fcf89cb22580800000000000000
+      internalID: -8853306552192100127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_24
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 47
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b955b7227d55c980800000000000000
+      internalID: -8519300375227573832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_25
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 49
+        width: 40
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3ba96ddce395df0800000000000000
+      internalID: -191052455396854825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_26
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 93
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506eacd071e5e28a0800000000000000
+      internalID: -6328016973300308475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_27
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 95
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8692a6cccc1d6e700800000000000000
+      internalID: 569373080441989480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_28
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 118
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716dd0d6ff1bf48e0800000000000000
+      internalID: -1706950023145728489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_29
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8734abaf0f9b46d0800000000000000
+      internalID: -3005133436686682228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_30
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 36
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6738dc994d3cea0800000000000000
+      internalID: -5853601333608483115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_31
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 29
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae198384bc1fdb30800000000000000
+      internalID: 4314198529670717102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_32
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 13
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407ff79bf5c258270800000000000000
+      internalID: 8252050681871988484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_33
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 17
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16601e86ca640b050800000000000000
+      internalID: 5814224825243207265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_34
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 19
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e8a517610fbc5a0800000000000000
+      internalID: -6499837657997472116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_35
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 21
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87205d2a374818dd0800000000000000
+      internalID: -2485559887143828872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_36
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 15
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cae9327b1280e370800000000000000
+      internalID: 8349816763537025730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_37
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 47
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3e5bbcc6c8387e0800000000000000
+      internalID: -1764412230097050674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_38
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 15
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f6d84fbc3df9a80800000000000000
+      internalID: -8457808702243770545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_39
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 37
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d95659adb4ea9ea0800000000000000
+      internalID: -5865124061455689261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_40
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 33
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ea0627f1fb6a4e0800000000000000
+      internalID: -1970677645144183161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_41
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 63
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c140f9398cd2130800000000000000
+      internalID: 3543709018164042807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_42
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 61
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aaaec32c02d32d50800000000000000
+      internalID: 6711438819294358185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_43
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 29
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cdd8e28ae6dd5d20800000000000000
+      internalID: 3269005207247838663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_44
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efea9e03a3c98b0e0800000000000000
+      internalID: -2253879839756275970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_45
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 29
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6adc291e104d51b40800000000000000
+      internalID: 5410463631900069286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_46
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 31
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb51184c5d2c728f0800000000000000
+      internalID: -565269004831091265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_47
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 49
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2107f9231b447620800000000000000
+      internalID: 2770922216420213039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_48
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 31
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ea23153db25c70d0800000000000000
+      internalID: -3423770644115674394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_49
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 51
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de42a6881bf30d60800000000000000
+      internalID: 7855398257820847827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_50
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 45
+        width: 51
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b334a4959a39d3c30800000000000000
+      internalID: 4340787971411821371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_51
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09e68126552ac860800000000000000
+      internalID: 7550888777099962636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_52
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 65
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958ef4af04256f9a0800000000000000
+      internalID: -6199677397997983655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_53
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 45
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc8b12bc781a2ca0800000000000000
+      internalID: -6040989026320937786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_54
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 103
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b2e6b95866c82e0800000000000000
+      internalID: -2122208600373974267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_55
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a89714b3c158830800000000000000
+      internalID: 4072692478853614099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_56
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 114
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f68e2c3ce7b5870800000000000000
+      internalID: 8672664886685757291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_57
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 29
+        width: 32
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550fff5b36db57f30800000000000000
+      internalID: 4572769232617467989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_58
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 83
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70107c060b161210800000000000000
+      internalID: 1303258854962761852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_59
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 79
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18e82bd18cb398d90800000000000000
+      internalID: -7095074007267766655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_60
+      rect:
+        serializedVersion: 2
+        x: 1561
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724a4425ddc2efe60800000000000000
+      internalID: 7997879317336204327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_61
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 34
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12b5c5b8239593aa0800000000000000
+      internalID: -6180810939967972575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_62
+      rect:
+        serializedVersion: 2
+        x: 1655
+        y: 37
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a489ab60eb84c300800000000000000
+      internalID: 271495673544279204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_63
+      rect:
+        serializedVersion: 2
+        x: 1661
+        y: 30
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9422da6900dfb5a10800000000000000
+      internalID: 1899389846836552265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_64
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 17
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503659cf3f2ce1360800000000000000
+      internalID: 7142360412226675461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_65
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 69
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015a4932e0440f9f0800000000000000
+      internalID: -436774336337763056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_66
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 55
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d335343e988099160800000000000000
+      internalID: 7032661681432122173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_67
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 17
+        width: 43
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9380466c906a5dd40800000000000000
+      internalID: 5608571471873181753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_68
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 57
+        width: 13
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0d8adfed2092ce0800000000000000
+      internalID: -1429608249951727381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_69
+      rect:
+        serializedVersion: 2
+        x: 1794
+        y: 57
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93473f72c42c6b640800000000000000
+      internalID: 5095473660759864377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_70
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 25
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91caca9ed0ae939b0800000000000000
+      internalID: -5099787757544494055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_71
+      rect:
+        serializedVersion: 2
+        x: 1993
+        y: 27
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d27dceb538927be0800000000000000
+      internalID: -1480953970849647918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_72
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 87
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e663b10422f144480800000000000000
+      internalID: -8915967130321865106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_73
+      rect:
+        serializedVersion: 2
+        x: 2027
+        y: 63
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e78f317e9643b8f0800000000000000
+      internalID: -525999085153450009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_74
+      rect:
+        serializedVersion: 2
+        x: 2027
+        y: 31
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76353bafe406e4630800000000000000
+      internalID: 3913171018561311591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_75
+      rect:
+        serializedVersion: 2
+        x: 2043
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86e3bf2869d7c740800000000000000
+      internalID: 5172341738558449295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_76
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 33
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400fc6b8cc32f13d0800000000000000
+      internalID: -3233826646009253884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_77
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 33
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbb56a94faaa8d60800000000000000
+      internalID: 7893309264459316210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_78
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 33
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a44dfbb3f88ade20800000000000000
+      internalID: 3376161451079976096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shelf_79
+      rect:
+        serializedVersion: 2
+        x: 2079
+        y: 39
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90847c660af1981c0800000000000000
+      internalID: -4501031578800535543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Shelf_0: -8847511328382704733
+      Shelf_1: 8090683895115659924
+      Shelf_10: -3027723837301106211
+      Shelf_11: -1749141667633484907
+      Shelf_12: -5646079505542378253
+      Shelf_13: -1838419585000878629
+      Shelf_14: 8932786624494718764
+      Shelf_15: -6799379317972874347
+      Shelf_16: 94795370194361251
+      Shelf_17: -3801395404850391686
+      Shelf_18: 8046214769171779619
+      Shelf_19: 4824961864962076925
+      Shelf_2: 3379541039902798709
+      Shelf_20: -7306002421201926227
+      Shelf_21: 4457890442995373995
+      Shelf_22: 1794016947274818484
+      Shelf_23: -8853306552192100127
+      Shelf_24: -8519300375227573832
+      Shelf_25: -191052455396854825
+      Shelf_26: -6328016973300308475
+      Shelf_27: 569373080441989480
+      Shelf_28: -1706950023145728489
+      Shelf_29: -3005133436686682228
+      Shelf_3: 7485627835441116216
+      Shelf_30: -5853601333608483115
+      Shelf_31: 4314198529670717102
+      Shelf_32: 8252050681871988484
+      Shelf_33: 5814224825243207265
+      Shelf_34: -6499837657997472116
+      Shelf_35: -2485559887143828872
+      Shelf_36: 8349816763537025730
+      Shelf_37: -1764412230097050674
+      Shelf_38: -8457808702243770545
+      Shelf_39: -5865124061455689261
+      Shelf_4: -5943475433895065152
+      Shelf_40: -1970677645144183161
+      Shelf_41: 3543709018164042807
+      Shelf_42: 6711438819294358185
+      Shelf_43: 3269005207247838663
+      Shelf_44: -2253879839756275970
+      Shelf_45: 5410463631900069286
+      Shelf_46: -565269004831091265
+      Shelf_47: 2770922216420213039
+      Shelf_48: -3423770644115674394
+      Shelf_49: 7855398257820847827
+      Shelf_5: -1641662244204258241
+      Shelf_50: 4340787971411821371
+      Shelf_51: 7550888777099962636
+      Shelf_52: -6199677397997983655
+      Shelf_53: -6040989026320937786
+      Shelf_54: -2122208600373974267
+      Shelf_55: 4072692478853614099
+      Shelf_56: 8672664886685757291
+      Shelf_57: 4572769232617467989
+      Shelf_58: 1303258854962761852
+      Shelf_59: -7095074007267766655
+      Shelf_6: 7790397832055858765
+      Shelf_60: 7997879317336204327
+      Shelf_61: -6180810939967972575
+      Shelf_62: 271495673544279204
+      Shelf_63: 1899389846836552265
+      Shelf_64: 7142360412226675461
+      Shelf_65: -436774336337763056
+      Shelf_66: 7032661681432122173
+      Shelf_67: 5608571471873181753
+      Shelf_68: -1429608249951727381
+      Shelf_69: 5095473660759864377
+      Shelf_7: -2278137188840716326
+      Shelf_70: -5099787757544494055
+      Shelf_71: -1480953970849647918
+      Shelf_72: -8915967130321865106
+      Shelf_73: -525999085153450009
+      Shelf_74: 3913171018561311591
+      Shelf_75: 5172341738558449295
+      Shelf_76: -3233826646009253884
+      Shelf_77: 7893309264459316210
+      Shelf_78: 3376161451079976096
+      Shelf_79: -4501031578800535543
+      Shelf_8: 6944524608161231344
+      Shelf_9: -6168978835056691025
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

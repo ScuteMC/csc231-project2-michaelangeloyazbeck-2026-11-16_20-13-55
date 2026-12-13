@@ -7,13 +7,21 @@ public static partial class LevelBuilder
     public static void CheckCampaignAndBuildWindows()
     {
         if (!Application.isBatchMode) throw new System.InvalidOperationException("Run from Unity batch mode.");
+        foreach (string name in new[] { "Archive", "Crown", "Custodian", "Vespera", "Ledger", "Choir",
+            "Vault", "Zenith", "Cantor", "FirstCourier" })
+            if (!Resources.Load<Texture2D>("Visions/"+name))
+                throw new System.Exception("Missing illustration " + name);
+        foreach (string name in new[] { "Tideglass", "AboveTheBells", "Escapement", "BlackMeridian", "Aerie", "Cistern",
+            "Awakening", "Bolt", "Fracture", "Resonance", "Rupture", "Shard", "Silk", "Stitch", "Surge", "Warning" })
+            if (!Resources.Load<AudioClip>("Sound/"+name))
+                throw new System.Exception("Missing sound " + name);
         for (int level = 0; level < Campaign.LevelCount; level++)
         {
             UnityEditor.SceneManagement.EditorSceneManager.OpenScene(CampaignScenePath(level));
             var keepers = Object.FindObjectsByType<SealKeeper>();
             var goal = Object.FindAnyObjectByType<LevelGoal>();
             var sun = Object.FindAnyObjectByType<HollowSun>();
-            if (keepers.Length != (level == 0 ? 0 : level == 1 ? 10 : 14) ||
+            if (keepers.Length != (level == 0 ? 0 : level == 1 ? 3 : 2) ||
                 !goal || goal.isLockedByBoss != (level != 1) ||
                 (level == 2 && (!sun || sun.beacon != goal || !sun.vent || !sun.exit || !sun.entrance)))
                 throw new System.Exception($"Invalid campaign setup in {Campaign.SceneName(level)}");
@@ -21,6 +29,25 @@ public static partial class LevelBuilder
                 if (!keeper.barrier || !keeper.seal || !keeper.white || keeper.armor < 1)
                     throw new System.Exception($"Incomplete keeper at {keeper.transform.position}");
             if (level == 0) VerifyCombatAndBossSystems();
+            else
+            {
+                var races = Object.FindObjectsByType<Undertow>();
+                var gates = Object.FindObjectsByType<PrismLock>();
+                if (races.Length != 2 || gates.Length != (level == 1 ? 3 : 15))
+                    throw new System.Exception("Incomplete traversal in " + Campaign.SceneName(level));
+                foreach (var wave in races)
+                    if (wave.duration <= 0 || wave.horizontal != (level == 2) ||
+                        (!wave.horizontal && !wave.drain) || wave.finishX <= wave.transform.position.x)
+                        throw new System.Exception("Invalid race in " + Campaign.SceneName(level));
+                foreach (var gate in gates)
+                    if (!gate.facet || !gate.gleam || !gate.seal || gate.halfWindow <= 0 || gate.relay != (level == 2))
+                        throw new System.Exception("Invalid dash gate in " + Campaign.SceneName(level));
+                var owl = Object.FindAnyObjectByType<Archivist>();
+                if (level == 1 && (!owl || !owl.entrance || !owl.exit || !owl.exit.activeSelf))
+                    throw new System.Exception("Missing Archive vault");
+                if (level == 2 && Object.FindObjectsByType<Cantor>().Length != 4)
+                    throw new System.Exception("Missing Crown bells");
+            }
         }
         Debug.Log("Campaign encounter checks passed");
         BuildWindowsPlayer();
@@ -70,13 +97,13 @@ public static partial class LevelBuilder
         const float floor = 24.4f;
         var sun = new GameObject("Vespera, the Hollow Sun").AddComponent<HollowSun>();
         sun.transform.SetParent(parent, false);
-        sun.transform.position = new Vector2(930, floor);
+        sun.transform.position = new Vector2(740, floor);
         sun.beacon = goal;
         goal.isLockedByBoss = true;
         goal.eclipseSealVisual.SetActive(true);
-        sun.entrance = Chains(917, floor, a, parent);
+        sun.entrance = Chains(727, floor, a, parent);
         sun.entrance.SetActive(false);
-        sun.exit = Chains(943, floor, a, parent);
+        sun.exit = Chains(753, floor, a, parent);
         sun.seal = a.propEclipseSeal;
         sun.orb = a.vfxEclipseOrb;
         sun.glow = a.softParticleSprite;
@@ -87,12 +114,12 @@ public static partial class LevelBuilder
             a.particleMaterial, new Color(1, .67f, .25f), 140, .2f, .65f, 13, 180, 14, true);
         sun.vent = new GameObject("Heart Current");
         sun.vent.transform.SetParent(parent, false);
-        CreateRooftopUpdraft("Heart", new Vector2(930, floor), 6, 6, 8, a, sun.vent.transform);
+        CreateRooftopUpdraft("Heart", new Vector2(740, floor), 6, 6, 8, a, sun.vent.transform);
         sun.vent.SetActive(false);
         foreach (int side in new[] { -1, 1 })
         {
-            CreateDistrictArch("Crown Rib", new Vector2(930 + side * 11, floor), a, parent);
-            CreateArenaAmmoSpawner("Lost Flame", new Vector2(930 + side * 5, floor + 1), a, parent);
+            CreateDistrictArch("Crown Rib", new Vector2(740 + side * 11, floor), a, parent);
+            CreateArenaAmmoSpawner("Lost Flame", new Vector2(740 + side * 5, floor + 1), a, parent);
             var wisp = parent.GetChild(parent.childCount - 1).GetComponent<ArenaAmmoSpawner>();
             wisp.healAmount = 7;
             wisp.ammoGranted = 5;

@@ -454,8 +454,8 @@ namespace VesperTwilightCourier
                 winEndingText.text = level switch
                 {
                     0 => "Malakor drops his key. A warning is cut into the iron.\n“Find the Archive. The Crown feeds on fire.”",
-                    1 => "The ledger lists a thousand couriers. Every flame went to the Crown.\nVesper turns the sluices. This time the wind will blow the other way.",
-                    _ => "A thousand stolen flames fly back to a thousand windows.\nVesper keeps one for the long walk home."
+                    1 => "Vespera, the first courier, signed for every stolen flame.\nThe last receipt bears Vesper’s name. She tears it out.",
+                    _ => "Vesper takes the first courier’s hand and opens the gate.\nA thousand windows light up. Two couriers walk home."
                 };
             }
             PopulateWinStats(shards, total, seconds, deaths);
@@ -754,6 +754,7 @@ namespace VesperTwilightCourier
             {
                 bossNameText.text = GameManager.Instance?.CurrentLevel == 2
                     ? $"VESPERA, THE HOLLOW SUN   ({currentHp}/{maxHp})"
+                    : GameManager.Instance?.CurrentLevel == 1 ? $"THE ARCHIVIST   ({currentHp}/{maxHp})"
                     : $"MALAKOR, THE ECLIPSE WARDEN   ({currentHp}/{maxHp})";
             }
 

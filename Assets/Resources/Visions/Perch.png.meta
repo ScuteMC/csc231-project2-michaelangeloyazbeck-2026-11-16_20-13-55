@@ -1,0 +1,2145 @@
+fileFormatVersion: 2
+guid: 6538490cbc3bbfc49a6032e9e7d187dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2369705469474248773
+    second: Perch_0
+  - first:
+      213: -9136109581199816938
+    second: Perch_1
+  - first:
+      213: 2741261472981842287
+    second: Perch_2
+  - first:
+      213: 1132950659279448983
+    second: Perch_3
+  - first:
+      213: 3945339333205816342
+    second: Perch_4
+  - first:
+      213: 7949039529493009643
+    second: Perch_5
+  - first:
+      213: -2024271458610784112
+    second: Perch_6
+  - first:
+      213: -7321858180820891818
+    second: Perch_7
+  - first:
+      213: 2531404421540942821
+    second: Perch_8
+  - first:
+      213: 371747605564341115
+    second: Perch_9
+  - first:
+      213: -1552815244526568128
+    second: Perch_10
+  - first:
+      213: 2354949007727311457
+    second: Perch_11
+  - first:
+      213: 8571338377605753472
+    second: Perch_12
+  - first:
+      213: 3590389673649155115
+    second: Perch_13
+  - first:
+      213: -2826262243458518708
+    second: Perch_14
+  - first:
+      213: 6368417217536258777
+    second: Perch_15
+  - first:
+      213: -6046440381289159768
+    second: Perch_16
+  - first:
+      213: -2529499978335959835
+    second: Perch_17
+  - first:
+      213: 6148918915721653500
+    second: Perch_18
+  - first:
+      213: 8685342671435199968
+    second: Perch_19
+  - first:
+      213: -9206837755115621984
+    second: Perch_20
+  - first:
+      213: 3073690584370048715
+    second: Perch_21
+  - first:
+      213: 8612939934934785288
+    second: Perch_22
+  - first:
+      213: 7103002060399932445
+    second: Perch_23
+  - first:
+      213: -8346570543378462378
+    second: Perch_24
+  - first:
+      213: -5251256636929823671
+    second: Perch_25
+  - first:
+      213: -2830536936848434798
+    second: Perch_26
+  - first:
+      213: 356286453832946540
+    second: Perch_27
+  - first:
+      213: -9150431228851568326
+    second: Perch_28
+  - first:
+      213: -1725098709702976985
+    second: Perch_29
+  - first:
+      213: 2692447621000815675
+    second: Perch_30
+  - first:
+      213: 3338810482975796524
+    second: Perch_31
+  - first:
+      213: 6830013858563883466
+    second: Perch_32
+  - first:
+      213: 5135204073594252995
+    second: Perch_33
+  - first:
+      213: -3175959366513764365
+    second: Perch_34
+  - first:
+      213: -7121997769603931856
+    second: Perch_35
+  - first:
+      213: 2067934254014960736
+    second: Perch_36
+  - first:
+      213: 6762287477982870508
+    second: Perch_37
+  - first:
+      213: -2306163545081843007
+    second: Perch_38
+  - first:
+      213: 2680513992224852854
+    second: Perch_39
+  - first:
+      213: -4326554908297171882
+    second: Perch_40
+  - first:
+      213: 6145991915201305836
+    second: Perch_41
+  - first:
+      213: 8056957292416760445
+    second: Perch_42
+  - first:
+      213: 3608896038227600633
+    second: Perch_43
+  - first:
+      213: 1223670283798254503
+    second: Perch_44
+  - first:
+      213: 284142646491140730
+    second: Perch_45
+  - first:
+      213: 8475274972130666469
+    second: Perch_46
+  - first:
+      213: -7332191725139828347
+    second: Perch_47
+  - first:
+      213: 3707717660324879758
+    second: Perch_48
+  - first:
+      213: -3148909271260142801
+    second: Perch_49
+  - first:
+      213: 1322524800903051455
+    second: Perch_50
+  - first:
+      213: -8187213666730276327
+    second: Perch_51
+  - first:
+      213: -3142112054736050012
+    second: Perch_52
+  - first:
+      213: -4728407490855185510
+    second: Perch_53
+  - first:
+      213: -3456100272779952322
+    second: Perch_54
+  - first:
+      213: -9045113304030218843
+    second: Perch_55
+  - first:
+      213: 5326458465957408940
+    second: Perch_56
+  - first:
+      213: 3991159205353439930
+    second: Perch_57
+  - first:
+      213: 5552953746098163148
+    second: Perch_58
+  - first:
+      213: -5616332179422528035
+    second: Perch_59
+  - first:
+      213: 5438556641523550203
+    second: Perch_60
+  - first:
+      213: 2149316367172834929
+    second: Perch_61
+  - first:
+      213: -7195609003801872055
+    second: Perch_62
+  - first:
+      213: -2892654991443539246
+    second: Perch_63
+  - first:
+      213: 4096763796803615743
+    second: Perch_64
+  - first:
+      213: 3725665570190062317
+    second: Perch_65
+  - first:
+      213: 2172686990686446160
+    second: Perch_66
+  - first:
+      213: 2021931068384655697
+    second: Perch_67
+  - first:
+      213: 8430893955659784387
+    second: Perch_68
+  - first:
+      213: 1782816427130759686
+    second: Perch_69
+  - first:
+      213: 3485340280308497186
+    second: Perch_70
+  - first:
+      213: 8393254958395975616
+    second: Perch_71
+  - first:
+      213: -4407196530719149858
+    second: Perch_72
+  - first:
+      213: 7366594667908233500
+    second: Perch_73
+  - first:
+      213: -3856134926008673773
+    second: Perch_74
+  - first:
+      213: -8630105196551129517
+    second: Perch_75
+  - first:
+      213: 2555250022787145302
+    second: Perch_76
+  - first:
+      213: -207577276014518759
+    second: Perch_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Perch_0
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 608
+        width: 164
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548105ab192e2e020800000000000000
+      internalID: 2369705469474248773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_1
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 610
+        width: 168
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617ca87bdb4063180800000000000000
+      internalID: -9136109581199816938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_2
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 570
+        width: 115
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f69fb8d29caea0620800000000000000
+      internalID: 2741261472981842287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_3
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 705
+        width: 60
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b656a3f9c09bf00800000000000000
+      internalID: 1132950659279448983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_4
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 715
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 614fb126839a0c630800000000000000
+      internalID: 3945339333205816342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_5
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 584
+        width: 106
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be418f41659a05e60800000000000000
+      internalID: 7949039529493009643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_6
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 554
+        width: 341
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098da8c55d758e3e0800000000000000
+      internalID: -2024271458610784112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_7
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 570
+        width: 202
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657026407c8836a90800000000000000
+      internalID: -7321858180820891818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_8
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 586
+        width: 190
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e31dc0d8ea512320800000000000000
+      internalID: 2531404421540942821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_9
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 586
+        width: 88
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7bb3c74a76b82500800000000000000
+      internalID: 371747605564341115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_10
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 594
+        width: 65
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04dbe2423ca437ae0800000000000000
+      internalID: -1552815244526568128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_11
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 618
+        width: 36
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16abebd35a57ea020800000000000000
+      internalID: 2354949007727311457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_12
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 693
+        width: 34
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a2dde67d283f670800000000000000
+      internalID: 8571338377605753472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_13
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 659
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ca61fa260a3d130800000000000000
+      internalID: 3590389673649155115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_14
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 691
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c417e88b67917c8d0800000000000000
+      internalID: -2826262243458518708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_15
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 667
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d2fab0d7b9216850800000000000000
+      internalID: 6368417217536258777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_16
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 570
+        width: 93
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3aea5328ab61ca0800000000000000
+      internalID: -6046440381289159768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_17
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 610
+        width: 67
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e44debeb2965ecd0800000000000000
+      internalID: -2529499978335959835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_18
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 675
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfce44cec29555550800000000000000
+      internalID: 6148918915721653500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_19
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 634
+        width: 70
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e5ff6b8429888870800000000000000
+      internalID: 8685342671435199968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_20
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 629
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1bda577ddba3080800000000000000
+      internalID: -9206837755115621984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_21
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 618
+        width: 41
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcee6d62d41f7aa20800000000000000
+      internalID: 3073690584370048715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_22
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 613
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d509dcc3f478770800000000000000
+      internalID: 8612939934934785288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_23
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 626
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1471099dbee29260800000000000000
+      internalID: 7103002060399932445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_24
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 632
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659003510560b2c80800000000000000
+      internalID: -8346570543378462378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_25
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 616
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ca26b39e9cf17b0800000000000000
+      internalID: -5251256636929823671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_26
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 597
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299d68b17a9e7b8d0800000000000000
+      internalID: -2830536936848434798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_27
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 637
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c631ffe54a8c1f400800000000000000
+      internalID: 356286453832946540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_28
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 628
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3149a64743230180800000000000000
+      internalID: -9150431228851568326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_29
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 592
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a5bad0dd73f08e0800000000000000
+      internalID: -1725098709702976985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_30
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 626
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34691a98de7d5520800000000000000
+      internalID: 2692447621000815675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_31
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 618
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d6f1ac176d55e20800000000000000
+      internalID: 3338810482975796524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_32
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 634
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac102bada6519ce50800000000000000
+      internalID: 6830013858563883466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_33
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 618
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce69bfb5e8e34740800000000000000
+      internalID: 5135204073594252995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_34
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 653
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f75fd978c9bce3d0800000000000000
+      internalID: -3175959366513764365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_35
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 594
+        width: 37
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03122a333c4992d90800000000000000
+      internalID: -7121997769603931856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_36
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 608
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0649c656f37c2bc10800000000000000
+      internalID: 2067934254014960736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_37
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 610
+        width: 35
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cebbd3212a878dd50800000000000000
+      internalID: 6762287477982870508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_38
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 590
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2f07d697cdeffd0800000000000000
+      internalID: -2306163545081843007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_39
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 618
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67bc6022649133520800000000000000
+      internalID: 2680513992224852854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_40
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 628
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c69b5eb3df4f3c0800000000000000
+      internalID: -4326554908297171882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_41
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 642
+        width: 30
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cec1ff18513fa4550800000000000000
+      internalID: 6145991915201305836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_42
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 614
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a7ef848ff00df60800000000000000
+      internalID: 8056957292416760445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_43
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 645
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f4eed573df551230800000000000000
+      internalID: 3608896038227600633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_44
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 624
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a31ffbc3a95bf010800000000000000
+      internalID: 1223670283798254503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_45
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 610
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72d4a54b3a71f300800000000000000
+      internalID: 284142646491140730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_46
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 624
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e76b97eea93e9570800000000000000
+      internalID: 8475274972130666469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_47
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 610
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5816bfd3972de3a90800000000000000
+      internalID: -7332191725139828347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_48
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 614
+        width: 46
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d5b175195747330800000000000000
+      internalID: 3707717660324879758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_49
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 655
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23ea9093b3dc44d0800000000000000
+      internalID: -3148909271260142801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_50
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 605
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb87874ac4d8a5210800000000000000
+      internalID: 1322524800903051455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_51
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 632
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a815e3c8c216e80800000000000000
+      internalID: -8187213666730276327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_52
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 570
+        width: 52
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a82cfcdbb9f464d0800000000000000
+      internalID: -3142112054736050012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_53
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 600
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93d7427072516eb0800000000000000
+      internalID: -4728407490855185510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_54
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 578
+        width: 38
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ff1d4fc177900d0800000000000000
+      internalID: -3456100272779952322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_55
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 580
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a57e108f5d497280800000000000000
+      internalID: -9045113304030218843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2172
+        height: 543
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0734601c16be940800000000000000
+      internalID: 5326458465957408940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_57
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 87
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab24f15b622736730800000000000000
+      internalID: 3991159205353439930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_58
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 17
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd0b52e20e001d40800000000000000
+      internalID: 5552953746098163148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_59
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 17
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dddbce0b3a7ce02b0800000000000000
+      internalID: -5616332179422528035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_60
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 61
+        width: 53
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf74ad46372a97b40800000000000000
+      internalID: 5438556641523550203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_61
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 49
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 176154f29d7e3dd10800000000000000
+      internalID: 2149316367172834929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_62
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94979c92cbf042c90800000000000000
+      internalID: -7195609003801872055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_63
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 18
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2da4f397c993bd7d0800000000000000
+      internalID: -2892654991443539246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_64
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 17
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffbf825b7f0aad830800000000000000
+      internalID: 4096763796803615743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_65
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 25
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2f41fb81934b330800000000000000
+      internalID: 3725665570190062317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_66
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 112
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0526aff7e4fe62e10800000000000000
+      internalID: 2172686990686446160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_67
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 77
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 159b46318975f0c10800000000000000
+      internalID: 2021931068384655697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_68
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 63
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c0e616426d800570800000000000000
+      internalID: 8430893955659784387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_69
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 97
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a2cde3816ddb810800000000000000
+      internalID: 1782816427130759686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_70
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 17
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22bf521d48a6e5030800000000000000
+      internalID: 3485340280308497186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_71
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 52
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c76a705ae4da7470800000000000000
+      internalID: 8393254958395975616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_72
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 75
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed0b62b0b1e76d2c0800000000000000
+      internalID: -4407196530719149858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_73
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 95
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19f4f012d66b3660800000000000000
+      internalID: 7366594667908233500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_74
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 45
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a964927b14c7ac0800000000000000
+      internalID: -3856134926008673773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_75
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 49
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35631594c05bb3880800000000000000
+      internalID: -8630105196551129517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_76
+      rect:
+        serializedVersion: 2
+        x: 1884
+        y: 37
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e59808b52167320800000000000000
+      internalID: 2555250022787145302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Perch_77
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 34
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e16b731998e1df0800000000000000
+      internalID: -207577276014518759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Perch_0: 2369705469474248773
+      Perch_1: -9136109581199816938
+      Perch_10: -1552815244526568128
+      Perch_11: 2354949007727311457
+      Perch_12: 8571338377605753472
+      Perch_13: 3590389673649155115
+      Perch_14: -2826262243458518708
+      Perch_15: 6368417217536258777
+      Perch_16: -6046440381289159768
+      Perch_17: -2529499978335959835
+      Perch_18: 6148918915721653500
+      Perch_19: 8685342671435199968
+      Perch_2: 2741261472981842287
+      Perch_20: -9206837755115621984
+      Perch_21: 3073690584370048715
+      Perch_22: 8612939934934785288
+      Perch_23: 7103002060399932445
+      Perch_24: -8346570543378462378
+      Perch_25: -5251256636929823671
+      Perch_26: -2830536936848434798
+      Perch_27: 356286453832946540
+      Perch_28: -9150431228851568326
+      Perch_29: -1725098709702976985
+      Perch_3: 1132950659279448983
+      Perch_30: 2692447621000815675
+      Perch_31: 3338810482975796524
+      Perch_32: 6830013858563883466
+      Perch_33: 5135204073594252995
+      Perch_34: -3175959366513764365
+      Perch_35: -7121997769603931856
+      Perch_36: 2067934254014960736
+      Perch_37: 6762287477982870508
+      Perch_38: -2306163545081843007
+      Perch_39: 2680513992224852854
+      Perch_4: 3945339333205816342
+      Perch_40: -4326554908297171882
+      Perch_41: 6145991915201305836
+      Perch_42: 8056957292416760445
+      Perch_43: 3608896038227600633
+      Perch_44: 1223670283798254503
+      Perch_45: 284142646491140730
+      Perch_46: 8475274972130666469
+      Perch_47: -7332191725139828347
+      Perch_48: 3707717660324879758
+      Perch_49: -3148909271260142801
+      Perch_5: 7949039529493009643
+      Perch_50: 1322524800903051455
+      Perch_51: -8187213666730276327
+      Perch_52: -3142112054736050012
+      Perch_53: -4728407490855185510
+      Perch_54: -3456100272779952322
+      Perch_55: -9045113304030218843
+      Perch_56: 5326458465957408940
+      Perch_57: 3991159205353439930
+      Perch_58: 5552953746098163148
+      Perch_59: -5616332179422528035
+      Perch_6: -2024271458610784112
+      Perch_60: 5438556641523550203
+      Perch_61: 2149316367172834929
+      Perch_62: -7195609003801872055
+      Perch_63: -2892654991443539246
+      Perch_64: 4096763796803615743
+      Perch_65: 3725665570190062317
+      Perch_66: 2172686990686446160
+      Perch_67: 2021931068384655697
+      Perch_68: 8430893955659784387
+      Perch_69: 1782816427130759686
+      Perch_7: -7321858180820891818
+      Perch_70: 3485340280308497186
+      Perch_71: 8393254958395975616
+      Perch_72: -4407196530719149858
+      Perch_73: 7366594667908233500
+      Perch_74: -3856134926008673773
+      Perch_75: -8630105196551129517
+      Perch_76: 2555250022787145302
+      Perch_77: -207577276014518759
+      Perch_8: 2531404421540942821
+      Perch_9: 371747605564341115
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -839,7 +839,7 @@ public static partial class LevelBuilder
         CreateAmbientParticles(camGo.transform, a.particleMaterial);
 
         // 3. Parallax Background Layers
-        CreateParallaxRig(a, level);
+        if (level == 0) CreateParallaxRig(a, level);
 
         // 4. AudioManager & GameManager
         GameObject audioGo = new GameObject("AudioManager");
@@ -3077,6 +3077,12 @@ public static partial class LevelBuilder
             "SHADOW STITCH   ·   Q / Y just before impact catches a hit and gives two bolts.",
             17, FontStyle.Bold, cyanGlow, TextAnchor.MiddleCenter, new Vector2(.5f, .5f),
             new Vector2(0, -187f), new Vector2(940, 32));
+        CreateText("DashGuide", tutModal.transform, uiFont,
+            "II + III   ·   AIR DASH\nX / B while airborne", 16, FontStyle.Bold, goldTrim, TextAnchor.MiddleCenter,
+            new Vector2(.5f,.5f), new Vector2(-277,-223), new Vector2(296,53));
+        CreateText("RechargeGuide", tutModal.transform, uiFont,
+            "DASH REFILL\nLand or break a blue lock", 16, FontStyle.Bold, cyanGlow, TextAnchor.MiddleCenter,
+            new Vector2(.5f,.5f), new Vector2(277,-223), new Vector2(296,53));
         Button tutBackBtn = CreateOrnateButton("TutorialBackButton", tutModal.transform, a.uiBtnSecondary, uiFont,
             "BACK", new Vector2(0f, -234f), new Vector2(220f, 48f), 18, warmWhite);
         uiMgr.tutorialBackButton = tutBackBtn;

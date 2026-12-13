@@ -109,7 +109,8 @@ namespace VesperTwilightCourier
                 return;
             }
 
-            float dt = Time.unscaledDeltaTime;
+            // Follow every simulated step during captures, while keeping hit-stop and pause smooth.
+            float dt = Mathf.Max(Time.deltaTime, Time.unscaledDeltaTime);
 
             // Handle orthographic zoom punch + smooth arena camera size transitions
             if (zoomPunchTimer > 0f)
@@ -201,6 +202,14 @@ namespace VesperTwilightCourier
                 smoothed.y += offset2D.y;
             }
 
+            // Protect the visible play area when a dash, long lift or revival overtakes the smoothing.
+            if (cam && !arenaLocked)
+            {
+                float lead = cam.orthographicSize * cam.aspect * .38f;
+                float lift = cam.orthographicSize * .50f;
+                smoothed.x = Mathf.Clamp(Mathf.Clamp(smoothed.x,target.position.x-lead,target.position.x+lead), minX, maxX);
+                smoothed.y = Mathf.Max(minY,Mathf.Clamp(smoothed.y,target.position.y-lift,target.position.y+lift));
+            }
             transform.position = smoothed;
         }
 

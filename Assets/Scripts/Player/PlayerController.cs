@@ -100,7 +100,35 @@ namespace VesperTwilightCourier
         public static bool DemoJumpHeld;
         public static bool DemoGlideHeld;
         public static bool DemoFlashDown;
+        public static bool DemoDashDown;
 #endif
+
+        float dashTime, dashDirection, dashBuffer;
+        bool dashReady = true;
+        public bool IsDashing => dashTime > 0;
+        public bool CanDash => dashReady && !IsDashing && GameManager.Instance && GameManager.Instance.CurrentLevel > 0;
+        public void RechargeDash() => dashReady = true;
+
+        private void DashInput()
+        {
+            if (!GameManager.Instance || GameManager.Instance.CurrentLevel <= 0) return;
+            bool pressed = Keyboard.current?.xKey.wasPressedThisFrame == true ||
+                           Keyboard.current?.leftCtrlKey.wasPressedThisFrame == true ||
+                           Gamepad.current?.buttonEast.wasPressedThisFrame == true;
+#if UNITY_EDITOR
+            if (DemoInputOverrideActive) { pressed=DemoDashDown; DemoDashDown=false; }
+#endif
+            dashBuffer = pressed ? .13f : Mathf.Max(0,dashBuffer-Time.deltaTime);
+            if (!CanDash || isGrounded || dashBuffer <= 0 || knockbackLockTimer > 0) return;
+            dashTime=.16f;
+            dashBuffer=0;
+            dashDirection=FacingDirection;
+            dashReady=false;
+            coyoteTimer=0;
+            AudioManager.Instance?.PlaySurge();
+            CameraController.Instance?.TriggerZoomPunch(-.23f,.19f);
+            if (jumpDustParticles) jumpDustParticles.Emit(10);
+        }
 
         private void Awake()
         {
@@ -156,6 +184,7 @@ namespace VesperTwilightCourier
                 fireCooldownTimer -= Time.deltaTime;
             }
             HandleSpriteFacing();
+            DashInput();
             if (aetherFlashPressedThisFrame)
             {
                 fireBufferTimer = 0.10f;
@@ -194,6 +223,15 @@ namespace VesperTwilightCourier
             }
 
             CheckGround();
+            if(isGrounded) dashReady=true;
+            if (IsDashing)
+            {
+                dashTime = Mathf.Max(0,dashTime-Time.fixedDeltaTime);
+                rb.gravityScale=0;
+                rb.linearVelocity=new Vector2(dashDirection*(IsDashing ? 28 : 16),0);
+                SetGlidingState(true);
+                return;
+            }
 
             if (knockbackLockTimer > 0f)
             {
@@ -439,7 +477,7 @@ namespace VesperTwilightCourier
                     continue;
                 }
 
-                if (col.GetComponent<Hazard>() != null ||
+                if (col.GetComponent<PrismLock>() != null || col.GetComponent<Hazard>() != null ||
                     col.GetComponent<PatrolEnemy>() != null ||
                     col.GetComponent<SwoopEnemy>() != null ||
                     col.GetComponent<AetherShooterEnemy>() != null ||
@@ -589,6 +627,8 @@ namespace VesperTwilightCourier
         {
             rb.gravityScale = baseGravityScale;
             rb.linearVelocity = Vector2.zero;
+            dashReady=true;
+            dashTime=dashBuffer=0;
             coyoteTimer = 0f;
             jumpBufferTimer = 0f;
             knockbackLockTimer = 0f;

@@ -7,18 +7,29 @@ A 2D Gothic action-platformer for **Unity 6000.5.1f1** (URP 2D, Unity Input Syst
 | Level | Route |
 | :--- | :--- |
 | **1 · Noctis Reach** | Cross the six rooftop districts, break Malakor’s Ward, and find the warning carved into his key. |
-| **2 · Floodgate Archive** | Ride shuttles through the intake, flooded stacks, and pressure yard. Shoot Storm-Lightning relays to open the floodgates all the way to the sluice vault. Jump the Brass Watch sweeps and shoot their exposed blue seals. Find the missing couriers in the ledger. |
-| **3 · Eclipse Crown** | Glide with tailwinds across broken spires and through the high belfry's crosswinds. Dodge Sun Hunters, power the gusts across Tempest Spire, and free the stolen flames from Vespera, the Hollow Sun. |
+| **2 · Floodgate Archive** | Dash through glass, climb above the rising ink and double back along the upper galleries to drain each stack. Open the ledger by taking the brass key from the Archivist. |
+| **3 · Eclipse Crown** | Chain dashes in a tailwind, silence the winged bells and outrun two eclipses. At the summit, find out why the first courier never returned. |
 
 Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Play** button opens level select. The campaign saves each level completion automatically and unlocks the next route. The pause menu has settings, resume, restart, level select, and quit. The older gallery and gameplay demonstration at the end are from Project 2.
 
 On Windows the first launch uses borderless fullscreen. Use **F11**, **Alt+Enter**, or **Settings → Fullscreen** to switch to a resizable window or back. Your choice is saved.
 
-| Shadow Stitch against a Sun Hunter | Vespera opens with a floor sweep |
+| Floodgate Archive | Eclipse Crown |
 | --- | --- |
-| ![Shadow Stitch](Screenshots/shadow_stitch.png) | ![The Hollow Sun](Screenshots/hollow_sun.png) |
+| ![The Archive intake](Screenshots/archive_intake.png) | ![The bell tower](Screenshots/crown_bell.png) |
+| ![The Archivist](Screenshots/archivist.png) | ![Vespera](Screenshots/vespera.png) |
 
-These two Project 3 previews were staged in Unity Play Mode.
+These are Unity Play Mode captures. The gameplay video and older gallery below cover the original Project 2.
+
+### The courier’s key
+
+From the Archive onward, jump, face the direction of travel and press **X**, **left Ctrl** or **gamepad B** to dash in the air. Gold locks consume a dash. Blue locks break and give it back. Aim at the moving diamond and dash just before you reach it. Landing also refills the dash. On long crossings, keep holding glide between diamonds.
+
+The first flooded stack teaches a reversal. Run right along the lower shelves, glide up the steam and turn left. Shoot the red seal on the upper gallery. Once the ink drains, head right again. The next stack has a longer climb and less time. At the vault, move clear of the Archivist’s stamps and ink drops, then shoot the blue key when the bird descends. Each opening allows up to three hits.
+
+### The bells
+
+A gold ring contracts as a Cantor prepares to sound. Shoot its eye or dash through the bell to silence it. The expanding red rim deals damage. Use the current to get through the gates while the eclipse is chasing you. An amber wind pushes you back.
 
 ### Shadow Stitch
 
@@ -28,9 +39,13 @@ Press **Q** or the gamepad’s **north face button** just before an attack conne
 
 The chains close behind you at the last lantern. Face the blue seals and fire. Once the last seal breaks, dodge the next cast. The heart glows blue for up to two hits after each attack. Watch the diamonds orbiting it to count the remaining hits.
 
-1. **Floor sweeps and pillars.** Jump over a horizontal warning. Move away from the marked column before it turns white.
-2. **Crossfire.** Break both seals. Stay low for the upper ray, then jump the return sweep.
-3. **Returning flames.** Weave between staggered pillars. Break the seals to start the central vent. Jump and hold glide to rise, then face the moving heart and shoot. The two wisps beside the vent replenish ammunition and a little health.
+1. **High Water** closes in from both sides. Jump the waves, move between the columns and stay low for the first half of Second Toll.
+2. **Carbon Copy** records three positions and strikes each in turn. Run away from the echoes. In Needle’s Eye, dash through the moving diamond for two extra bolts and a fresh dash.
+3. **Black Meridian** raises the opening. Destroy both seals, then jump into the central vent and hold glide. Rise above the flood and face the heart when it turns blue. The two wisps replenish bolts and a little health.
+
+When only one hit remains, the heart turns gold. Ride the vent and **dash right through the heart** to free Vespera. Missed the dash? Return to the central lift to refill it. Follow the flames to the last beacon.
+
+Losing a life during either boss returns you to the lantern and preserves the phase you reached. Restarting a level starts that fight from the beginning.
 
 ### Code walkthrough
 
@@ -39,9 +54,10 @@ The chains close behind you at the last lantern. Face the blue seals and fire. O
 
 - `Campaign.cs` tracks the highest consecutive completion in Unity's `PlayerPrefs`. `GameManager.cs` records it when a beacon is reached and controls selection, replay, and continue. `UIManager.cs` reads the same save to mark each route locked, unlocked, or complete.
 - `PlayerLightningBolt.cs` detects a relay using the existing swept projectile collision. `StormRelay.cs` opens its linked gate once and can turn on a wind corridor. `PlayerController.cs` reads `GlideCurrent.cs` volumes and applies their horizontal drift and slower descent while gliding.
-- `CampaignBuilder.cs` lays out the two new scenes from individually placed platform spans, checkpoints, hazards, and wind volumes. **Vesper → Build Campaign Scenes** rebuilds those routes and updates the campaign menus. Codex assisted with the Project 3 route design, implementation, and verification.
+- `CampaignBuilder.cs` shares scene setup with `DistrictBuilder.cs`, `CrownBuilder.cs` and `SunArenaBuilder.cs`. These place each platform, checkpoint, enemy and wind volume. **Vesper → Build Campaign Scenes** rebuilds those routes and updates the campaign menus. Codex assisted with the Project 3 route design, implementation, and verification.
 - `SealKeeper.cs` alternates between firing and opening its guard. `EclipseTarget.cs` connects the existing bolt sweep to these enemies and the Hollow Sun. Its SunRay uses one rectangle for warning and damage.
-- `HollowSun.cs` counts six hits per phase. It resets the seals, clears pending attacks, and changes the music between phases. Only the last hit unlocks the beacon. `SunArenaBuilder.cs` places the vent, chains and ammunition sources. Codex assisted with these encounters, the new story, and scripted testing.
+- `PrismLock.cs` checks dash position against the moving aperture. `Undertow.cs` drives the flood and chase fronts. `Cantor.cs` draws and tests a circular sound wave. `Archivist.cs` runs the vault encounter.
+- `HollowSun.cs` counts six hits per phase. `SolarVolley.cs` choreographs ten patterns. It resets the seals, clears pending attacks, and changes the music between phases. The final dash releases the first courier and unlocks the beacon. `SunArenaBuilder.cs` places the vent, chains and ammunition sources. Codex assisted with these encounters, the new story, and scripted testing.
 - `LevelGoal.cs` accepts the player's arrival at a beacon once. In Eclipse Crown it also calls `DawnEnding.cs`, which fades in a warm horizon and changes the scene lighting as the victory screen appears.
 
 ---
@@ -52,7 +68,7 @@ The chains close behind you at the last lantern. Face the blue seals and fire. O
 
 ---
 
-## Key Gameplay Features
+## Level 1 features
 
 - **Sculpted Diegetic Gothic HUD & Serif Typography**:
   - Top-left floating **Vesper portrait medallion**, **5 Life Soul diamonds** (starts with `3`, plus **3 Soul-Life Relics** across Aqueduct, Foundry & Belltower), a **100 HP bar with sculpted sapphire-filigree frame and delayed trail**, Storm-Lightning bolt pill, and shard tracker (`0/45`).
@@ -90,6 +106,8 @@ At the summit of District VI, past a **safe Vestibule Checkpoint (`Arch_6_Sanctu
 | **Move Left / Right** | `A` / `D` or `Left` / `Right` Arrow | Left Stick |
 | **Jump** | `Space`, `W`, or `Up` Arrow (hold for higher jump) | South Button (`A` / Cross) |
 | **Shadow-Cloak Glide** | Hold `Shift` (or `Space` after apex) | Hold South Button or Right Trigger |
+| **Air dash in Levels 2 and 3** | `X` or `Left Ctrl` in the air | East Button (`B` / Circle) |
+| **Shadow Stitch** | `Q` | North Button (`Y` / Triangle) |
 | **Shoot Storm-Lightning** | `Left-Click` (on playfield), `Right-Click`, `E`, or `F` | West Button (`X` / Square) |
 | **Stomp Enemy / Boss Crown** | Land cleanly on top of enemies or Stunned Malakor | Land cleanly on top |
 | **Pause / Retry / Confirm** | `Esc` / `P`, `R`, `Enter` | Start / HUD Pause |
@@ -103,7 +121,7 @@ At the summit of District VI, past a **safe Vestibule Checkpoint (`Arch_6_Sanctu
 
 ---
 
-## Verification Video & Screenshots Gallery
+## Original Project 2 video and screenshots
 
 - **Gameplay Demo Video (1:24, 1280×720 30 FPS Stereo Audio)**: [`DemoVideo/VesperTwilightCourier_Demo.mp4`](DemoVideo/VesperTwilightCourier_Demo.mp4) — showcases the **Title Screen**, District I Shadow-Cloak Glide, **Aqueduct Death & Checkpoint Respawn**, Districts II–V hazard gauntlets, the **5-Attack Malakor Boss Fight**, and the **DAWN RESTORED Win Screen**.
 
@@ -146,9 +164,13 @@ A deep design synthesis in [`GAME_DESIGN_RULES.md`](GAME_DESIGN_RULES.md) docume
 
 ## Tools & Credits
 
+- **Project 3**. OpenAI Codex assisted with level design, story, scripting, artwork direction, sound design and scripted testing. The built-in OpenAI image generator created [six scenery paintings and six sprites](Assets/Resources/Visions). [Art prompts](Tools/ART_PROMPTS.md) record the prompts used.
+- **New score**. [The synthesis script](Tools/audio/score.py) creates four original tracks, two ambience loops and ten effects. The Archive moves from *Tideglass* to *Escapement*. The Crown moves from *Above the Bells* to *Black Meridian*. Music and effects have independent volume controls.
+- [Playtest notes](PLAYTEST_NOTES.md) distinguish scripted checks from human playtesting.
+
 - **Game Engine**: Unity `6000.5.1f1` (Universal Render Pipeline 2D `17.5.0`, Input System `1.19.0`, uGUI `2.5.0`, C#).
 - **AI Tools Used (Full Disclosure)**:
-  - **Google Antigravity / Gemini**: Assisted with C# gameplay/editor scripting, level architecture iteration, and PlayMode test/video automation harnesses; all game design rules, character identity (*Vesper*), boss mechanics, and creative direction are original.
+  - **Google Antigravity / Gemini**: Assisted with C# gameplay/editor scripting, level architecture iteration, and PlayMode test/video automation harnesses; the original project introduced Vesper, Malakor and the rooftop districts.
   - **AI Image Generation (`image-generator`) + Python (`Pillow` / `NumPy`)**: Used to generate base illustrations for *Vesper*, enemies, tiles, Malakor keyframes, and sculpted Gothic UI frames (`Assets/Art/`), followed by Python chroma-keying, rim cleanup, and 9-slice framing.
   - **Custom Python DSP Audio Synthesis (`NumPy` / `wave`)**: All 17 stereo `44100 Hz` `.wav` sound effects and music tracks (`Assets/Audio/`) were procedurally synthesized cleanly in Python (zero copyrighted audio).
 - **Font**: Crimson Text by the Crimson Text Project Authors. The regular and bold fonts ship with the game under the SIL Open Font License. [Font license](Assets/StreamingAssets/Licenses/CrimsonText-OFL.txt)

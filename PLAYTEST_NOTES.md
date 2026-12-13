@@ -1,6 +1,25 @@
 # Playtest Notes — Vesper: Twilight Courier
 
-## Project 3 — Hollow Sun revision
+## Project 3 · Starfall revision · December 13, 2026
+
+The latest Unity Play Mode run started with only Level 1 complete. A scripted driver used movement, jump, glide, dash and fire through both levels. It knew the geometry and could read target positions. It used no teleports during the timed runs. The route checks observed the completion save reach two and then three. The test restored the editor's previous completion value on exit.
+
+| Route | In-game time | Checkpoints | Respawns | Game overs |
+| --- | ---: | ---: | ---: | ---: |
+| Floodgate Archive | 1:53.4 | 6 | 1 | 0 |
+| Eclipse Crown | 2:15.5 | 7 | 1 | 0 |
+
+- The Archive driver fell between shelves, returned to the Bindery, drained both stacks, defeated the Archivist and continued into the Crown.
+- The Crown driver lost a life at two hits remaining, resumed phase three with six hits and two seals, dashed through the golden heart and unlocked the final beacon.
+- Both runs ended with one dash badge and one parry badge. The camera check sampled the courier's position on every active gameplay frame. All samples stayed in the viewport. The four score clips loaded and played as each area and encounter started.
+- Separate staged checks placed an idle courier in the first flood and the first eclipse. Both returned the courier to the start with 70 HP. A subsequent missed airborne lock returned her with 40 HP. Leaving either boss encounter reset its entrance, exit and combat state. The field guide was checked from pause.
+- Unity's release checks validated the encounter objects, traversal gates and audio resources, exercised Level 1 combat and built the Windows player. The player started under Direct3D 11. The release ZIP passed the CRC check on 201 files.
+
+The two-to-five-minute target is for first-time players. A scripted driver cannot establish that timing or judge the difficulty curve. The Archive driver finished 6.6 seconds under two minutes. Remaining checks include new-player timing, gamepad use and a hosted WebGL session. The Project 3 images in the README come from the timed Play Mode run.
+
+## Historical results before the route redesign
+
+### Hollow Sun revision
 
 The first combat pass allowed the scripted driver to burn through the last boss in roughly 12 seconds. Each volley now opens the heart for two hits at most. A player can recover bolts at a Watch wisp when carrying fewer than five. Missed jumps high in the city now return to the last lantern sooner.
 
@@ -17,7 +36,7 @@ Separate Play Mode probes placed Vesper near a Sun Hunter and the last arena. A 
 
 For a human session, time each level separately, note the first missed relay, and check whether the player recognizes the blue opening without coaching. Try a controller and a narrow window. Browser play still needs a WebGL build.
 
-## Project 3 — Earlier route checks
+### Earlier route checks
 
 An initial scripted input run crossed the early Archive in under a minute and reached its last gate before landing a clean hit on the relay. The revised route adds the Pressure Yard, Turbine Bay, Overflow, and Sluice Vault. The Crown route now climbs through the High Belfry and Glass Canopy before the final relay-powered crossings. Uncharged relays now participate in the player's existing aim assist. Taller checkpoint triggers catch players who glide past the lanterns.
 
@@ -28,7 +47,7 @@ An initial scripted input run crossed the early Archive in under a minute and re
 
 The script used normal jump, glide, movement, and firing inputs through Unity physics. It used the known route and took every checkpoint. These are reference runs for route geometry and progression. First-time human timing, Level 1's complete run, and the itch.io browser build still need verification.
 
-## Project 3 — Release checks
+### Earlier release checks
 
 - Unity built a Windows player containing all three campaign scenes. The standalone executable started successfully with Direct3D 11.
 - The Level 1 editor check defeated all three of Malakor's phases, verified swept hits against the enemy colliders, and confirmed the first beacon unsealed. It exercised the boss logic directly.

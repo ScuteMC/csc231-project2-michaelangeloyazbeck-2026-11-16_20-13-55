@@ -1,6 +1,11 @@
 Shader "Vesper/Star Loom"
 {
-    Properties { [PerRendererData] _MainTex ("Sprite", 2D) = "white" {} }
+    Properties
+    {
+        _Ascent ("Ascent", 2D) = "black" {}
+        _Arena ("Arena", 2D) = "black" {}
+            _Vista ("World", 2D) = "black" {}
+ [PerRendererData] _MainTex ("Sprite", 2D) = "white" {} }
     SubShader
     {
         Tags { "Queue"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
@@ -14,7 +19,14 @@ Shader "Vesper/Star Loom"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             struct Attributes { float3 positionOS : POSITION; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
+            TEXTURE2D(_Arena);
+            SAMPLER(sampler_Arena);
+            TEXTURE2D(_Ascent);
+            SAMPLER(sampler_Ascent);
+            TEXTURE2D(_Vista);
+            SAMPLER(sampler_Vista);
             CBUFFER_START(UnityPerMaterial)
+            float _District, _Focus, _Route;
             float4 _Sky;
             float4 _Sun;
             float4 _Silk;
@@ -102,6 +114,36 @@ Shader "Vesper/Star Loom"
                 float pulse = silkLine(rr-w*1.25,.018+w*.042)*(1-w)*(1-w);
                 light += pulse*lerp(tint,whiteGold,_Pulse.w)*.82;
                 light += dawn*amber*exp2(-abs(uv.y-.43)*4.8)*.66;
+                if (_District > .5)
+                {
+                    // Two separate camera tracks pan inside the painted margins. No repeated edges.
+                    float scale = .78;
+                    float2 cover = min(float2(1,1),float2(aspect/1.77778,1.77778/aspect))*scale;
+                    float2 source = (uv-.5)*cover + .5;
+                    source.y += clamp(_Sky.y*.003-.045,-.08,.10);
+                    float2 pathA = source + float2(.21*saturate(_Route*1.95)-.105,0);
+                    float2 pathB = source + float2(.21*saturate((_Route-.38)*1.65)-.105,0);
+                    float3 first = SAMPLE_TEXTURE2D(_Vista,sampler_Vista,pathA).rgb;
+                    float3 ascent = SAMPLE_TEXTURE2D(_Ascent,sampler_Ascent,pathB).rgb;
+                    float3 world = lerp(first,ascent,smoothstep(.38,.49,_Route));
+                    float2 palace = (uv-.5)*cover*1.19+.5;
+                    float3 shrine = SAMPLE_TEXTURE2D(_Arena,sampler_Arena,palace).rgb;
+                    world = lerp(world,shrine,_Focus);
+                    float vignette = saturate(1.07 - dot(uv-.5,uv-.5)*.92);
+                    float mist = smoothstep(.19,.94,uv.y);
+                    world *= vignette*lerp(.29,.80,mist);
+                    if (_District < 1.5)
+                    {
+                        // Travelling caustics, suspended dust and droplets beneath the Archive's brasswork.
+                        float pool = sin(uv.y*56+t*1.7+sin(uv.x*38+t)*2);
+                        float ripple = sin(uv.x*53 + sin(uv.y*25+t) + pool);
+                        float shafts = saturate(.35 + .4*sin(x*19-uv.y*6+t*.24)+.28*sin(x*39-uv.y*12));
+                        world += tint*(.042*shafts + .037*pow(saturate(ripple*pool),3)*(1-mist));
+                        light *= .39;
+                    }
+                    else light *= .83;
+                    return half4(world*(1-opacity)+light,1);
+                }
                 return half4(light,opacity);
             }
             ENDHLSL
