@@ -124,6 +124,8 @@ namespace VesperTwilightCourier
             if (cam != null && cam.orthographic && Application.isPlaying)
             {
                 float targetOrtho = arenaLocked ? arenaOrthoSize : baseOrthoSize;
+                // Preserve the horizontal play area in narrow windows, especially during arena locks.
+                targetOrtho *= Mathf.Max(1f, (16f / 9f) / cam.aspect);
                 float punch = zoomPunchTimer > 0f ? zoomPunchDelta * (zoomPunchTimer / zoomPunchDuration) : 0f;
                 cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, targetOrtho + punch, dt * 4.5f);
             }

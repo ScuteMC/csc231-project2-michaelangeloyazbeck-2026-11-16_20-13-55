@@ -6,24 +6,49 @@ A 2D Gothic action-platformer for **Unity 6000.5.1f1** (URP 2D, Unity Input Syst
 
 | Level | Route |
 | :--- | :--- |
-| **1 · Noctis Reach** | Cross the original six rooftop districts, face Malakor, and light the first beacon. The opening Courtyard now shows the core controls as you enter. |
-| **2 · Floodgate Archive** | Ride shuttles through the intake, flooded stacks, and pressure yard. Shoot Storm-Lightning relays to open the floodgates all the way to the sluice vault. Recharging wisps keep the route recoverable if you spend your ammunition. |
-| **3 · Eclipse Crown** | Glide with tailwinds across broken spires and through the high belfry's crosswinds. In the finale, shoot the relays to power the gusts across Tempest Spire and light the last beacon to bring dawn back to Noctis Reach. |
+| **1 · Noctis Reach** | Cross the six rooftop districts, break Malakor’s Ward, and find the warning carved into his key. |
+| **2 · Floodgate Archive** | Ride shuttles through the intake, flooded stacks, and pressure yard. Shoot Storm-Lightning relays to open the floodgates all the way to the sluice vault. Jump the Brass Watch sweeps and shoot their exposed blue seals. Find the missing couriers in the ledger. |
+| **3 · Eclipse Crown** | Glide with tailwinds across broken spires and through the high belfry's crosswinds. Dodge Sun Hunters, power the gusts across Tempest Spire, and free the stolen flames from Vespera, the Hollow Sun. |
 
-Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Play** button opens level select. The campaign saves each level completion automatically and unlocks the next route. The pause menu has settings, resume, restart, level select, and quit. The screenshots and gameplay demonstration below are from Project 2.
+Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Play** button opens level select. The campaign saves each level completion automatically and unlocks the next route. The pause menu has settings, resume, restart, level select, and quit. The older gallery and gameplay demonstration at the end are from Project 2.
+
+On Windows the first launch uses borderless fullscreen. Use **F11**, **Alt+Enter**, or **Settings → Fullscreen** to switch to a resizable window or back. Your choice is saved.
+
+| Shadow Stitch against a Sun Hunter | Vespera opens with a floor sweep |
+| --- | --- |
+| ![Shadow Stitch](Screenshots/shadow_stitch.png) | ![The Hollow Sun](Screenshots/hollow_sun.png) |
+
+These two Project 3 previews were staged in Unity Play Mode.
+
+### Shadow Stitch
+
+Press **Q** or the gamepad’s **north face button** just before an attack connects. The cloak catches the next hit within 0.36 seconds, grants two lightning bolts, and protects Vesper through the rest of the strike. A successful parry recovers in 2.25 seconds. A miss takes 3.8 seconds. Watch the badge above the glide indicator. Falling into the canal still costs health.
+
+### The Hollow Sun
+
+The chains close behind you at the last lantern. Face the blue seals and fire. Once the last seal breaks, dodge the next cast. The heart glows blue for up to two hits after each attack. Watch the diamonds orbiting it to count the remaining hits.
+
+1. **Floor sweeps and pillars.** Jump over a horizontal warning. Move away from the marked column before it turns white.
+2. **Crossfire.** Break both seals. Stay low for the upper ray, then jump the return sweep.
+3. **Returning flames.** Weave between staggered pillars. Break the seals to start the central vent. Jump and hold glide to rise, then face the moving heart and shoot. The two wisps beside the vent replenish ammunition and a little health.
 
 ### Code walkthrough
+
+- `ShadowStitch.cs` checks the parry window before `PlayerHealth.cs` spends a shield or health. The cooldown follows game time and stops when paused.
+- `StarLoom.cs` places a camera-sized plane behind the city. `StarLoom.shader` draws the aurora, eclipse and ripples using the camera aspect ratio, time and the position of the Hollow Sun.
 
 - `Campaign.cs` tracks the highest consecutive completion in Unity's `PlayerPrefs`. `GameManager.cs` records it when a beacon is reached and controls selection, replay, and continue. `UIManager.cs` reads the same save to mark each route locked, unlocked, or complete.
 - `PlayerLightningBolt.cs` detects a relay using the existing swept projectile collision. `StormRelay.cs` opens its linked gate once and can turn on a wind corridor. `PlayerController.cs` reads `GlideCurrent.cs` volumes and applies their horizontal drift and slower descent while gliding.
 - `CampaignBuilder.cs` lays out the two new scenes from individually placed platform spans, checkpoints, hazards, and wind volumes. **Vesper → Build Campaign Scenes** rebuilds those routes and updates the campaign menus. Codex assisted with the Project 3 route design, implementation, and verification.
+- `SealKeeper.cs` alternates between firing and opening its guard. `EclipseTarget.cs` connects the existing bolt sweep to these enemies and the Hollow Sun. Its SunRay uses one rectangle for warning and damage.
+- `HollowSun.cs` counts six hits per phase. It resets the seals, clears pending attacks, and changes the music between phases. Only the last hit unlocks the beacon. `SunArenaBuilder.cs` places the vent, chains and ammunition sources. Codex assisted with these encounters, the new story, and scripted testing.
 - `LevelGoal.cs` accepts the player's arrival at a beacon once. In Eclipse Crown it also calls `DawnEnding.cs`, which fades in a warm horizon and changes the scene lighting as the victory screen appears.
 
 ---
 
 ## Storyline & Goal
 
-**The Falling Eclipse**: An eternal eclipse locks the rooftop citadel of **Noctis Reach** in frost. As **Vesper**, Shadow-Stitcher Courier, fly across six escalating districts (`x = -2 .. 496`, ~3-minute challenge run), gather crackling **Storm-Lightnings**, break **Malakor, The Eclipse Warden**, and ignite the **Sanctum Beacon** to restore dawn.
+**The Falling Eclipse**: An eternal eclipse locks the rooftop citadel of **Noctis Reach** in frost. As **Vesper**, Shadow-Stitcher Courier, fly across six escalating districts (`x = -2 .. 496`, ~3-minute challenge run), gather crackling **Storm-Lightnings**, break **Malakor, The Eclipse Warden**, and ignite the **Sanctum Beacon** to recover the first flame. The Archive reveals where the other couriers went and why the Crown still shines.
 
 ---
 
@@ -45,7 +70,7 @@ Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Pl
 
 ---
 
-## Multi-Phase Final Boss: Malakor, The Eclipse Warden
+## Level 1 Boss: Malakor, The Eclipse Warden
 
 At the summit of District VI, past a **safe Vestibule Checkpoint (`Arch_6_SanctumApproach` & `Checkpoint 5`)**, **Malakor, The Eclipse Warden** (`FinalBossAI.cs` — **220 HP**, 6 states including aerial **Meteor Leap Slam**, dynamically escalating **158 BPM boss theme** `bgm_boss_warden.wav`, closing `BossArenaGate`, crimson Phase III flashes, and wide-framing arena camera) guards the Sanctum Beacon:
 

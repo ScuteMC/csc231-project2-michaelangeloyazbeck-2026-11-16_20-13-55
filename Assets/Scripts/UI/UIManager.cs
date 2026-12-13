@@ -144,8 +144,8 @@ namespace VesperTwilightCourier
         private static readonly string[] StorySlideBodies =
         {
             "Endless night froze Noctis Reach.",
-            "The Eclipse Warden seals the Beacon.",
-            "Shoot Lightning. Shatter his dark."
+            "Malakor chained the first flame.",
+            "Vesper swore to carry it home."
         };
 
         private void Awake()
@@ -450,7 +450,13 @@ namespace VesperTwilightCourier
             }
             if (winEndingText != null)
             {
-                winEndingText.gameObject.SetActive(level == Campaign.LevelCount - 1);
+                winEndingText.gameObject.SetActive(true);
+                winEndingText.text = level switch
+                {
+                    0 => "Malakor drops his key. A warning is cut into the iron.\n“Find the Archive. The Crown feeds on fire.”",
+                    1 => "The ledger lists a thousand couriers. Every flame went to the Crown.\nVesper turns the sluices. This time the wind will blow the other way.",
+                    _ => "A thousand stolen flames fly back to a thousand windows.\nVesper keeps one for the long walk home."
+                };
             }
             PopulateWinStats(shards, total, seconds, deaths);
             ShowOnlyPanel(GameState.Victory);
@@ -746,7 +752,9 @@ namespace VesperTwilightCourier
 
             if (bossNameText != null)
             {
-                bossNameText.text = $"MALAKOR, THE ECLIPSE WARDEN   ({currentHp}/{maxHp})";
+                bossNameText.text = GameManager.Instance?.CurrentLevel == 2
+                    ? $"VESPERA, THE HOLLOW SUN   ({currentHp}/{maxHp})"
+                    : $"MALAKOR, THE ECLIPSE WARDEN   ({currentHp}/{maxHp})";
             }
 
             if (bossPhaseText != null)

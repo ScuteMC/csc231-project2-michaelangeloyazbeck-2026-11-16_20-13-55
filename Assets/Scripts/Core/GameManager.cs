@@ -49,6 +49,7 @@ namespace VesperTwilightCourier
 
         [Header("Boss Encounter")]
         public FinalBossAI finalBoss;
+        public StarLoom sky { get; private set; }
 
         private bool subScreenOpenedFromPause;
         private bool changingScene;
@@ -96,6 +97,8 @@ namespace VesperTwilightCourier
             if (playerController != null)
             {
                 CurrentRespawnPosition = playerController.transform.position;
+                sky = Camera.main.gameObject.AddComponent<StarLoom>();
+                playerController.gameObject.AddComponent<ShadowStitch>();
             }
 
             CollectibleShard[] shardsInScene = Object.FindObjectsByType<CollectibleShard>(FindObjectsSortMode.None);
@@ -125,8 +128,46 @@ namespace VesperTwilightCourier
             }
         }
 
+#if UNITY_STANDALONE && !UNITY_EDITOR
+        // Migrate old builds whose saved Unity window mode overrides the new defaults.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void RestoreDisplay()
+        {
+            if (PlayerPrefs.GetInt("Vesper.Borderless", 1) == 1)
+                SetDisplay(true);
+        }
+
+        private static void SetDisplay(bool full)
+        {
+            var desktop = Screen.currentResolution;
+            int width = full ? desktop.width : Mathf.Min(1280, desktop.width * 4 / 5);
+            int height = full ? desktop.height : Mathf.Min(720, desktop.height * 4 / 5);
+            Screen.SetResolution(width, height, full ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
+            PlayerPrefs.SetInt("Vesper.Borderless", full ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+#endif
+
+        public void ToggleDisplay()
+        {
+#if UNITY_STANDALONE && !UNITY_EDITOR
+            SetDisplay(!Screen.fullScreen);
+#elif UNITY_WEBGL && !UNITY_EDITOR
+            Screen.fullScreen = !Screen.fullScreen;
+#endif
+        }
+
         private void Update()
         {
+#if UNITY_STANDALONE && !UNITY_EDITOR
+            Keyboard keys = Keyboard.current;
+            if (keys != null && (keys.f11Key.wasPressedThisFrame ||
+                (keys.altKey.isPressed && keys.enterKey.wasPressedThisFrame)))
+            {
+                ToggleDisplay();
+                return;
+            }
+#endif
             if (CurrentState == GameState.Playing)
             {
                 ElapsedTime += Time.deltaTime;

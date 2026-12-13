@@ -1,6 +1,23 @@
 # Playtest Notes — Vesper: Twilight Courier
 
-## Project 3 — Campaign route checks
+## Project 3 — Hollow Sun revision
+
+The first combat pass allowed the scripted driver to burn through the last boss in roughly 12 seconds. Each volley now opens the heart for two hits at most. A player can recover bolts at a Watch wisp when carrying fewer than five. Missed jumps high in the city now return to the last lantern sooner.
+
+| Route | Scripted completion | Checkpoints | Respawns | Game overs |
+| :--- | ---: | ---: | ---: | ---: |
+| Floodgate Archive | 2:11.6 | 8 | 1 | 0 |
+| Eclipse Crown | 2:50.3 | 9 | 1 | 0 |
+
+Unity Play Mode used simulated movement, jump, glide and fire inputs through both routes. The driver took every checkpoint, broke all 24 locks, fought through three phases and reached the last beacon. It knew the geometry and target positions. These timings predate the new optional parry and sky treatment. They do not measure first-time human difficulty.
+
+A second headless run on the revised code cleared the Archive in 2:11.7 with one respawn. The Crown took 5:01.3 with six respawns and one game over, including four attempts at the final boss. The driver never pressed parry. This is slightly over the five-minute target. Test the difficulty with first-time players before claiming the pacing target is met.
+
+Separate Play Mode probes placed Vesper near a Sun Hunter and the last arena. A direct damage call during Shadow Stitch left health unchanged and granted two bolts. A subsequent lethal hit outside the parry reset the entrance and kept the exit sealed. Preview captures use these staged positions. The Level 1 batch check exercises Malakor and projectile collisions directly.
+
+For a human session, time each level separately, note the first missed relay, and check whether the player recognizes the blue opening without coaching. Try a controller and a narrow window. Browser play still needs a WebGL build.
+
+## Project 3 — Earlier route checks
 
 An initial scripted input run crossed the early Archive in under a minute and reached its last gate before landing a clean hit on the relay. The revised route adds the Pressure Yard, Turbine Bay, Overflow, and Sluice Vault. The Crown route now climbs through the High Belfry and Glass Canopy before the final relay-powered crossings. Uncharged relays now participate in the player's existing aim assist. Taller checkpoint triggers catch players who glide past the lanterns.
 

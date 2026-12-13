@@ -2866,7 +2866,7 @@ public static partial class LevelBuilder
         CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1280f, 720f);
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         canvasGo.AddComponent<GraphicRaycaster>();
         UIManager uiMgr = canvasGo.AddComponent<UIManager>();
@@ -2906,7 +2906,7 @@ public static partial class LevelBuilder
         titleDivImg.preserveAspect = true;
 
         Text titlePitch = CreateText("TitlePitch", titlePanel.transform, uiFont,
-            "Outfly the eclipse. Break the Warden.",
+            "A thousand couriers vanished. You carry the last flame.",
             16, FontStyle.Normal, warmWhite, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, -24f), new Vector2(520f, 30f));
         AddUiShadow(titlePitch, new Color(0f, 0f, 0f, 0.85f), new Vector2(1f, -2f));
@@ -3017,9 +3017,12 @@ public static partial class LevelBuilder
         CreateUiImage("LoreDivider", loreModal.transform, a.uiDivider, new Vector2(0.5f, 0.5f), new Vector2(0f, 146f), new Vector2(460f, 16f));
 
         CreateText("LoreContent", loreModal.transform, uiFont,
-            "NOCTIS REACH — Locked in Eternal Eclipse.\n\n" +
-            "VESPER — Shadow-Stitcher flying the dusk-woven cloak.\n\n" +
-            "MISSION — Gather Storm-Lightnings, shatter Malakor's Ward, ignite Dawn.",
+            "Every winter, the couriers of Noctis Reach carry a flame to the Crown.\n" +
+            "Every spring, the Crown returns the light.\n\n" +
+            "This winter has lasted a thousand deliveries.\n" +
+            "Malakor has chained the beacon shut. No one knows why.\n\n" +
+            "Vesper stitches a pocket into her cloak for the last flame.\n" +
+            "This time, she means to bring it back.",
             19, FontStyle.Normal, warmWhite, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 12f), new Vector2(700f, 220f));
 
@@ -3070,6 +3073,10 @@ public static partial class LevelBuilder
             "STOMP FOES", "LAND ON TOP", "Crush drones & Stunned Boss.", goldTrim,
             a.gargoyleFrames != null && a.gargoyleFrames.Length > 0 ? a.gargoyleFrames : a.sentinelFrames, 9f, 6f, 0f);
 
+        CreateText("ParryGuide", tutModal.transform, uiFont,
+            "SHADOW STITCH   ·   Q / Y just before impact catches a hit and gives two bolts.",
+            17, FontStyle.Bold, cyanGlow, TextAnchor.MiddleCenter, new Vector2(.5f, .5f),
+            new Vector2(0, -187f), new Vector2(940, 32));
         Button tutBackBtn = CreateOrnateButton("TutorialBackButton", tutModal.transform, a.uiBtnSecondary, uiFont,
             "BACK", new Vector2(0f, -234f), new Vector2(220f, 48f), 18, warmWhite);
         uiMgr.tutorialBackButton = tutBackBtn;
@@ -3435,7 +3442,7 @@ public static partial class LevelBuilder
             new Color(0.03f, 0.04f, 0.11f, 0.78f));
         uiMgr.settingsPanel = settingsPanel;
         GameObject settingsModal = CreateOrnatePanel("SettingsModal", settingsPanel.transform, a.uiPanelOrnate,
-            Vector2.zero, new Vector2(510f, 410f));
+            Vector2.zero, new Vector2(540f, 420f));
         Vector2 center = new Vector2(0.5f, 0.5f);
         CreateText("SettingsTitle", settingsModal.transform, uiFont, "SETTINGS", 34, FontStyle.Bold, cyanGlow,
             TextAnchor.MiddleCenter, center, new Vector2(0f, 145f), new Vector2(420f, 46f));
@@ -3450,10 +3457,13 @@ public static partial class LevelBuilder
         uiMgr.effectsVolumeSlider = CreateSlider("EffectsVolumeSlider", settingsModal.transform, a.uiWhiteSprite,
             center, new Vector2(0f, -21f), new Vector2(280f, 24f), out _);
         Button settingsMuteBtn = CreateOrnateButton("SettingsMuteButton", settingsModal.transform, a.uiBtnSecondary, uiFont,
-            "MUTE", new Vector2(0f, -72f), new Vector2(220f, 38f), 16, warmWhite);
+            "MUTE", new Vector2(-103f, -72f), new Vector2(192f, 38f), 16, warmWhite);
         uiMgr.settingsMuteButton = settingsMuteBtn;
         uiMgr.settingsMuteButtonText = settingsMuteBtn.GetComponentInChildren<Text>();
         UnityEventTools.AddPersistentListener(settingsMuteBtn.onClick, uiMgr.OnToggleMuteClicked);
+        Button display = CreateOrnateButton("FullscreenButton", settingsModal.transform, a.uiBtnSecondary, uiFont,
+            "FULLSCREEN", new Vector2(103f, -72f), new Vector2(192f, 38f), 16, warmWhite);
+        UnityEventTools.AddPersistentListener(display.onClick, gm.ToggleDisplay);
         Button settingsBackBtn = CreateOrnateButton("SettingsBackButton", settingsModal.transform, a.uiBtnPrimary, uiFont,
             "BACK", new Vector2(0f, -132f), new Vector2(220f, 42f), 17, Color.white);
         UnityEventTools.AddPersistentListener(settingsBackBtn.onClick, gm.CloseSubScreen);
@@ -3464,34 +3474,34 @@ public static partial class LevelBuilder
         GameObject winPanel = CreateFullScreenPanel("WinPanel", canvasGo.transform, a.uiWhiteSprite, new Color(0.03f, 0.05f, 0.14f, 0.80f));
         uiMgr.winPanel = winPanel;
 
-        GameObject winModal = CreateOrnatePanel("WinModal", winPanel.transform, a.uiPanelOrnate, Vector2.zero, new Vector2(680f, 440f));
+        GameObject winModal = CreateOrnatePanel("WinModal", winPanel.transform, a.uiPanelOrnate, Vector2.zero, new Vector2(680f, 504f));
         Text winTitle = CreateText("WinTitle", winModal.transform, uiFont, "DAWN RESTORED", 32, FontStyle.Bold,
-            goldTrim, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0f, 126f), new Vector2(520f, 44f));
+            goldTrim, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0f, 164f), new Vector2(520f, 44f));
         AddUiShadow(winTitle, new Color(0f, 0f, 0f, 0.85f), new Vector2(2f, -2f));
         uiMgr.winTitleText = winTitle;
-        CreateUiImage("WinDivider", winModal.transform, a.uiDivider, new Vector2(0.5f, 0.5f), new Vector2(0f, 94f), new Vector2(420f, 18f));
+        CreateUiImage("WinDivider", winModal.transform, a.uiDivider, new Vector2(0.5f, 0.5f), new Vector2(0f, 130f), new Vector2(420f, 18f));
 
         uiMgr.winSummaryText = CreateText("WinSummaryText", winModal.transform, uiFont,
             $"RANK S · TWILIGHT LEGEND\n\n{gm.totalShards}/{gm.totalShards} SHARDS · 00:00 · 0 RETRIES",
             20, FontStyle.Bold, warmWhite, TextAnchor.MiddleCenter,
-            new Vector2(0.5f, 0.5f), new Vector2(0f, 22f), new Vector2(580f, 96f));
+            new Vector2(0.5f, 0.5f), new Vector2(0f, 68f), new Vector2(580f, 96f));
 
         uiMgr.winEndingText = CreateText("WinEndingText", winModal.transform, uiFont,
             "The last beacon breaks the eclipse. Noctis Reach sees dawn again.", 18, FontStyle.Normal,
-            warmWhite, TextAnchor.MiddleCenter, menuCenter, new Vector2(0f, -58f), new Vector2(540f, 36f));
+            warmWhite, TextAnchor.MiddleCenter, menuCenter, new Vector2(0f, -10f), new Vector2(540f, 58f));
         uiMgr.winEndingText.gameObject.SetActive(false);
 
         uiMgr.winContinueButton = CreateOrnateButton("WinContinueButton", winModal.transform, a.uiBtnPrimary, uiFont,
-            "CONTINUE", new Vector2(0f, -67f), new Vector2(250f, 48f), 19, Color.white);
+            "CONTINUE", new Vector2(0f, -83f), new Vector2(250f, 48f), 19, Color.white);
         UnityEventTools.AddPersistentListener(uiMgr.winContinueButton.onClick, gm.ContinueCampaign);
 
         Button winPlayAgainBtn = CreateOrnateButton("WinPlayAgainButton", winModal.transform, a.uiBtnSecondary, uiFont,
-            "REPLAY", new Vector2(-114f, -127f), new Vector2(206f, 44f), 17, Color.white);
+            "REPLAY", new Vector2(-114f, -144f), new Vector2(206f, 44f), 17, Color.white);
         uiMgr.winPlayAgainButton = winPlayAgainBtn;
         UnityEventTools.AddPersistentListener(winPlayAgainBtn.onClick, gm.RestartLevel);
 
         Button winMenuBtn = CreateOrnateButton("WinMenuButton", winModal.transform, a.uiBtnSecondary, uiFont,
-            "LEVEL SELECT", new Vector2(114f, -127f), new Vector2(206f, 44f), 17, warmWhite);
+            "LEVEL SELECT", new Vector2(114f, -144f), new Vector2(206f, 44f), 17, warmWhite);
         uiMgr.winMenuButton = winMenuBtn;
         UnityEventTools.AddPersistentListener(winMenuBtn.onClick, gm.ReturnToLevelSelect);
 

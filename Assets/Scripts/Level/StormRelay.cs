@@ -16,6 +16,7 @@ namespace VesperTwilightCourier
             if (IsCharged) return false;
 
             IsCharged = true;
+            if (GameManager.Instance) GameManager.Instance.sky?.Ripple(transform.position);
             GetComponent<SpriteRenderer>().color = new Color(0.62f, 1f, 0.84f);
             if (gate != null) gate.SetActive(false);
             if (poweredCurrent != null) poweredCurrent.SetActive(true);

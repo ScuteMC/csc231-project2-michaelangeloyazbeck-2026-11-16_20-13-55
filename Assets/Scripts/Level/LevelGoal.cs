@@ -73,7 +73,7 @@ namespace VesperTwilightCourier
                     }
                     if (UIManager.Instance != null)
                     {
-                        UIManager.Instance.ShowBanner("SEALED BY MALAKOR", 2.0f);
+                        UIManager.Instance.ShowBanner(dawnEnding != null ? "SEALED BY THE HOLLOW SUN" : "SEALED BY MALAKOR", 2.0f);
                     }
                 }
                 return;

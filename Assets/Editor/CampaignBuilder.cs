@@ -11,7 +11,7 @@ public static partial class LevelBuilder
 {
     private const float RoofFoundation = -9f;
     private const float ArchiveBeaconX = 925f;
-    private const float CrownBeaconX = 923f;
+    private const float CrownBeaconX = 950f;
 
     [MenuItem("Vesper/Build Campaign Scenes")]
     public static void BuildCampaignScenes()
@@ -26,6 +26,19 @@ public static partial class LevelBuilder
         if (onboarding != null)
         {
             onboarding.tutorialMessage = CourtyardControls;
+        }
+        foreach (var lesson in Object.FindObjectsByType<TutorialTrigger>(FindObjectsSortMode.None))
+        {
+            lesson.tutorialMessage = lesson.name switch
+            {
+                "Tut_3_Updraft" => "HOLD GLIDE IN STEAM TO RISE",
+                "Tut_4_Spikes" => "Q / Y JUST BEFORE A HIT  ·  PARRY FOR BOLTS",
+                "Tut_5_Sentinels" => "E OR CLICK  ·  FIRE STORM-LIGHTNING",
+                "Tut_6_Zone4" => "THE BELLS STILL CALL FOR A COURIER",
+                "Tut_7_Zone5" => "SAVE BOLTS FOR MALAKOR’S WARD",
+                "Tut_8_Zone6" => "BREAK HIS WARD  ·  STRIKE WHEN STUNNED",
+                _ => lesson.tutorialMessage
+            };
         }
         RebuildMenus(assets, scene);
     }
@@ -112,6 +125,26 @@ public static partial class LevelBuilder
         CreatePopUpSpikes("VaultGrate", new Vector2(848, 16), 2.9f, PopUpSpikes.TrapMode.TimedCycle, 0.55f, assets, route);
         BuildRelayGate("Vault", 853, 859, 16, assets, route);
         CreateSentinel("FinalSluiceSentinel", new Vector2(895, 16.5f), -4f, 4f, 3.2f, assets, route);
+        MarkSection("BRASS WATCH", 78, 3, "JUMP THE RAY  ·  SHOOT WHEN BLUE", assets, route);
+        Keeper(90, 3, 2, false, assets, route);
+        Keeper(222, 8, 3, false, assets, route);
+        Keeper(301, 8.4f, 3, false, assets, route);
+        Keeper(382, 9.5f, 3, false, assets, route);
+        Keeper(538, 13, 4, false, assets, route);
+        Keeper(608, 14.6f, 4, false, assets, route);
+        Keeper(699, 13.8f, 4, false, assets, route);
+        Keeper(749, 12, 4, false, assets, route);
+        Keeper(830, 15, 5, false, assets, route);
+        Keeper(900, 15.5f, 5, false, assets, route);
+        CreateSentinel("Intake Bailiff", new Vector2(54, 4), -4, 4, 3.1f, assets, route);
+        CreateGargoyle("Stack Watch", new Vector2(201, 11), 6, 3.7f, assets, route);
+        CreatePlagueCaster("Pressure Scribe", new Vector2(477, 12.5f), assets, route);
+        CreatePopUpSpikes("Pipe Teeth", new Vector2(671, 15.3f), 3, PopUpSpikes.TrapMode.TimedCycle, .12f, assets, route);
+        CreatePendulumScythe("Lock Blade", new Vector2(796, 20.9f), 5, 42, 2.6f, .7f, assets, route);
+        CreateGargoyle("Vault Keeper", new Vector2(875, 19), 7, 4, assets, route);
+        MarkSection("THE LEDGER", 339, 9, "EVERY PAGE BEARS A COURIER’S NAME", assets, route);
+        MarkSection("THE LAST ENTRY", 585, 13.5f, "VESPER  ·  ONE FLAME DUE AT THE CROWN", assets, route);
+        MarkSection("REVERSE FLOW", 735, 12, "TURN THE WIND AGAINST THE CROWN", assets, route);
         FinishRoute(assets, route, roofs, exit, 16.2f, 936, new Color(0.50f, 0.95f, 0.85f));
     }
 
@@ -131,7 +164,7 @@ public static partial class LevelBuilder
             ("AshLedge", 624, 643, 18.1f), ("SpiralWall", 649, 665, 19.3f), ("MoonwardRoof", 670, 689, 20),
             ("OldWardenRail", 718, 733, 19.4f), ("MarchRoof", 739, 752, 21), ("CrownPerch", 757, 775, 22),
             ("UnlitDuct", 808, 827, 22), ("TempestLookout", 833, 846, 23.5f), ("WindwardSeal", 852, 870, 24.6f),
-            ("CrownAltar", 908, 937, 24.4f));
+            ("CrownAltar", 908, 960, 24.4f));
 
         MarkSection("WINDWARD WALK", 5, 0, "GLIDE INSIDE THE WIND TO RIDE IT", assets, route);
         CreateWind("PracticeTailwind", 21, 43, -1, 5.5f, 4f, assets, route);
@@ -181,7 +214,32 @@ public static partial class LevelBuilder
         GameObject altarWind = CreateWind("AltarTailwind", 868, 910, 22.3f, 32f, 8.8f, assets, route);
         BuildRelayGate("Altar", 862.8f, 867.5f, 24.6f, assets, route, altarWind);
         CreateGargoyle("AltarGargoyle", new Vector2(911, 28), 6.9f, 4.5f, assets, route);
-        return FinishRoute(assets, route, roofs, exit, 24.4f, 938, new Color(0.94f, 0.68f, 1f));
+        MarkSection("SUN HUNTERS", 94, 1, "MOVE OUT OF THE BEAM  ·  FIRE ON BLUE", assets, route);
+        Keeper(103, 1, 3, true, assets, route);
+        Keeper(135, 4.2f, 3, true, assets, route);
+        Keeper(217, 7.4f, 4, false, assets, route);
+        Keeper(282, 9.3f, 4, true, assets, route);
+        Keeper(369, 10.8f, 4, true, assets, route);
+        Keeper(490, 14.3f, 4, false, assets, route);
+        Keeper(559, 16.1f, 4, true, assets, route);
+        Keeper(593, 18.5f, 4, false, assets, route);
+        Keeper(639, 18.1f, 4, true, assets, route);
+        Keeper(660, 19.3f, 4, false, assets, route);
+        Keeper(684, 20, 4, true, assets, route);
+        Keeper(729, 19.4f, 4, false, assets, route);
+        Keeper(823, 22, 5, true, assets, route);
+        Keeper(842, 23.5f, 5, false, assets, route);
+        CreatePlagueCaster("Spire Scribe", new Vector2(121, 2.5f), assets, route);
+        CreateGargoyle("Glass Raptor", new Vector2(508, 20), 6, 4, assets, route);
+        CreatePopUpSpikes("Glass Teeth", new Vector2(676, 20), 2.6f, PopUpSpikes.TrapMode.TimedCycle, .45f, assets, route);
+        CreateSentinel("Last Bailiff", new Vector2(814, 23), -3, 3, 4, assets, route);
+        MarkSection("THE FALSE DAWN", 256, 7.8f, "THE SUN HAS AN EYE. IT SEES YOU.", assets, route);
+        MarkSection("STOLEN LIGHT", 470, 12.9f, "A THOUSAND VOICES INSIDE ONE SUN", assets, route);
+        MarkSection("THE OATH", 674, 20, "“I WILL BRING YOU ALL HOME.”", assets, route);
+        PlaceLantern(9, "Hollow Sun", 914, 24.4f, assets, route);
+        var goal = FinishRoute(assets, route, roofs, exit, 24.4f, 961, new Color(.94f, .68f, 1f));
+        BuildSunArena(assets, route, goal);
+        return goal;
     }
 
     private static void PlaceRoofs(BuiltAssets assets, Transform route, List<PlatformFootprint> footprints,

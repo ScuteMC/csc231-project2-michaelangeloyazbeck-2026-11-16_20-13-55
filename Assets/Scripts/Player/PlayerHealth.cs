@@ -62,6 +62,8 @@ namespace VesperTwilightCourier
                 return;
             }
 
+            if (TryGetComponent(out ShadowStitch stitch) && stitch.CatchHit()) return;
+
             if (HasAetherShield)
             {
                 HasAetherShield = false;

@@ -70,6 +70,9 @@ namespace VesperTwilightCourier
                 return;
             }
 
+            // Watch wisps are a recovery option. Preserve them until ammunition is low.
+            if (healAmount == 0 && GameManager.Instance != null && GameManager.Instance.LightningAmmo >= 5)
+                return;
             SetAvailable(false);
             respawnTimer = respawnInterval;
 

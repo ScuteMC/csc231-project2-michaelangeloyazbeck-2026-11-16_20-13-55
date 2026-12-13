@@ -136,6 +136,14 @@ namespace VesperTwilightCourier
                 return false;
             }
 
+            if (other.TryGetComponent(out EclipseTarget target))
+            {
+                consumed = true;
+                SpawnImpactFlash(transform.position, target.Strike() ? Color.cyan : new Color(1f, 0.42f, 0.16f));
+                Destroy(gameObject);
+                return true;
+            }
+
             StormRelay relay = other.GetComponentInParent<StormRelay>();
             if (relay != null && relay.TryCharge())
             {

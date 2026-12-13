@@ -140,11 +140,22 @@ namespace VesperTwilightCourier
                 return;
             }
 
+            // No updraft on the upper routes reaches below the last lantern by this much.
+            // End an unrecoverable glide before the long fall to the canal.
+            var campaign = GameManager.Instance;
+            if (campaign && campaign.CurrentLevel > 0 && campaign.HighestCheckpointIndex > 0 &&
+                transform.position.y < campaign.CurrentRespawnPosition.y - 8f)
+            {
+                playerHealth.HandleAbyssFall();
+                return;
+            }
+
             ReadInput();
             if (fireCooldownTimer > 0f)
             {
                 fireCooldownTimer -= Time.deltaTime;
             }
+            HandleSpriteFacing();
             if (aetherFlashPressedThisFrame)
             {
                 fireBufferTimer = 0.10f;
@@ -155,7 +166,6 @@ namespace VesperTwilightCourier
                 TriggerAetherFlash();
             }
             UpdateTimers();
-            HandleSpriteFacing();
             HandleFootstepDust();
             transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one, Time.deltaTime * 10f);
             UpdateAnimator(Mathf.Abs(rb.linearVelocity.x));
@@ -676,7 +686,8 @@ namespace VesperTwilightCourier
                 }
 
                 StormRelay relay = col.GetComponentInParent<StormRelay>();
-                bool validTarget = (relay != null && !relay.IsCharged) ||
+                EclipseTarget eclipse = col.GetComponent<EclipseTarget>();
+                bool validTarget = eclipse != null || (relay != null && !relay.IsCharged) ||
                                    col.GetComponentInParent<FinalBossAI>() != null ||
                                    col.GetComponentInParent<SwoopEnemy>() != null ||
                                    col.GetComponentInParent<AetherShooterEnemy>() != null ||
@@ -694,7 +705,7 @@ namespace VesperTwilightCourier
                 }
 
                 float angleDeg = Mathf.Abs(Mathf.Atan2(delta.y, Mathf.Abs(delta.x)) * Mathf.Rad2Deg);
-                if (angleDeg <= 20.0f)
+                if (angleDeg <= (eclipse != null ? 58f : 20f))
                 {
                     float dSq = delta.sqrMagnitude;
                     if (dSq < bestDistSq)
@@ -753,7 +764,7 @@ namespace VesperTwilightCourier
             glideDrift = 0f;
             for (int i = activeUpdrafts.Count - 1; i >= 0; i--)
             {
-                if (activeUpdrafts[i] == null)
+                if (activeUpdrafts[i] == null || !activeUpdrafts[i].isActiveAndEnabled)
                 {
                     activeUpdrafts.RemoveAt(i);
                     continue;
