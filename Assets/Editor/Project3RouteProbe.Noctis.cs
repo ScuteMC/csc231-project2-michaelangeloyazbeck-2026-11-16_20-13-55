@@ -32,6 +32,8 @@ internal static partial class Project3RouteProbe
         }
         if (game.HighestCheckpointIndex != previousCheckpoint)
         {
+            if (!Vigil && game.HighestCheckpointIndex != previousCheckpoint + 1)
+                throw new Exception($"Skipped lantern after {previousCheckpoint} in Noctis");
             previousCheckpoint = game.HighestCheckpointIndex;
             Debug.Log($"ROUTE: Noctis lantern {previousCheckpoint} at {t:F1}s x={x:F1}");
         }

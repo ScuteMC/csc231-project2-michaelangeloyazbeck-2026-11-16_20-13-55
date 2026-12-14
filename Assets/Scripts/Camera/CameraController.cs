@@ -30,6 +30,7 @@ namespace VesperTwilightCourier
 
         private Vector3 velocity;
         private float currentLookAhead;
+        private float silkView;
         private float pendingLookDir = 1f;
         private float lookDirHoldTimer;
         private float cameraFocusX;
@@ -101,6 +102,7 @@ namespace VesperTwilightCourier
             );
             transform.position = desired;
             velocity = Vector3.zero;
+            silkView = 0;
         }
 
         private void LateUpdate()
@@ -112,6 +114,11 @@ namespace VesperTwilightCourier
 
             // Follow every simulated step during captures, while keeping hit-stop and pause smooth.
             float dt = Mathf.Max(Time.deltaTime, Time.unscaledDeltaTime);
+
+            // Give the next post some headroom before the launch. Keep the full landing in view.
+            var silk = cachedPlayer ? cachedPlayer.Silk : null;
+            bool onLine = !arenaLocked && silk && (silk.Target >= 0 || silk.Flying);
+            silkView = Mathf.MoveTowards(silkView, onLine ? 1 : 0, dt * (onLine ? 2.95f : 1.15f));
 
             // Handle orthographic zoom punch + smooth arena camera size transitions
             if (zoomPunchTimer > 0f)
@@ -125,7 +132,7 @@ namespace VesperTwilightCourier
 
             if (cam != null && cam.orthographic && Application.isPlaying)
             {
-                float targetOrtho = arenaLocked ? arenaOrthoSize : baseOrthoSize;
+                float targetOrtho = arenaLocked ? arenaOrthoSize : baseOrthoSize + (CourierOptions.Calm ? 0 : silkView * 1.1f);
                 // Preserve the horizontal play area in narrow windows, especially during arena locks.
                 targetOrtho *= Mathf.Max(1f, (16f / 9f) / cam.aspect);
                 float punch = zoomPunchTimer > 0f ? zoomPunchDelta * (zoomPunchTimer / zoomPunchDuration) : 0f;
@@ -189,6 +196,7 @@ namespace VesperTwilightCourier
 
                 targetX = Mathf.Clamp(cameraFocusX + currentLookAhead, minX, maxX);
                 targetY = Mathf.Max(anchoredGroundY + baseOffset.y, minY);
+                targetY = Mathf.Lerp(targetY, Mathf.Max(targetY, target.position.y + 2.2f), silkView);
             }
 
             Vector3 desiredPosition = new Vector3(targetX, targetY, baseOffset.z);

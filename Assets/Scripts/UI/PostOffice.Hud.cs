@@ -5,7 +5,9 @@ namespace VesperTwilightCourier
 {
     public sealed partial class PostOffice
     {
-        Text mailCount, split;
+        Text mailCount, split, swingCue;
+        RectTransform signal;
+        Image threadMeter;
         int stampMask = -1;
         public Text ChaseClock { get; private set; }
 
@@ -65,8 +67,14 @@ namespace VesperTwilightCourier
             var top = new Vector2(.5f, 1);
             var topRight = Vector2.one;
             var bottom = new Vector2(.5f, 0);
+            var sky = Stretch(hud, "Twilight");
+            sky.anchorMin = new Vector2(0, 1);
+            sky.anchorMax = Vector2.one;
+            sky.pivot = top;
+            sky.sizeDelta = new Vector2(0, 158);
+            sky.anchoredPosition = Vector2.zero;
+            Shade(sky, ClearInk, Alpha(Ink, .76f), Alpha(Ink, .98f), .46f, true);
             var left = Corner(hud, "Courier", topLeft, 0, 0, 366, 130);
-            Shade(Stretch(left, "Shade"), Alpha(Ink, .97f), Alpha(Ink, .92f), ClearInk, .87f);
             Tile(left, portrait, 14, 13, 78);
             var rail = Box(left, "Vitality", 101, 21, 217, 15, new Color(.17f, .19f, .29f));
             ui.hpTrailFillImage = Meter(rail.transform, "Damage", bar, Gold);
@@ -88,7 +96,6 @@ namespace VesperTwilightCourier
             mailCount = Label(left, "0/3", 270, 85, 62, 33, 22, Paper);
 
             var goal = Corner(hud, "Route", top, 0, 0, 558, 140);
-            Shade(Area(goal, "Shade", 0, 0, 558, 80), ClearInk, Alpha(Ink, .82f), Alpha(Ink, .94f), .39f, true);
             ui.districtObjectiveText = Label(goal, "", 4, 5, 550, 35, 22, Paper, TextAnchor.MiddleCenter, true, true);
             var progress = Box(goal, "Progress", 107, 48, 295, 6, new Color(.19f, .24f, .35f));
             ui.sanctumProgressFill = Paint<Image>(Stretch(progress.transform, "Travelled"), Ice);
@@ -106,7 +113,6 @@ namespace VesperTwilightCourier
             ChaseClock.gameObject.SetActive(false);
 
             var right = Corner(hud, "Flight clock", topRight, -16, -15, 299, 114);
-            Shade(Area(right, "Shade", -58, -15, 373, 105), ClearInk, Alpha(Ink, .91f), Alpha(Ink, .95f), .23f);
             ui.timerText = Label(right, "00:00", 0, -2, 112, 40, 24, Paper, TextAnchor.MiddleCenter);
             Legible(ui.timerText);
             var mute = Action(right, "Audio", 117, 0, 85, 37, ui.OnToggleMuteClicked, false, 18);
@@ -122,6 +128,20 @@ namespace VesperTwilightCourier
             ui.glideBadgeBackground.sprite = cap;
             ui.glideBadgeText = Label(ui.glideBadgeBackground.transform, "GLIDE", 6, 0, 159, 35, 18, Paper, TextAnchor.MiddleCenter);
 
+            Legible(ui.lightningAmmoText);
+            Legible(ui.shardCounterText);
+            Legible(mailCount);
+            // Keep the cue clear of the arc, the next ring and the upper objective at every aspect ratio.
+            signal = Corner(hud, "Silk cue", bottom, 0, 32, 396, 54);
+            Box(signal, "Indigo", 0, 0, 396, 54, Alpha(Ink, .95f));
+            Icon(signal, "Loom", 9, 3, 45, 45);
+            swingCue = Label(signal, "", 55, 0, 325, 47, 23, Gold, TextAnchor.MiddleCenter, true, true);
+            var line = Box(signal, "Arc", 0, 51, 396, 3, Border);
+            threadMeter = Meter(line.transform, "Release", bar, Ice);
+            Gem(signal, 0, 51, 7, Gold);
+            Gem(signal, 396, 51, 7, Gold);
+            signal.gameObject.SetActive(false);
+
             var boss = Corner(hud, "Keeper", bottom, 0, 7, 760, 98);
             ui.bossHudContainer = boss.gameObject;
             Shade(Stretch(boss, "Shade"), Alpha(Ink, .98f), Alpha(Ink, .95f), Alpha(Ink, .82f), .63f, true);
@@ -136,6 +156,17 @@ namespace VesperTwilightCourier
             Gem(boss, 739, 49, 9, Gold);
             ui.bossStateText = Label(boss, "", 15, 58, 730, 34, 22, Paper, TextAnchor.MiddleCenter, true, true);
             boss.gameObject.SetActive(false);
+        }
+
+        public void SwingSignal(SilkSwing silk, bool visible)
+        {
+            visible &= !Game.IsArenaRun;
+            if (signal.gameObject.activeSelf != visible) signal.gameObject.SetActive(visible);
+            if (!visible) return;
+            swingCue.text = !silk.Attached ? silk.MustRearm ? "LET GO  ·  HOLD AGAIN" : "HOLD  C / LB  TO SWING" :
+                silk.StrongRelease ? "RELEASE TO LAUNCH" : "HOLD THROUGH THE ARC";
+            swingCue.color = silk.StrongRelease ? Ice : Gold;
+            threadMeter.fillAmount = silk.Attached ? Mathf.InverseLerp(-1.25f, .52f, silk.Angle) : 0;
         }
 
         public void RefreshRun(float seconds)

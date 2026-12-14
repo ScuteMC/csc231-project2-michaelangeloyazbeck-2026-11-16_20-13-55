@@ -2,6 +2,10 @@
 
 A 2D Gothic action-platformer for **Unity 6000.5.1f1** (URP 2D, Unity Input System, uGUI). Project 3 expands the original Project 2 level into a three-level campaign.
 
+![Vesper carries the final letter over Noctis Reach](Screenshots/NightPost/title.png)
+
+[Project 3 requirements and code review](PROJECT_3_REVIEW.md) · [Design research](DESIGN_RESEARCH.md) · [Recorded tests](PLAYTEST_NOTES.md)
+
 ## Campaign
 
 | Level | Route |
@@ -14,12 +18,19 @@ Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Pl
 
 On Windows the first launch uses borderless fullscreen. Use **F11**, **Alt+Enter**, or **Settings → Fullscreen** to switch to a resizable window or back. Your choice is saved.
 
-| Floodgate Archive | Eclipse Crown |
+| Noctis Reach | Floodgate Archive |
 | --- | --- |
-| ![The Archive intake](Screenshots/archive_intake.png) | ![The bell tower](Screenshots/crown_bell.png) |
-| ![The Archivist](Screenshots/archivist.png) | ![Vespera](Screenshots/vespera.png) |
+| ![Swinging over the roofs](Screenshots/NightPost/rooftops.png) | ![Climbing above the ledger](Screenshots/NightPost/archive.png) |
+| **The Archivist** | **Eclipse Crown** |
+| ![Vault encounter](Screenshots/NightPost/archivist.png) | ![The eclipse chase](Screenshots/NightPost/eclipse.png) |
+| **The third swing** | **The Hollow Sun** |
+| ![Three stars above the bells](Screenshots/NightPost/three-stars.png) | ![At the central lift](Screenshots/NightPost/hollow-sun.png) |
 
-These are Unity Play Mode captures. The gameplay video and older gallery below cover the original Project 2.
+### The Night Post
+
+Hold **C** or **LB** near a brass star. Ride the full swing for height, or release on the upswing for reach. Release and press again to catch the next star. Each level has three lost letters. Open **Letters** from the title or pause menu for clues. The game keeps every recovered letter, even if you fall. Collect all nine and finish the story to read Pip’s reply.
+
+Enable **Race my echo** to follow your fastest delivery. The echo fades out in boss arenas. A clear without damage earns a separate mark. Reach a boss to unlock practice from the last lantern. Finish the campaign to unlock **The Vigil**, a one-life boss rush with its own clock.
 
 ### The courier’s key
 
@@ -68,7 +79,7 @@ Losing a life during either boss returns you to the lantern and preserves the ph
 
 ---
 
-## Level 1 features
+## Original Level 1 features in Project 2
 
 - **Sculpted Diegetic Gothic HUD & Serif Typography**:
   - Top-left floating **Vesper portrait medallion**, **5 Life Soul diamonds** (starts with `3`, plus **3 Soul-Life Relics** across Aqueduct, Foundry & Belltower), a **100 HP bar with sculpted sapphire-filigree frame and delayed trail**, Storm-Lightning bolt pill, and shard tracker (`0/45`).
@@ -105,21 +116,19 @@ At the summit of District VI, past a **safe Vestibule Checkpoint (`Arch_6_Sanctu
 | :--- | :--- | :--- |
 | **Move Left / Right** | `A` / `D` or `Left` / `Right` Arrow | Left Stick |
 | **Jump** | `Space`, `W`, or `Up` Arrow (hold for higher jump) | South Button (`A` / Cross) |
-| **Shadow-Cloak Glide** | Hold `Shift` (or `Space` after apex) | Hold South Button or Right Trigger |
+| **Shadow-Cloak Glide** | Hold `Shift` (or `Space` after apex) | Right bumper or right trigger |
 | **Air dash in Levels 2 and 3** | `X` or `Left Ctrl` in the air | East Button (`B` / Circle) |
+| **Swing** | Hold C | Hold LB |
 | **Shadow Stitch** | `Q` | North Button (`Y` / Triangle) |
 | **Shoot Storm-Lightning** | `Left-Click` (on playfield), `Right-Click`, `E`, or `F` | West Button (`X` / Square) |
 | **Stomp Enemy / Boss Crown** | Land cleanly on top of enemies or Stunned Malakor | Land cleanly on top |
-| **Pause / Retry / Confirm** | `Esc` / `P`, `R`, `Enter` | Start / HUD Pause |
+| **Pause / Retry / Confirm** | `Esc` / `P`, `R`, `Enter` | Start to pause, A to confirm, B to go back |
 
 ---
 
-## Intentional Minimal-Text UI & Animated Field Guide
+## Settings and guide
 
-- **Streamlined Minimal Copy**: Crisp serif typography, sleek full-bleed Title Screen (`PLAY`, `STORY`, `GUIDE`, `QUIT`), diegetic HUD clusters, micro district tags (`I · COURTYARDS` -> `VI · SANCTUM`), and clean iconized Victory stats (`45/45 · MM:SS · ♥ ×Retries`).
-- **Animated Visual Field Guide (`AnimatedUiSprite.cs`)**: All 6 tutorial cards animate continuously with unscaled frame playback and bob/stride motion (*Move & Jump*, *Cloak Glide*, *Updrafts*, *Traps & Scythes*, *Storm Bolt*, *Stomp Foes*).
-
----
+Separate music and effects sliders, mute, reduced motion and flashes, hold to fire and race echo are available from the title or pause menu. Choose **How to play** for Movement, Combat and Mastery. Use the arrows or stick to change focus and Enter or A to select.
 
 ## Original Project 2 video and screenshots
 
@@ -164,8 +173,9 @@ A deep design synthesis in [`GAME_DESIGN_RULES.md`](GAME_DESIGN_RULES.md) docume
 
 ## Tools & Credits
 
-- **Project 3**. OpenAI Codex assisted with level design, story, scripting, artwork direction, sound design and scripted testing. The built-in OpenAI image generator created [six scenery paintings and six sprites](Assets/Resources/Visions). [Art prompts](Tools/ART_PROMPTS.md) record the prompts used.
+- **Project 3**. OpenAI Codex assisted with level design, story, scripting, artwork direction, sound design and scripted testing. The built-in OpenAI image generator created [campaign paintings and sprites](Assets/Resources/Visions). [Art prompts](Tools/ART_PROMPTS.md) record the prompts used.
 - **New score**. [The synthesis script](Tools/audio/score.py) creates four original tracks, two ambience loops and ten effects. The Archive moves from *Tideglass* to *Escapement*. The Crown moves from *Above the Bells* to *Black Meridian*. Music and effects have independent volume controls.
+- [Night Post music and effects](Tools/audio/night_post.py) adds the title music, Homeward, a two-knock motif and the sounds of the silk and postmark.
 - [Playtest notes](PLAYTEST_NOTES.md) distinguish scripted checks from human playtesting.
 
 - **Game Engine**: Unity `6000.5.1f1` (Universal Render Pipeline 2D `17.5.0`, Input System `1.19.0`, uGUI `2.5.0`, C#).

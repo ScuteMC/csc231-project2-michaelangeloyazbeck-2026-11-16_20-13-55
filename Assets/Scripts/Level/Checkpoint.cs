@@ -44,7 +44,7 @@ namespace VesperTwilightCourier
             var game = GameManager.Instance;
             if (!game || !game.IsPlaying || !game.playerController) return;
             Vector3 delta = game.playerController.transform.position - transform.position;
-            if (Mathf.Abs(delta.x) <= .86f && delta.y >= -.5f && delta.y <= 13f) Light();
+            if (Mathf.Abs(delta.x) <= .86f && delta.y >= -.5f) Light();
         }
 
         private void OnTriggerEnter2D(Collider2D other)

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace VesperTwilightCourier
 {
@@ -17,7 +16,6 @@ namespace VesperTwilightCourier
         LineRenderer thread, braid;
         Sprite ringArt, letterArt, pool, spark;
         Texture2D poolTexture;
-        Text prompt;
         SilkSwing silk;
         CourierScarf scarf;
         int recovered;
@@ -84,7 +82,6 @@ namespace VesperTwilightCourier
             scarf.Animate(recovered);
             thread = Filament("Cloak thread", .06f, EclipseArt.Gold);
             braid = Filament("Moon thread", .034f, EclipseArt.Ice);
-            MakePrompt();
         }
 
         LineRenderer Filament(string title, float width, Color color)
@@ -101,28 +98,6 @@ namespace VesperTwilightCourier
             line.numCornerVertices = 2;
             line.enabled = false;
             return line;
-        }
-
-        void MakePrompt()
-        {
-            var label = new GameObject("Swing hint", typeof(RectTransform), typeof(Canvas), typeof(Image));
-            label.transform.SetParent(transform, false);
-            var canvas = label.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.WorldSpace;
-            canvas.sortingOrder = 24;
-            label.GetComponent<Image>().color = new Color(.014f, .027f, .081f, .94f);
-            var rect = (RectTransform)label.transform;
-            rect.sizeDelta = new Vector2(360, 48);
-            rect.localScale = Vector3.one * .011f;
-            prompt = new GameObject("Instruction", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
-            prompt.transform.SetParent(rect, false);
-            prompt.rectTransform.sizeDelta = rect.sizeDelta;
-            prompt.font = UIManager.Instance.timerText.font;
-            prompt.fontSize = 32;
-            prompt.alignment = TextAnchor.MiddleCenter;
-            prompt.color = new Color(1, .9f, .59f);
-            prompt.raycastTarget = false;
-            label.SetActive(false);
         }
 
         public Vector2 Pin(int index) => pins[index];
@@ -211,15 +186,7 @@ namespace VesperTwilightCourier
             }
 
             int focus = target < 0 ? nearby : target;
-            var label = prompt.transform.parent;
-            label.gameObject.SetActive(focus >= 0);
-            if (focus >= 0)
-            {
-                label.position = pins[focus] + Vector2.up * 1.23f;
-                prompt.text = silk.Attached ? silk.StrongRelease ? "RELEASE" : "HOLD" :
-                    silk.MustRearm ? "RELEASE & HOLD" : "HOLD  C  /  LB";
-                prompt.color = silk.StrongRelease ? EclipseArt.Ice : new Color(1, .9f, .59f);
-            }
+            UIManager.Instance?.Office?.SwingSignal(silk, focus >= 0);
             thread.enabled = braid.enabled = silk.Attached;
             if (silk.Attached)
             {

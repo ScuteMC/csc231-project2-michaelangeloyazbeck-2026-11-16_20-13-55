@@ -155,7 +155,11 @@ namespace VesperTwilightCourier
                 return;
             }
             Instance = this;
-            if (Application.isPlaying) Office = new PostOffice(this);
+            if (Application.isPlaying)
+            {
+                Office = new PostOffice(this);
+                MakeDamageRim();
+            }
         }
 
         private void Start()
@@ -196,7 +200,7 @@ namespace VesperTwilightCourier
                 }
                 float pulseAlpha = lowHealthPulseActive && !CourierOptions.Calm ? (0.14f + 0.10f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 5.2f))) : 0f;
                 Color vc = damageVignetteImage.color;
-                vc.a = Mathf.Clamp(Mathf.Max(damageFlashAlpha * 0.36f, pulseAlpha), 0f, 0.38f);
+                vc.a = Mathf.Clamp(Mathf.Max(damageFlashAlpha * 0.76f, pulseAlpha * 1.46f), 0f, 0.78f);
                 damageVignetteImage.color = vc;
             }
 
@@ -207,6 +211,42 @@ namespace VesperTwilightCourier
                 fc.a = screenFadeAlpha;
                 screenFadeImage.color = fc;
             }
+        }
+
+        Texture2D rimPixels;
+        Sprite damageRim;
+
+        // Damage belongs at the edge of the frame. A full red overlay hides the
+        // difference between a live attack and a golden rescue during a close fight.
+        void MakeDamageRim()
+        {
+            if (!damageVignetteImage) return;
+            const int n = 128;
+            rimPixels = new Texture2D(n, n, TextureFormat.RGBA32, false)
+                { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var data = new Color32[n*n];
+            for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float u = Mathf.Abs(2f * x / (n-1) - 1);
+                float v = Mathf.Abs(2f * y / (n-1) - 1);
+                float edge = 1 - (1-Mathf.Pow(u, 7)) * (1-Mathf.Pow(v, 7));
+                data[y*n+x] = new Color(1, 1, 1, edge);
+            }
+            rimPixels.SetPixels32(data);
+            rimPixels.Apply(false, true);
+            damageRim = Sprite.Create(rimPixels, new Rect(0, 0, n, n), Vector2.one * .5f, n, 0, SpriteMeshType.FullRect);
+            damageVignetteImage.type = Image.Type.Simple;
+            damageVignetteImage.sprite = damageRim;
+            damageVignetteImage.raycastTarget = false;
+            damageVignetteImage.transform.SetSiblingIndex(hudPanel.transform.GetSiblingIndex());
+        }
+
+        void OnDestroy()
+        {
+            if (damageRim) Destroy(damageRim);
+            if (rimPixels) Destroy(rimPixels);
+            if (Instance == this) Instance = null;
         }
 
         public void FlashDamageVignette(float intensity = 0.75f)

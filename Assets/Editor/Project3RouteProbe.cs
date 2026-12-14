@@ -140,7 +140,7 @@ internal static partial class Project3RouteProbe
         if (game.CurrentState == GameState.Victory)
         {
             if(photos && ++stage<32) return;
-            if(photos) {Capture(currentLevel==0?"Run_Key":currentLevel==1?"Run_Exit":"Run_End");stage=0;}
+            if(photos) {Capture(currentLevel==0?"Run_NoctisEnd":currentLevel==1?"Run_Exit":"Run_End");stage=0;}
             var all = UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Image>(FindObjectsInactive.Include);
             if(all.Count(c=>c.name=="Air Dash")!=(currentLevel>0 ? 1 : 0) || all.Count(c=>c.name=="Shadow Stitch")!=1)
                 throw new Exception("Unexpected HUD count");
@@ -148,6 +148,8 @@ internal static partial class Project3RouteProbe
             if (Campaign.CompletedLevels < currentLevel+1) throw new Exception("Missing completion");
             if (!Vigil && !game.Record.NewBest) throw new Exception("No first run record");
             if (Vigil && DeliveryRecord.Best(currentLevel) != 0) throw new Exception("Vigil wrote campaign time");
+            if (!Vigil && previousCheckpoint != 5 + currentLevel)
+                throw new Exception("Missing final lantern in " + Campaign.Title(currentLevel));
             if (WithLetters && Letters.Recovered(currentLevel) < 3)
                 throw new Exception($"Letters missed on route {currentLevel} mask={Letters.Mask}");
             if (currentLevel == 2)
@@ -329,6 +331,8 @@ internal static partial class Project3RouteProbe
         }
         if (game.HighestCheckpointIndex != previousCheckpoint)
         {
+            if (!Vigil && game.HighestCheckpointIndex != previousCheckpoint + 1)
+                throw new Exception($"Skipped lantern after {previousCheckpoint} in level {currentLevel + 1}");
             previousCheckpoint = game.HighestCheckpointIndex;
             Debug.Log($"ROUTE: {Campaign.SceneName(currentLevel)} checkpoint {previousCheckpoint} at {elapsed:F1}s, x={pos.x:F1}");
         }
