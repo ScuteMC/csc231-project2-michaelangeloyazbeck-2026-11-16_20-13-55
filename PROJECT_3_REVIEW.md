@@ -6,6 +6,12 @@ December 14, 2026 · Vesper: Twilight Courier
 
 The December 14 version remains at [99e0461](https://github.com/ScuteMC/csc231-project2-michaelangeloyazbeck-2026-11-16_20-13-55/commit/99e04611235fe2d2f75005cc9cc594926f079c36). The follow-up adds [eight Bookmites and six Storm Rays](Assets/Scripts/Level/RouteEncounters.cs) to Levels 2 and 3. The Archive teaches a [stamp dive](Assets/Scripts/Level/Bookmite.cs) that turns an enemy into a springboard and buys time in a flood. In the Crown, [returning a star](Assets/Scripts/Level/StormRay.cs) refills the dash. The same move opens one seal in the last fight. See the [playtest notes](PLAYTEST_NOTES.md) for checks on this revision.
 
+### Browser build status
+
+The Windows package is playable. A hosted WebGL build and an itch.io link remain outstanding. Unity's [free plan](https://docs.unity.com/en-us/devops/pricing/free-plan) is a possible route once the [Dashboard](https://cloud.unity.com/) is signed in and the organization shows unused free build time with no paid overages.
+
+For a one-time cloud build, use the [public Git repository](https://github.com/ScuteMC/csc231-project2-michaelangeloyazbeck-2026-11-16_20-13-55) and branch `codex/final-difficulty`. Keep Git LFS enabled. Use the repository root, Unity `6000.5.1f1`, WebGL, a standard Windows builder and manual triggering. The branch enables [decompression fallback](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/PlayerSettings.WebGL-decompressionFallback.html) in Player Settings so a cloud build uses it even when the custom editor menu is skipped. Check that the [itch.io ZIP](https://itch.io/docs/creators/html5) opens directly to `index.html` and its supporting folders.
+
 ## Evidence against the brief
 
 | Requirement | Evidence and limits |
