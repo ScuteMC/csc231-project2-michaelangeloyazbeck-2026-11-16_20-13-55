@@ -121,7 +121,6 @@ namespace VesperTwilightCourier
 
         private Coroutine bannerRoutine;
         private Coroutine ammoPopRoutine;
-        private Coroutine panelAnimRoutine;
         private int currentStorySlide;
 
         private float damageFlashAlpha;
@@ -134,18 +133,18 @@ namespace VesperTwilightCourier
         private float targetBossHpNorm = 1f;
         private float trailBossHpNorm = 1f;
 
+        public PostOffice Office { get; private set; }
+
         private static readonly string[] StorySlideTitles =
         {
-            "I · ECLIPSE",
-            "II · MALAKOR",
-            "III · STORM OATH"
+            "The long winter", "The warden", "The last delivery"
         };
 
         private static readonly string[] StorySlideBodies =
         {
-            "Endless night froze Noctis Reach.",
-            "Malakor chained the first flame.",
-            "Vesper swore to carry it home."
+            "Every winter, one courier carried a flame from Noctis Reach to the Crown. In spring, the light came back.\n\nThen the sun went dark.",
+            "Malakor wrapped the beacon in iron. Night after night, couriers climbed to ask him why.\n\nNo one came home.",
+            "Vesper sews the last flame into her cloak. A folded note waits beside it.\n\n“When you bring my sister back, knock twice.”"
         };
 
         private void Awake()
@@ -156,21 +155,14 @@ namespace VesperTwilightCourier
                 return;
             }
             Instance = this;
+            if (Application.isPlaying) Office = new PostOffice(this);
         }
 
         private void Start()
         {
             RegisterAudioListeners();
-            RegisterButtonListeners();
             SyncAudioControls();
-#if UNITY_WEBGL && !UNITY_EDITOR
-            if (titleQuitButton != null) titleQuitButton.gameObject.SetActive(false);
-            if (titleSettingsButton != null)
-            {
-                RectTransform settingsPosition = (RectTransform)titleSettingsButton.transform;
-                settingsPosition.anchoredPosition = new Vector2(0f, settingsPosition.anchoredPosition.y);
-            }
-#endif
+            if (EventSystem.current) EventSystem.current.sendNavigationEvents = false;
             if (bannerContainer != null && bannerRoutine == null)
             {
                 bannerContainer.SetActive(false);
@@ -254,125 +246,14 @@ namespace VesperTwilightCourier
             }
         }
 
-        private void RegisterButtonListeners()
-        {
-            Button[] allButtons = Resources.FindObjectsOfTypeAll<Button>();
-
-            BindButton(ref startRunButton, "StartRunButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.ShowLevelSelect();
-            });
-            BindButton(ref titleStoryButton, "TitleStoryButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.ShowLoreScreen();
-            });
-            BindButton(ref titleTutorialButton, "TitleTutorialButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.OpenTutorialFromTitle();
-            });
-            BindButton(ref titleQuitButton, "TitleQuitButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.QuitGame();
-            });
-            BindButton(ref storyNextButton, "StoryNextButton", allButtons, AdvanceStoryIntro);
-            BindButton(ref storyBackButton, "StoryBackButton", allButtons, PreviousStoryIntro);
-            BindButton(ref storySkipButton, "StorySkipButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.StartGame();
-            });
-            BindButton(ref loreBackButton, "LoreBackButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.CloseSubScreen();
-            });
-            BindButton(ref loreStartButton, "LoreStartButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.StartGame();
-            });
-            BindButton(ref tutorialBackButton, "TutorialBackButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.CloseSubScreen();
-            });
-            BindButton(ref pauseTutorialButton, "PauseTutorialButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.OpenTutorialFromPause();
-            });
-            BindButton(ref hudMuteButton, "HudMuteButton", allButtons, OnToggleMuteClicked);
-            BindButton(ref hudPauseButton, "HudPauseButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.TogglePause();
-            });
-            BindButton(ref settingsMuteButton, "SettingsMuteButton", allButtons, OnToggleMuteClicked);
-            BindButton(ref resumeButton, "ResumeButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.ResumeGame();
-            });
-            BindButton(ref pauseRestartButton, "PauseRestartButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.RestartLevel();
-            });
-            BindButton(ref pauseTitleButton, "PauseTitleButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.ReturnToTitle();
-            });
-            BindButton(ref pauseQuitButton, "PauseQuitButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.QuitGame();
-            });
-            BindButton(ref winPlayAgainButton, "WinPlayAgainButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.RestartLevel();
-            });
-            BindButton(ref winMenuButton, "WinMenuButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.ReturnToLevelSelect();
-            });
-            BindButton(ref retryCheckpointButton, "RetryCheckpointButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.RetryFromCheckpoint();
-            });
-            BindButton(ref gameOverRestartButton, "GameOverRestartButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.RestartLevel();
-            });
-            BindButton(ref gameOverTitleButton, "GameOverTitleButton", allButtons, () =>
-            {
-                if (GameManager.Instance != null) GameManager.Instance.ReturnToTitle();
-            });
-        }
-
-        private static void BindButton(ref Button field, string objectName, Button[] allButtons, UnityEngine.Events.UnityAction action)
-        {
-            if (field == null && allButtons != null)
-            {
-                for (int i = 0; i < allButtons.Length; i++)
-                {
-                    if (allButtons[i] != null && allButtons[i].name == objectName)
-                    {
-                        field = allButtons[i];
-                        break;
-                    }
-                }
-            }
-
-            if (field == null || action == null)
-            {
-                return;
-            }
-
-            if (field.GetComponent<UiButtonJuice>() == null)
-            {
-                field.gameObject.AddComponent<UiButtonJuice>();
-            }
-
-            if (field.onClick.GetPersistentEventCount() == 0)
-            {
-                field.onClick.RemoveAllListeners();
-                field.onClick.AddListener(action);
-            }
-        }
-
         public void ShowOnlyPanel(GameState state)
         {
+            if (Office != null)
+            {
+                hudPanel.SetActive(state == GameState.Playing);
+                Office.Show(state);
+                return;
+            }
             if (titlePanel != null) titlePanel.SetActive(state == GameState.Title);
             if (storyIntroPanel != null) storyIntroPanel.SetActive(state == GameState.StoryIntro);
             if (lorePanel != null) lorePanel.SetActive(state == GameState.Lore);
@@ -384,104 +265,13 @@ namespace VesperTwilightCourier
             if (winPanel != null) winPanel.SetActive(state == GameState.Victory);
             if (gameOverPanel != null) gameOverPanel.SetActive(state == GameState.GameOver);
 
-            GameObject activeModalPanel = state switch
-            {
-                GameState.Title => titlePanel,
-                GameState.StoryIntro => storyIntroPanel,
-                GameState.Lore => lorePanel,
-                GameState.Tutorial => tutorialPanel,
-                GameState.Paused => pausePanel,
-                GameState.Settings => settingsPanel,
-                GameState.LevelSelect => levelSelectPanel,
-                GameState.Victory => winPanel,
-                GameState.GameOver => gameOverPanel,
-                _ => null
-            };
-
-            if (activeModalPanel != null)
-            {
-                CanvasGroup cg = activeModalPanel.GetComponent<CanvasGroup>();
-                if (cg == null) cg = activeModalPanel.AddComponent<CanvasGroup>();
-
-                Transform modalChild = activeModalPanel.transform.childCount > 0 ? activeModalPanel.transform.GetChild(0) : null;
-                if (!Application.isPlaying)
-                {
-                    cg.alpha = 1f;
-                    if (modalChild != null) modalChild.localScale = Vector3.one;
-                }
-                else
-                {
-                    if (panelAnimRoutine != null) StopCoroutine(panelAnimRoutine);
-                    panelAnimRoutine = StartCoroutine(AnimateModalInRoutine(cg, modalChild));
-                }
-            }
         }
 
-        public void ShowLevelSelect()
-        {
-            int completed = Campaign.CompletedLevels;
-            for (int level = 0; level < levelButtons.Length; level++)
-            {
-                bool canEnter = Campaign.CanEnter(level);
-                levelButtons[level].interactable = canEnter;
-                string status = level < completed ? "COMPLETE" : canEnter ? "UNLOCKED" : "LOCKED";
-                levelLabels[level].text = $"{level + 1}  ·  {Campaign.Title(level).ToUpperInvariant()}   /   {status}";
-            }
-            ShowOnlyPanel(GameState.LevelSelect);
-            if (EventSystem.current != null && levelButtons.Length > 0)
-            {
-                int recommended = Mathf.Min(completed, levelButtons.Length - 1);
-                if (!levelButtons[recommended].interactable) recommended = 0;
-                EventSystem.current.SetSelectedGameObject(levelButtons[recommended].gameObject);
-            }
-        }
+        public void ShowLevelSelect() => ShowOnlyPanel(GameState.LevelSelect);
 
         public void ShowVictory(int level, int shards, int total, float seconds, int deaths)
         {
-            bool isFinale = level < 0 || level == Campaign.LevelCount - 1;
-            if (winTitleText != null)
-            {
-                winTitleText.text = isFinale ? "DAWN RESTORED" :
-                    level == 0 ? "FIRST BEACON LIT" : "ARCHIVE RECLAIMED";
-            }
-            if (winContinueButton != null)
-            {
-                winContinueButton.gameObject.SetActive(!isFinale && Campaign.CanEnter(level + 1));
-            }
-            if (winEndingText != null)
-            {
-                winEndingText.gameObject.SetActive(true);
-                winEndingText.text = level switch
-                {
-                    0 => "Malakor drops his key. A warning is cut into the iron.\n“Find the Archive. The Crown feeds on fire.”",
-                    1 => "Vespera, the first courier, signed for every stolen flame.\nThe last receipt bears Vesper’s name. She tears it out.",
-                    _ => "Vesper takes the first courier’s hand and opens the gate.\nA thousand windows light up. Two couriers walk home."
-                };
-            }
-            PopulateWinStats(shards, total, seconds, deaths);
             ShowOnlyPanel(GameState.Victory);
-        }
-
-        private IEnumerator AnimateModalInRoutine(CanvasGroup cg, Transform modalChild)
-        {
-            const float dur = 0.18f;
-            float elapsed = 0f;
-            while (elapsed < dur)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                float u = Mathf.Clamp01(elapsed / dur);
-                float ease = 1f - Mathf.Pow(1f - u, 3f);
-                if (cg != null) cg.alpha = ease;
-                if (modalChild != null)
-                {
-                    float s = Mathf.Lerp(0.94f, 1.0f, ease);
-                    modalChild.localScale = new Vector3(s, s, 1f);
-                }
-                yield return null;
-            }
-            if (cg != null) cg.alpha = 1f;
-            if (modalChild != null) modalChild.localScale = Vector3.one;
-            panelAnimRoutine = null;
         }
 
         public void OpenStoryIntro()
@@ -496,7 +286,8 @@ namespace VesperTwilightCourier
             {
                 if (GameManager.Instance != null)
                 {
-                    GameManager.Instance.StartGame();
+                    if (GameManager.Instance.CurrentState == GameState.Lore) GameManager.Instance.ShowTitleScreen();
+                    else GameManager.Instance.StartGame();
                 }
                 return;
             }
@@ -524,6 +315,13 @@ namespace VesperTwilightCourier
             if (storyStepBodyText != null)
             {
                 storyStepBodyText.text = StorySlideBodies[currentStorySlide];
+            }
+
+            if (Office != null)
+            {
+                storyBackButton.interactable = currentStorySlide > 0;
+                Office.SetIntro(currentStorySlide);
+                return;
             }
 
             if (storyPageIndicatorText != null)
@@ -581,7 +379,9 @@ namespace VesperTwilightCourier
 
             if (sanctumProgressPercentText != null)
             {
-                sanctumProgressPercentText.text = $"{Mathf.RoundToInt(clamped * 100f)}%";
+                int percent = Mathf.RoundToInt(clamped * 100f);
+                if (percent != lastProgress) sanctumProgressPercentText.text = $"{percent}%";
+                lastProgress = percent;
             }
         }
 
@@ -642,7 +442,7 @@ namespace VesperTwilightCourier
         {
             if (lightningAmmoText != null)
             {
-                lightningAmmoText.text = $"{ammo}  [E / CLICK]";
+                lightningAmmoText.text = Office != null ? ammo.ToString() : $"{ammo}  [E / CLICK]";
                 lightningAmmoText.color = ammo > 0
                     ? new Color(0.55f, 0.98f, 1f, 1f)
                     : new Color(0.75f, 0.50f, 0.58f, 1f);
@@ -699,6 +499,8 @@ namespace VesperTwilightCourier
             ammoPopRoutine = null;
         }
 
+        private int lastTenths = -1, lastProgress = -1;
+
         public void UpdateTimer(float seconds)
         {
             if (timerText == null)
@@ -706,26 +508,30 @@ namespace VesperTwilightCourier
                 return;
             }
 
-            int mins = Mathf.FloorToInt(seconds / 60f);
-            int secs = Mathf.FloorToInt(seconds % 60f);
-            timerText.text = $"{mins:00}:{secs:00}";
+            int tenths = Mathf.FloorToInt(seconds * 10);
+            if (lastTenths == tenths) return;
+            lastTenths = tenths;
+            timerText.text = $"{tenths / 600:00}:{tenths / 10 % 60:00}.{tenths % 10}";
+            Office?.RefreshRun(seconds);
         }
 
         public void UpdateGlideStatus(bool isGliding, bool isAirborne)
         {
             if (glideBadgeText != null)
             {
-                if (isGliding)
+                var silk = GameManager.Instance.playerController.Silk;
+                if (silk && silk.Attached) glideBadgeText.text = silk.StrongRelease ? "RELEASE" : "SWINGING";
+                else if (isGliding)
                 {
                     glideBadgeText.text = "GLIDING";
                 }
                 else if (isAirborne)
                 {
-                    glideBadgeText.text = "SHIFT: GLIDE";
+                    glideBadgeText.text = "SHIFT / RB   GLIDE";
                 }
                 else
                 {
-                    glideBadgeText.text = "CLOAK OK";
+                    glideBadgeText.text = "CLOAK READY";
                 }
             }
 
@@ -762,8 +568,8 @@ namespace VesperTwilightCourier
             {
                 bossPhaseText.text = phase switch
                 {
-                    3 => "PHASE III · NIGHTMARE",
-                    2 => "PHASE II · ENRAGED",
+                    3 => "PHASE III",
+                    2 => "PHASE II",
                     _ => "PHASE I"
                 };
                 bossPhaseText.color = phase switch
@@ -838,7 +644,7 @@ namespace VesperTwilightCourier
         {
             bannerText.text = message;
             bannerContainer.SetActive(true);
-            yield return new WaitForSecondsRealtime(duration);
+            yield return new WaitForSeconds(duration);
             bannerContainer.SetActive(false);
             bannerRoutine = null;
         }
@@ -886,9 +692,9 @@ namespace VesperTwilightCourier
             musicVolumeSlider?.SetValueWithoutNotify(audio.MusicVolume);
             effectsVolumeSlider?.SetValueWithoutNotify(audio.EffectsVolume);
 
-            string muteLabel = audio.isMuted ? "MUTED" : "AUDIO";
+            string muteLabel = audio.isMuted ? "Muted" : "Audio";
             if (hudMuteButtonText != null) hudMuteButtonText.text = muteLabel;
-            if (settingsMuteButtonText != null) settingsMuteButtonText.text = audio.isMuted ? "UNMUTE" : "MUTE";
+            if (settingsMuteButtonText != null) settingsMuteButtonText.text = audio.isMuted ? "Unmute audio" : "Mute audio";
         }
     }
 }

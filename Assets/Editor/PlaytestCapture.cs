@@ -15,6 +15,9 @@ internal static class PlaytestCapture
         {
             cam.targetTexture = rt;
             Canvas.ForceUpdateCanvases();
+            // A changed target rebuilds the font atlas at the new canvas scale on the next render.
+            cam.Render();
+            Canvas.ForceUpdateCanvases();
             cam.Render();
             RenderTexture.active = rt;
             tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);

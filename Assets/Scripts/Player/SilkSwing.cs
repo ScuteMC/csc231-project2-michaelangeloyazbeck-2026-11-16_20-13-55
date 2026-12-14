@@ -21,6 +21,7 @@ namespace VesperTwilightCourier
 
         public bool Attached => ring >= 0;
         public bool Flying => liftTime > 0;
+        public bool MustRearm => rearm && held;
         public bool StrongRelease => Attached && angle >= .52f;
         public float Angle => angle;
         public int Target => Attached ? ring : nearest;
@@ -91,7 +92,7 @@ namespace VesperTwilightCourier
                 Vector2 tangent = new Vector2(heading * Mathf.Cos(angle), Mathf.Sin(angle));
                 speed = Mathf.Clamp(Vector2.Dot(body.linearVelocity, tangent), 8.5f, 13);
                 pressBuffer = liftTime = 0;
-                AudioManager.Instance?.PlayStitch();
+                AudioManager.Instance?.PlayLatch();
                 road.Burst(pivot, false);
             }
 

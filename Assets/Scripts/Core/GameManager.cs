@@ -17,7 +17,9 @@ namespace VesperTwilightCourier
         GameOver,
         Victory,
         Settings,
-        LevelSelect
+        LevelSelect,
+        Journal,
+        Reply
     }
 
     /// <summary>
@@ -63,6 +65,10 @@ namespace VesperTwilightCourier
 
         public GameState CurrentState { get; private set; } = GameState.Title;
         public bool IsPlaying => CurrentState == GameState.Playing;
+        // A menu can resume before the player reads input in the same frame.
+        // The A or Space that selects Play must never double as the first jump.
+        int playFrame = -1;
+        public bool AcceptsMovement => IsPlaying && Time.frameCount != playFrame;
         public int CurrentLevel { get; private set; }
         public int CollectedShards { get; private set; }
         public int CurrentLives { get; private set; } = 3;
@@ -225,64 +231,60 @@ namespace VesperTwilightCourier
             retryPressed = Input.GetKeyDown(KeyCode.R);
 #endif
 
-            if (CurrentState == GameState.Title && confirmPressed)
+            if (CurrentState == GameState.Playing)
             {
-                ShowLevelSelect();
+                if (pausePressed) TogglePause();
                 return;
             }
-
-            if (CurrentState == GameState.StoryIntro)
+            if (CurrentState == GameState.GameOver && retryPressed)
             {
-                if (confirmPressed || spacePressed)
-                {
-                    if (UIManager.Instance != null)
-                    {
-                        UIManager.Instance.AdvanceStoryIntro();
-                    }
-                    else
-                    {
-                        StartGame();
-                    }
-                    return;
-                }
-
-                if (pausePressed)
-                {
-                    StartGame();
-                    return;
-                }
-            }
-
-            if (pausePressed && (CurrentState == GameState.Lore ||
-                                 CurrentState == GameState.Tutorial ||
-                                 CurrentState == GameState.Settings ||
-                                 CurrentState == GameState.LevelSelect))
-            {
-                CloseSubScreen();
+                RetryFromCheckpoint();
                 return;
             }
+            bool back = pausePressed;
+#if ENABLE_INPUT_SYSTEM
+            back |= Gamepad.current?.buttonEast.wasPressedThisFrame == true;
+#endif
+            UIManager.Instance?.Office?.ReadControls(confirmPressed || spacePressed, back);
+        }
 
-            if (CurrentState == GameState.GameOver)
-            {
-                if (confirmPressed || retryPressed)
-                {
-                    RetryFromCheckpoint();
-                    return;
-                }
-            }
+        GameState journalReturn;
 
-            if (CurrentState == GameState.Victory && confirmPressed)
-            {
-                if (CurrentLevel >= 0 && Campaign.CanEnter(CurrentLevel + 1))
-                    ContinueCampaign();
-                else
-                    RestartLevel();
-                return;
-            }
+        public void ShowJournal()
+        {
+            if (CurrentState != GameState.Reply) journalReturn = CurrentState;
+            CurrentState = GameState.Journal;
+            Time.timeScale = 0;
+            UIManager.Instance.ShowOnlyPanel(CurrentState);
+        }
 
-            if (pausePressed && (CurrentState == GameState.Playing || CurrentState == GameState.Paused))
+        public void ShowReply()
+        {
+            if (Letters.Recovered() != Letters.Count || Campaign.CompletedLevels < Campaign.LevelCount) return;
+            if (CurrentState == GameState.Victory) journalReturn = CurrentState;
+            CurrentState = GameState.Reply;
+            AudioManager.Instance?.PlayKnocks();
+            Time.timeScale = 0;
+            UIManager.Instance.ShowOnlyPanel(CurrentState);
+        }
+
+        public void Back()
+        {
+            switch (CurrentState)
             {
-                TogglePause();
+                case GameState.StoryIntro: StartGame(); break;
+                case GameState.Paused: ResumeGame(); break;
+                case GameState.Victory:
+                case GameState.GameOver: ReturnToLevelSelect(); break;
+                case GameState.Reply: ShowJournal(); break;
+                case GameState.Journal:
+                    CurrentState = journalReturn;
+                    UIManager.Instance.ShowOnlyPanel(CurrentState);
+                    break;
+                case GameState.Lore:
+                case GameState.Tutorial:
+                case GameState.Settings:
+                case GameState.LevelSelect: CloseSubScreen(); break;
             }
         }
 
@@ -297,14 +299,8 @@ namespace VesperTwilightCourier
                 UIManager.Instance.SyncAudioControls();
                 UIManager.Instance.UpdateBossHud(false, 0, 220, 0, 3, 1, string.Empty);
             }
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlayLevelMusic();
-            }
-            if (CameraController.Instance != null)
-            {
-                CameraController.Instance.SetBossArenaCamera(false, Vector2.zero);
-            }
+            AudioManager.Instance?.PlayTitleMusic();
+            CameraController.Instance?.SetBossArenaCamera(false, Vector2.zero);
         }
 
         public void BeginDeliveryFromTitle()
@@ -331,6 +327,7 @@ namespace VesperTwilightCourier
             subScreenOpenedFromPause = false;
             CurrentState = GameState.LevelSelect;
             Time.timeScale = 0f;
+            AudioManager.Instance?.PlayTitleMusic();
             UIManager.Instance.ShowLevelSelect();
         }
 
@@ -396,6 +393,7 @@ namespace VesperTwilightCourier
             if (UIManager.Instance != null)
             {
                 UIManager.Instance.ShowOnlyPanel(GameState.Lore);
+                UIManager.Instance.SetStorySlide(0);
             }
         }
 
@@ -444,6 +442,7 @@ namespace VesperTwilightCourier
         public void StartGame()
         {
             subScreenOpenedFromPause = false;
+            playFrame = Time.frameCount;
             CurrentState = GameState.Playing;
             Time.timeScale = 1f;
             CurrentLives = IsVigil ? 1 : startingLives;
@@ -516,6 +515,7 @@ namespace VesperTwilightCourier
 
         public void ResumeGame()
         {
+            playFrame = Time.frameCount;
             CurrentState = GameState.Playing;
             Time.timeScale = 1f;
             if (UIManager.Instance != null)
@@ -662,6 +662,7 @@ namespace VesperTwilightCourier
         {
             if (IsVigil) { StartVigil(); return; }
             Time.timeScale = 1f;
+            playFrame = Time.frameCount;
             CurrentState = GameState.Playing;
             CurrentLives = startingLives;
             LightningAmmo = Mathf.Max(6, checkpointLightningSnapshot);

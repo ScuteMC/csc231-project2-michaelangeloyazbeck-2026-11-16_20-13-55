@@ -60,11 +60,7 @@ namespace VesperTwilightCourier
             lastTick=second;
             if(!clock)
             {
-                var source=UIManager.Instance.districtObjectiveText;
-                clock=Instantiate(source,source.transform.parent);
-                clock.rectTransform.anchoredPosition += Vector2.down*106;
-                clock.fontSize=20;
-                clock.rectTransform.sizeDelta=new Vector2(396,36);
+                clock = UIManager.Instance.Office.ChaseClock;
             }
             clock.gameObject.SetActive(true);
             clock.color=second<=4 ? Rose : Gold;

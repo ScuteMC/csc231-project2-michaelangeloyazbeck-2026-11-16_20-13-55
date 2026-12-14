@@ -102,7 +102,8 @@ namespace VesperTwilightCourier
             if (Phase > 0)
             {
                 CameraController.Instance?.SetBossArenaCamera(false, Vector2.zero);
-                AudioManager.Instance?.PlayLevelMusic();
+                if (defeated) AudioManager.Instance?.PlayHomeward();
+                else AudioManager.Instance?.PlayLevelMusic();
                 UIManager.Instance?.UpdateBossHud(false, 0, Life, 0, 2, 1, "");
             }
             Phase = Remaining = 0;

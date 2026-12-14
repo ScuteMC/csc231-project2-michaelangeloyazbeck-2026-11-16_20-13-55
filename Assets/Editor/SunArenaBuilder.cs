@@ -8,11 +8,13 @@ public static partial class LevelBuilder
     {
         if (!Application.isBatchMode) throw new System.InvalidOperationException("Run from Unity batch mode.");
         foreach (string name in new[] { "Archive", "Crown", "Custodian", "Vespera", "Ledger", "Choir",
-            "Vault", "Zenith", "Cantor", "FirstCourier", "NightPost", "Postmark", "Loom", "Noctis" })
+            "Vault", "Zenith", "Cantor", "FirstCourier", "NightPost", "Postmark", "Loom", "Noctis",
+            "Chain", "Oath", "Home", "Reply" })
             if (!Resources.Load<Texture2D>("Visions/"+name))
                 throw new System.Exception("Missing illustration " + name);
         foreach (string name in new[] { "Tideglass", "AboveTheBells", "Escapement", "BlackMeridian", "Aerie", "Cistern",
-            "Awakening", "Bolt", "Fracture", "Resonance", "Rupture", "Shard", "Silk", "Stitch", "Surge", "Warning" })
+            "Awakening", "Bolt", "Fracture", "Resonance", "Rupture", "Shard", "Silk", "Stitch", "Surge", "Warning",
+            "NightPost", "Homeward", "Postmark", "TwoKnocks", "Latch" })
             if (!Resources.Load<AudioClip>("Sound/"+name))
                 throw new System.Exception("Missing sound " + name);
         for (int level = 0; level < Campaign.LevelCount; level++)

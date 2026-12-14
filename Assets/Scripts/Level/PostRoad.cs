@@ -19,6 +19,8 @@ namespace VesperTwilightCourier
         Texture2D poolTexture;
         Text prompt;
         SilkSwing silk;
+        CourierScarf scarf;
+        int recovered;
         GameManager game;
         int start, count;
         float flare = 1;
@@ -77,6 +79,9 @@ namespace VesperTwilightCourier
                 float a = i * 2.4f;
                 vectors[i] = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (1.3f + .47f * (i % 5));
             }
+            scarf = new CourierScarf(transform, game.playerController, pool, spark, rings[0].sharedMaterial);
+            recovered = Letters.Recovered();
+            scarf.Animate(recovered);
             thread = Filament("Cloak thread", .06f, EclipseArt.Gold);
             braid = Filament("Moon thread", .034f, EclipseArt.Ice);
             MakePrompt();
@@ -174,8 +179,9 @@ namespace VesperTwilightCourier
                 game.sky?.Ripple(address, true);
                 if (Letters.Stamp(start + i))
                 {
-                    AudioManager.Instance?.PlayResonance();
-                    UIManager.Instance?.ShowBanner($"LETTER  {Letters.Recovered()} / 9    ·    {letter.Title.ToUpperInvariant()}", 2.3f);
+                    recovered = Letters.Recovered();
+                    AudioManager.Instance?.PlayLetter();
+                    UIManager.Instance?.ShowBanner($"LETTER  {recovered} / 9    ·    {letter.Title.ToUpperInvariant()}", 2.3f);
                 }
                 else AudioManager.Instance?.PlayCollect();
                 game.playerController.RechargeDash();
@@ -187,6 +193,7 @@ namespace VesperTwilightCourier
         void LateUpdate()
         {
             if (!game || !game.IsPlaying || !silk) return;
+            scarf.Animate(recovered);
             Vector2 grip = silk.Grip;
             if (!game.IsArenaRun) CheckLetters(grip);
             int target = silk.Target, nearby = -1;
@@ -209,7 +216,8 @@ namespace VesperTwilightCourier
             if (focus >= 0)
             {
                 label.position = pins[focus] + Vector2.up * 1.23f;
-                prompt.text = silk.Attached ? silk.StrongRelease ? "RELEASE" : "HOLD" : "HOLD  C  /  LB";
+                prompt.text = silk.Attached ? silk.StrongRelease ? "RELEASE" : "HOLD" :
+                    silk.MustRearm ? "RELEASE & HOLD" : "HOLD  C  /  LB";
                 prompt.color = silk.StrongRelease ? EclipseArt.Ice : new Color(1, .9f, .59f);
             }
             thread.enabled = braid.enabled = silk.Attached;

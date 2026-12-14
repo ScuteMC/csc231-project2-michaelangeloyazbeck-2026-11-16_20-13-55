@@ -6,7 +6,7 @@ using UnityEngine;
 using VesperTwilightCourier;
 
 [InitializeOnLoad]
-internal static class Project3RouteProbe
+internal static partial class Project3RouteProbe
 {
     private const string Prefix = "Vesper.RouteProbe.";
     private const string SaveKey = "Vesper_CompletedLevels";
@@ -25,19 +25,7 @@ internal static class Project3RouteProbe
         Debug.Log($"FRAMING {file} {view} dt={Time.deltaTime} real={Time.unscaledDeltaTime}");
         var sound = AudioManager.Instance.bgmSource;
         Debug.Log($"SCORE {file} {sound.clip.name} loaded {sound.clip.loadState} active {sound.isPlaying} gain {sound.volume}");
-        var tex=new Texture2D(960,540,TextureFormat.RGB24,false);
-        var rt=new RenderTexture(960,540,24);
-        var old=RenderTexture.active;
-        cam.targetTexture=rt;
-        cam.Render();
-        RenderTexture.active=rt;
-        tex.ReadPixels(new Rect(0,0,960,540),0,0);
-        tex.Apply();
-        System.IO.File.WriteAllBytes("Logs/"+file+".png",tex.EncodeToPNG());
-        cam.targetTexture=null;
-        RenderTexture.active=old;
-        rt.Release();
-        Debug.Log("Captured "+file);
+        PlaytestCapture.Frame(file);
     }
     private static Archivist owl;
     private static PrismLock[] locks;
@@ -51,7 +39,9 @@ internal static class Project3RouteProbe
     private static int movingFrom = -1;
     private static bool leftGround;
     private static bool holdGlide;
-    private static bool hadPaused;
+    private static bool AllLevels => Environment.GetCommandLineArgs().Contains("-fullCampaign") || Vigil;
+    private static bool Vigil => Environment.GetCommandLineArgs().Contains("-vigil");
+    private static bool WithLetters => Environment.GetCommandLineArgs().Contains("-withLetters");
     private static float nextShot;
     private static float stalled;
     private static float previousX;
@@ -75,8 +65,10 @@ internal static class Project3RouteProbe
     {
         if (!Application.isBatchMode) throw new InvalidOperationException("Use batch mode for isolated test saves.");
         if (Environment.GetCommandLineArgs().Contains("-rebuildCampaign")) LevelBuilder.BuildCampaignScenes();
-        EditorSceneManager.OpenScene(Environment.GetCommandLineArgs().Contains("-crown") ? "Assets/Scenes/EclipseCrown.unity" : "Assets/Scenes/FloodgateArchive.unity");
-        CourierSave.SetInt(SaveKey, visuals || Environment.GetCommandLineArgs().Contains("-crown") ? 2 : 1);
+        EditorSceneManager.OpenScene(AllLevels ? "Assets/Scenes/SampleScene.unity" :
+            Environment.GetCommandLineArgs().Contains("-crown") ? "Assets/Scenes/EclipseCrown.unity" : "Assets/Scenes/FloodgateArchive.unity");
+        CourierSave.SetInt(SaveKey, Vigil ? 3 : AllLevels ? 0 :
+            visuals || Environment.GetCommandLineArgs().Contains("-crown") ? 2 : 1);
         SessionState.SetBool(Prefix + "Active", true);
         if (EditorSettings.enterPlayModeOptionsEnabled &&
             EditorSettings.enterPlayModeOptions.HasFlag(EnterPlayModeOptions.DisableDomainReload))
@@ -107,16 +99,27 @@ internal static class Project3RouteProbe
 
         GameManager game = GameManager.Instance;
         if (game == null || game.playerController == null) return;
+        if (Vigil && game.CurrentState == GameState.Title)
+        {
+            game.StartVigil();
+            return;
+        }
         if (game.CurrentLevel != currentLevel && !selectingNext)
         {
             currentLevel = game.CurrentLevel;
-            Transform route = GameObject.Find(Campaign.SceneName(currentLevel)).transform;
+            Transform route = GameObject.Find(currentLevel == 0 ? "Level_TwilightRooftops" :
+                Campaign.SceneName(currentLevel)).transform;
+            loadingNext = false;
+            holdGlide = false;
+            PlayerController.DemoSilkHeld = false;
+            if (Vigil && (!game.IsVigil || game.CurrentLives != 1)) throw new Exception("Vigil setup failed");
             roofs = Enumerable.Range(0, route.childCount).Select(route.GetChild)
                 .Where(child => child.Find("Carved span") != null || child.GetComponent<CrumblingPlatform>()!=null)
                 .Select(child => child.GetComponent<BoxCollider2D>()).OrderBy(roof => roof.bounds.min.x).ToArray();
             locks = route.GetComponentsInChildren<PrismLock>();
             owl = route.GetComponentInChildren<Archivist>();
             seen = new int[20];
+            reading = -1;
             jumpUntil = 0;
             guards = route.GetComponentsInChildren<SealKeeper>();
             sun = route.GetComponentInChildren<HollowSun>();
@@ -136,13 +139,17 @@ internal static class Project3RouteProbe
 
         if (game.CurrentState == GameState.Victory)
         {
-            if(photos && ++stage<320) return;
-            if(photos) {Capture(currentLevel==1?"Run_Exit":"Run_End");stage=0;}
+            if(photos && ++stage<32) return;
+            if(photos) {Capture(currentLevel==0?"Run_Key":currentLevel==1?"Run_Exit":"Run_End");stage=0;}
             var all = UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Image>(FindObjectsInactive.Include);
-            if(all.Count(c=>c.name=="Air Dash")!=1 || all.Count(c=>c.name=="Shadow Stitch")!=1)
+            if(all.Count(c=>c.name=="Air Dash")!=(currentLevel>0 ? 1 : 0) || all.Count(c=>c.name=="Shadow Stitch")!=1)
                 throw new Exception("Unexpected HUD count");
             Debug.Log($"HUD PASS {currentLevel} count={all.Length} completed={Campaign.CompletedLevels}");
             if (Campaign.CompletedLevels < currentLevel+1) throw new Exception("Missing completion");
+            if (!Vigil && !game.Record.NewBest) throw new Exception("No first run record");
+            if (Vigil && DeliveryRecord.Best(currentLevel) != 0) throw new Exception("Vigil wrote campaign time");
+            if (WithLetters && Letters.Recovered(currentLevel) < 3)
+                throw new Exception($"Letters missed on route {currentLevel} mask={Letters.Mask}");
             if (currentLevel == 2)
             {
                 if (sun.Health!=0 || sun.exit.activeSelf || sun.beacon.isLockedByBoss) throw new Exception("Finale incomplete");
@@ -152,7 +159,7 @@ internal static class Project3RouteProbe
             }
             else if (!loadingNext)
             {
-                Debug.Log($"ROUTE: Archive cleared in {game.ElapsedTime:F1}s, respawns={respawns}, lives lost={game.DeathsCount}");
+                Debug.Log($"ROUTE: {Campaign.Title(currentLevel)} cleared in {game.ElapsedTime:F1}s, respawns={respawns}, lives lost={game.DeathsCount}");
                 selectingNext = true;
                 loadingNext = true;
                 game.ContinueCampaign();
@@ -161,14 +168,14 @@ internal static class Project3RouteProbe
         }
         if (selectingNext)
         {
-            if (game.CurrentLevel != 2 || !game.IsPlaying) return;
+            if (game.CurrentLevel == currentLevel || !game.IsPlaying) return;
             selectingNext = false;
             return;
         }
         if (game.CurrentState == GameState.GameOver)
         {
             if (game.DeathsCount > 4) throw new Exception("Too many deaths");
-            hadPaused = true;
+            if (Vigil) throw new Exception("Vigil failed against " + currentLevel);
             game.RetryFromCheckpoint();
             movingFrom = -1;
             return;
@@ -183,6 +190,12 @@ internal static class Project3RouteProbe
         PlayerController.DemoMoveX = 1;
         PlayerController.DemoGlideHeld = holdGlide;
         PlayerController.DemoJumpHeld = movingFrom >= 0;
+        if (HighRoad(game, player, body, pos.x)) return;
+        if (currentLevel == 0)
+        {
+            Noctis(game, player, body, pos);
+            return;
+        }
 
         if (photos)
         {
@@ -433,6 +446,22 @@ internal static class Project3RouteProbe
             }
         }
         if(guard && guard.transform.position.x-pos.x <6.2f && pos.y>=guard.floor-.3f) return;
+        // A fast glide off a letter route can land to the right of a switch.
+        // Face back and shoot it, even if the gate is directly in front of us.
+        var behind = relays.FirstOrDefault(r => !r.IsCharged && r.gate.activeSelf &&
+            r.transform.position.x < pos.x-1 && r.transform.position.x >= pos.x-9 &&
+            Mathf.Abs(r.transform.position.y - pos.y - 1f) < .7f);
+        if (behind && player.IsGrounded)
+        {
+            PlayerController.DemoMoveX = -.32f;
+            if (player.FacingDirection < 0 && elapsed >= nextShot)
+            {
+                Debug.Log($"TURN BACK {elapsed:F1}: {pos} at {behind.name}");
+                PlayerController.DemoFlashDown = true;
+                nextShot = elapsed + .32f;
+            }
+            return;
+        }
         StormRelay target = relays.FirstOrDefault(relay => relay.gate.activeSelf &&
             relay.transform.position.x >= pos.x - 1f && relay.transform.position.x <= pos.x + 10f &&
             Mathf.Abs(relay.transform.position.y - pos.y - 1f) < 0.7f);

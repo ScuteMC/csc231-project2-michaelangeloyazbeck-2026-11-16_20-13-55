@@ -160,7 +160,7 @@ namespace VesperTwilightCourier
 
         private void Update()
         {
-            if (GameManager.Instance != null && !GameManager.Instance.IsPlaying)
+            if (GameManager.Instance != null && !GameManager.Instance.AcceptsMovement)
             {
                 horizontalInput = 0f;
                 jumpHeld = false;

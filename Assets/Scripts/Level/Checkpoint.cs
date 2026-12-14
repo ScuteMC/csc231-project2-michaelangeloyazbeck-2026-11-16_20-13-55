@@ -36,13 +36,24 @@ namespace VesperTwilightCourier
             }
         }
 
+        // A courier can sail over a lantern with the cloak or the post road.
+        // Only the column above the roof counts. Falling under it never grants a save.
+        private void FixedUpdate()
+        {
+            if (isActivated) return;
+            var game = GameManager.Instance;
+            if (!game || !game.IsPlaying || !game.playerController) return;
+            Vector3 delta = game.playerController.transform.position - transform.position;
+            if (Mathf.Abs(delta.x) <= .86f && delta.y >= -.5f && delta.y <= 13f) Light();
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (isActivated || !other.CompareTag("Player"))
-            {
-                return;
-            }
+            if (!isActivated && other.CompareTag("Player")) Light();
+        }
 
+        private void Light()
+        {
             isActivated = true;
             Vector3 respawnWorldPos = transform.position + respawnOffset;
 

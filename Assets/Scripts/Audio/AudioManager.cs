@@ -22,6 +22,7 @@ namespace VesperTwilightCourier
         };
 
         private AudioClip surge, resonance, stitch, warning, rupture;
+        private AudioClip opening, homeward, postmark, knocks, latch;
         private bool hasChapterScore;
         private AudioSource outgoingMusic;
         private AudioSource ambience;
@@ -109,6 +110,14 @@ namespace VesperTwilightCourier
         private void LoadChapterAudio()
         {
             int level = Campaign.FindLevel(gameObject.scene.name);
+            outgoingMusic = gameObject.AddComponent<AudioSource>();
+            outgoingMusic.playOnAwake = false;
+            outgoingMusic.loop = true;
+            opening = Sound("NightPost", bgmClip);
+            homeward = Sound("Homeward", bgmClip);
+            postmark = Sound("Postmark", checkpointClip);
+            knocks = Sound("TwoKnocks", uiClickClip);
+            latch = Sound("Latch", glideClip);
             stitch = Sound("Stitch", wardShatterClip);
             if (level != 1 && level != 2) return;
             hasChapterScore = true;
@@ -123,9 +132,6 @@ namespace VesperTwilightCourier
             wardShatterClip = Sound("Fracture", wardShatterClip);
             glideClip = Sound("Silk", glideClip);
             zapClip = Sound("Bolt", zapClip);
-            outgoingMusic = gameObject.AddComponent<AudioSource>();
-            outgoingMusic.playOnAwake = false;
-            outgoingMusic.loop = true;
 
             ambience = gameObject.AddComponent<AudioSource>();
             ambience.playOnAwake = false;
@@ -318,6 +324,11 @@ namespace VesperTwilightCourier
         }
 
         public void PlayLevelMusic() => Score(bgmClip, 1f, 1f);
+        public void PlayTitleMusic() => Score(opening, 1f, 1f);
+        public void PlayHomeward() => Score(homeward, 1f, 1f);
+        public void PlayLetter() => PlaySfx(postmark, .94f);
+        public void PlayKnocks() => PlaySfx(knocks, .83f);
+        public void PlayLatch() => PlaySfxVaried(latch, .88f, .98f, 1.03f);
 
         public void PlaySfx(AudioClip clip, float volumeScale = 1f)
         {
@@ -416,6 +427,11 @@ namespace VesperTwilightCourier
 
         public void PlayWin()
         {
+            if (bgmSource && bgmSource.clip == homeward)
+            {
+                PlayKnocks();
+                return;
+            }
             DuckBgm(0.25f, 0.55f, 0.50f);
             PlaySfx(winClip, 1f);
         }
