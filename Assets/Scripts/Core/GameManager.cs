@@ -28,7 +28,13 @@ namespace VesperTwilightCourier
     {
         public static GameManager Instance { get; private set; }
 
-        private enum SceneEntry { Title, LevelSelect, Play }
+        private enum SceneEntry { Title, LevelSelect, Play, Practice, Vigil }
+        private static float vigilTime;
+        public bool IsPractice { get; private set; }
+        public bool IsVigil { get; private set; }
+        public bool IsArenaRun => IsPractice || IsVigil;
+        public bool NewVigilRecord { get; private set; }
+        public DeliveryRecord Record { get; private set; }
 
         private static SceneEntry nextSceneEntry;
         private static bool hasSeenStoryIntroThisSession;
@@ -57,13 +63,13 @@ namespace VesperTwilightCourier
 
         public GameState CurrentState { get; private set; } = GameState.Title;
         public bool IsPlaying => CurrentState == GameState.Playing;
-        public int CurrentLevel => Campaign.FindLevel(SceneManager.GetActiveScene().name);
+        public int CurrentLevel { get; private set; }
         public int CollectedShards { get; private set; }
         public int CurrentLives { get; private set; } = 3;
         public int LightningAmmo { get; private set; } = 3;
         public int AetherFlashCharges => LightningAmmo;
-        public int LightTier => CollectedShards >= 18 ? 3 : CollectedShards >= 12 ? 2 : CollectedShards >= 5 ? 1 : 0;
-        public bool HasCrownBreakerPower => CollectedShards >= 18;
+        public int LightTier => IsArenaRun || CollectedShards >= 18 ? 3 : CollectedShards >= 12 ? 2 : CollectedShards >= 5 ? 1 : 0;
+        public bool HasCrownBreakerPower => LightTier == 3;
         public float ElapsedTime { get; private set; }
         public int DeathsCount { get; private set; }
         public int HighestCheckpointIndex { get; private set; }
@@ -77,6 +83,7 @@ namespace VesperTwilightCourier
                 return;
             }
             Instance = this;
+            CurrentLevel = Campaign.FindLevel(gameObject.scene.name);
         }
 
         private void Start()
@@ -99,6 +106,7 @@ namespace VesperTwilightCourier
                 CurrentRespawnPosition = playerController.transform.position;
                 sky = Camera.main.gameObject.AddComponent<StarLoom>();
                 playerController.gameObject.AddComponent<ShadowStitch>();
+                if (CurrentLevel >= 0) playerController.EquipSilk(CurrentLevel);
             }
 
             CollectibleShard[] shardsInScene = Object.FindObjectsByType<CollectibleShard>(FindObjectsSortMode.None);
@@ -116,6 +124,12 @@ namespace VesperTwilightCourier
             nextSceneEntry = SceneEntry.Title;
             switch (entry)
             {
+                case SceneEntry.Practice:
+                case SceneEntry.Vigil:
+                    IsPractice = entry == SceneEntry.Practice;
+                    IsVigil = entry == SceneEntry.Vigil;
+                    StartGame();
+                    break;
                 case SceneEntry.Play:
                     StartGame();
                     break;
@@ -171,6 +185,7 @@ namespace VesperTwilightCourier
             if (CurrentState == GameState.Playing)
             {
                 ElapsedTime += Time.deltaTime;
+                Record?.Tick(ElapsedTime);
                 if (UIManager.Instance != null)
                 {
                     UIManager.Instance.UpdateTimer(ElapsedTime);
@@ -332,8 +347,31 @@ namespace VesperTwilightCourier
             ChangeScene(Campaign.SceneName(level), SceneEntry.Play);
         }
 
+        public void PracticeBoss(int level)
+        {
+            if (Campaign.SeenBoss(level)) ChangeScene(Campaign.SceneName(level), SceneEntry.Practice);
+        }
+
+        public void StartVigil()
+        {
+            if (Campaign.CompletedLevels < Campaign.LevelCount) return;
+            vigilTime = 0;
+            ChangeScene(Campaign.SceneName(0), SceneEntry.Vigil);
+        }
+
         public void ContinueCampaign()
         {
+            if (IsPractice) { ReturnToLevelSelect(); return; }
+            if (IsVigil && CurrentState == GameState.Victory)
+            {
+                if (CurrentLevel + 1 < Campaign.LevelCount)
+                {
+                    vigilTime = ElapsedTime;
+                    ChangeScene(Campaign.SceneName(CurrentLevel + 1), SceneEntry.Vigil);
+                }
+                else ReturnToLevelSelect();
+                return;
+            }
             if (CurrentState == GameState.Victory && CurrentLevel >= 0)
             {
                 EnterLevel(CurrentLevel + 1);
@@ -408,9 +446,24 @@ namespace VesperTwilightCourier
             subScreenOpenedFromPause = false;
             CurrentState = GameState.Playing;
             Time.timeScale = 1f;
-            CurrentLives = startingLives;
-            LightningAmmo = startingLightningAmmo;
-            checkpointLightningSnapshot = startingLightningAmmo;
+            CurrentLives = IsVigil ? 1 : startingLives;
+            LightningAmmo = IsArenaRun ? 20 : startingLightningAmmo;
+            checkpointLightningSnapshot = LightningAmmo;
+            ElapsedTime = IsVigil ? vigilTime : 0;
+            Record = new DeliveryRecord(playerController, CurrentLevel, !IsArenaRun);
+            if (IsArenaRun)
+            {
+                // Use the last authored lantern so a change to an arena also updates its practice start.
+                Checkpoint last = null;
+                foreach (var point in Object.FindObjectsByType<Checkpoint>())
+                    if (!last || last.checkpointIndex < point.checkpointIndex) last = point;
+                if (last)
+                {
+                    CurrentRespawnPosition = last.transform.position + last.respawnOffset;
+                    HighestCheckpointIndex = last.checkpointIndex;
+                    playerHealth.TeleportTo(CurrentRespawnPosition);
+                }
+            }
 
             if (playerController != null)
             {
@@ -424,7 +477,8 @@ namespace VesperTwilightCourier
                 UIManager.Instance.UpdateLives(CurrentLives, maxLives);
                 UIManager.Instance.UpdateLightningAmmo(LightningAmmo, CollectedShards, totalShards);
                 UIManager.Instance.UpdateSanctumProgress(0f);
-                UIManager.Instance.UpdateObjective(CurrentLevel > 0 ? Campaign.Title(CurrentLevel).ToUpperInvariant() :
+                UIManager.Instance.UpdateObjective(IsVigil ? $"VIGIL   {CurrentLevel + 1} / 3" :
+                    IsPractice ? "BOSS PRACTICE" : CurrentLevel > 0 ? Campaign.Title(CurrentLevel).ToUpperInvariant() :
                     "I · COURTYARDS", string.Empty);
                 UIManager.Instance.UpdateBossHud(false, 0, 220, 0, 3, 1, string.Empty);
                 if (playerHealth != null)
@@ -535,6 +589,7 @@ namespace VesperTwilightCourier
 
         public bool ConsumeLifeAndCheckGameOver()
         {
+            DeathsCount++;
             CurrentLives = Mathf.Max(0, CurrentLives - 1);
             if (UIManager.Instance != null)
             {
@@ -573,6 +628,7 @@ namespace VesperTwilightCourier
 
         public void ActivateCheckpoint(int index, Vector3 respawnPos, string checkpointName)
         {
+            Record?.Split(index, ElapsedTime);
             if (index >= HighestCheckpointIndex)
             {
                 HighestCheckpointIndex = index;
@@ -587,13 +643,13 @@ namespace VesperTwilightCourier
 
             if (UIManager.Instance != null)
             {
-                UIManager.Instance.ShowBanner("CHECKPOINT", 1.5f);
+                UIManager.Instance.ShowBanner(IsVigil ? "THE VIGIL   ·   ONE LIFE" :
+                    IsPractice ? "PRACTICE   ·   UNRANKED" : checkpointName.ToUpperInvariant(), 1.6f);
             }
         }
 
         public void TriggerGameOver()
         {
-            DeathsCount++;
             CurrentState = GameState.GameOver;
             Time.timeScale = 0f;
             if (UIManager.Instance != null)
@@ -604,6 +660,7 @@ namespace VesperTwilightCourier
 
         public void RetryFromCheckpoint()
         {
+            if (IsVigil) { StartVigil(); return; }
             Time.timeScale = 1f;
             CurrentState = GameState.Playing;
             CurrentLives = startingLives;
@@ -630,7 +687,8 @@ namespace VesperTwilightCourier
 
         public void RestartLevel()
         {
-            ChangeScene(SceneManager.GetActiveScene().name, SceneEntry.Play);
+            if (IsVigil) { StartVigil(); return; }
+            ChangeScene(SceneManager.GetActiveScene().name, IsPractice ? SceneEntry.Practice : SceneEntry.Play);
         }
 
         public void ReturnToTitle()
@@ -661,8 +719,20 @@ namespace VesperTwilightCourier
             }
 
             CurrentState = GameState.Victory;
-            Campaign.RecordCompletion(CurrentLevel);
-            Time.timeScale = 1f;
+            Record?.Finish(ElapsedTime);
+            if (!IsArenaRun) Campaign.RecordCompletion(CurrentLevel);
+            if (IsVigil && CurrentLevel == Campaign.LevelCount - 1)
+            {
+                int best = CourierSave.GetInt(DeliveryRecord.VigilKey);
+                int ms = DeliveryRecord.Milliseconds(ElapsedTime);
+                NewVigilRecord = best == 0 || ms < best;
+                if (NewVigilRecord)
+                {
+                    CourierSave.SetInt(DeliveryRecord.VigilKey, ms);
+                    CourierSave.Save();
+                }
+            }
+            Time.timeScale = 0f;
 
             if (playerController != null)
             {

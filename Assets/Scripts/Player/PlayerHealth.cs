@@ -103,6 +103,7 @@ namespace VesperTwilightCourier
                 return;
             }
 
+            GameManager.Instance?.Record?.Hit();
             CurrentHealth = Mathf.Max(0, CurrentHealth - Mathf.Max(1, amount));
 
             if (UIManager.Instance != null)
@@ -164,6 +165,7 @@ namespace VesperTwilightCourier
                 return;
             }
 
+            GameManager.Instance?.Record?.Hit();
             CurrentHealth = Mathf.Max(0, CurrentHealth - abyssFallDamage);
 
             if (UIManager.Instance != null)
@@ -364,6 +366,7 @@ namespace VesperTwilightCourier
         public void TeleportTo(Vector3 worldPosition)
         {
             transform.position = worldPosition;
+            if (TryGetComponent(out Rigidbody2D body)) body.position = worldPosition;
             if (playerController != null)
             {
                 playerController.ResetMotionAndTimers();

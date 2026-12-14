@@ -10,7 +10,7 @@ namespace VesperTwilightCourier
         private static readonly string[] Scenes = { "SampleScene", "FloodgateArchive", "EclipseCrown" };
         private static readonly string[] Titles = { "Noctis Reach", "Floodgate Archive", "Eclipse Crown" };
 
-        public static int CompletedLevels => Mathf.Clamp(PlayerPrefs.GetInt(CompletedLevelsKey), 0, LevelCount);
+        public static int CompletedLevels => Mathf.Clamp(CourierSave.GetInt(CompletedLevelsKey), 0, LevelCount);
 
         public static int FindLevel(string sceneName) => System.Array.IndexOf(Scenes, sceneName);
         public static string SceneName(int level) => Scenes[level];
@@ -22,12 +22,25 @@ namespace VesperTwilightCourier
                    Application.CanStreamedLevelBeLoaded(Scenes[level]);
         }
 
+        public static bool SeenBoss(int level) => CanEnter(level) &&
+            (CompletedLevels > level || (CourierSave.GetInt("Vesper.Met") & (1 << level)) != 0);
+
+        public static void RememberBoss(int level)
+        {
+            if (level < 0 || level >= LevelCount) return;
+            int before = CourierSave.GetInt("Vesper.Met");
+            int now = before | (1 << level);
+            if (before == now) return;
+            CourierSave.SetInt("Vesper.Met", now);
+            CourierSave.Save();
+        }
+
         public static void RecordCompletion(int level)
         {
             if (level < 0 || level >= LevelCount || level != CompletedLevels) return;
 
-            PlayerPrefs.SetInt(CompletedLevelsKey, level + 1);
-            PlayerPrefs.Save();
+            CourierSave.SetInt(CompletedLevelsKey, level + 1);
+            CourierSave.Save();
         }
     }
 }

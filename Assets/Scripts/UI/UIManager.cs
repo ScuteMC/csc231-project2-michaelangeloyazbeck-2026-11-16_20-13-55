@@ -202,7 +202,7 @@ namespace VesperTwilightCourier
                 {
                     damageFlashAlpha = Mathf.MoveTowards(damageFlashAlpha, 0f, Time.unscaledDeltaTime * 2.1f);
                 }
-                float pulseAlpha = lowHealthPulseActive ? (0.14f + 0.10f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 5.2f))) : 0f;
+                float pulseAlpha = lowHealthPulseActive && !CourierOptions.Calm ? (0.14f + 0.10f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 5.2f))) : 0f;
                 Color vc = damageVignetteImage.color;
                 vc.a = Mathf.Clamp(Mathf.Max(damageFlashAlpha * 0.36f, pulseAlpha), 0f, 0.38f);
                 damageVignetteImage.color = vc;
@@ -219,7 +219,7 @@ namespace VesperTwilightCourier
 
         public void FlashDamageVignette(float intensity = 0.75f)
         {
-            damageFlashAlpha = Mathf.Max(damageFlashAlpha, Mathf.Clamp01(intensity));
+            damageFlashAlpha = Mathf.Max(damageFlashAlpha, Mathf.Clamp01(intensity) * (CourierOptions.Calm ? .24f : 1));
         }
 
         public void SetLowHealthPulse(bool active)
@@ -229,7 +229,7 @@ namespace VesperTwilightCourier
 
         public void PlayScreenTransitionFlash(float duration = 0.28f)
         {
-            if (!Application.isPlaying || screenFadeImage == null)
+            if (CourierOptions.Calm || !Application.isPlaying || screenFadeImage == null)
             {
                 return;
             }

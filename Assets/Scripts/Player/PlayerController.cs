@@ -101,7 +101,16 @@ namespace VesperTwilightCourier
         public static bool DemoGlideHeld;
         public static bool DemoFlashDown;
         public static bool DemoDashDown;
+        public static bool DemoSilkHeld;
 #endif
+
+        public SilkSwing Silk { get; private set; }
+
+        public void EquipSilk(int level)
+        {
+            Silk = gameObject.AddComponent<SilkSwing>();
+            Silk.Prepare(this, level);
+        }
 
         float dashTime, dashDirection, dashBuffer;
         bool dashReady = true;
@@ -120,6 +129,7 @@ namespace VesperTwilightCourier
 #endif
             dashBuffer = pressed ? .13f : Mathf.Max(0,dashBuffer-Time.deltaTime);
             if (!CanDash || isGrounded || dashBuffer <= 0 || knockbackLockTimer > 0) return;
+            if (Silk && (Silk.Attached || Silk.Flying)) Silk.BreakThread();
             dashTime=.16f;
             dashBuffer=0;
             dashDirection=FacingDirection;
@@ -179,6 +189,7 @@ namespace VesperTwilightCourier
             }
 
             ReadInput();
+            if (Silk) Silk.ReadButton();
             if (fireCooldownTimer > 0f)
             {
                 fireCooldownTimer -= Time.deltaTime;
@@ -242,6 +253,16 @@ namespace VesperTwilightCourier
                 return;
             }
 
+            if (Silk && Silk.Simulate(horizontalInput, isGrounded))
+            {
+                coyoteTimer = jumpBufferTimer = 0;
+                wasInUpdraftLift = false;
+                jumpHoldEligibleForGlide = true;
+                isGrounded = false;
+                SetGlidingState(true);
+                return;
+            }
+
             // Execute buffered / coyote jump
             if (jumpBufferTimer > 0f && coyoteTimer > 0f)
             {
@@ -252,7 +273,7 @@ namespace VesperTwilightCourier
             bool inUpdraft = currentUpdraftSpeed > 0f;
 
             // Variable jump height cut when jump key is released early while ascending
-            if (!jumpHeld && !isGliding && rb.linearVelocity.y > 0f && !inUpdraft)
+            if (!jumpHeld && !isGliding && rb.linearVelocity.y > 0f && !inUpdraft && !(Silk && Silk.Flying))
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
             }
@@ -267,6 +288,7 @@ namespace VesperTwilightCourier
             float targetVelX = horizontalInput * maxSpeed;
             if (isGliding) targetVelX += glideDrift;
             float accel = isGrounded ? groundAcceleration : airAcceleration;
+            if (Silk && Silk.Flying) accel = Silk.AirAcceleration(horizontalInput, accel);
             float nextVelX = Mathf.MoveTowards(rb.linearVelocity.x, targetVelX, accel * Time.fixedDeltaTime);
             float nextVelY = rb.linearVelocity.y;
 
@@ -380,6 +402,8 @@ namespace VesperTwilightCourier
                 jumpCurrentlyHeld = kb.spaceKey.isPressed || kb.wKey.isPressed || kb.upArrowKey.isPressed;
                 glideShiftHeld = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
                 flashDown = kb.eKey.wasPressedThisFrame || kb.fKey.wasPressedThisFrame;
+                if (CourierOptions.HoldFire && GameManager.Instance.LightningAmmo > 0)
+                    flashDown |= kb.eKey.isPressed || kb.fKey.isPressed;
             }
 
             Mouse mouse = Mouse.current;
@@ -387,12 +411,14 @@ namespace VesperTwilightCourier
             {
                 bool overUi = IsPointerOverUi();
                 flashDown |= mouse.rightButton.wasPressedThisFrame || (mouse.leftButton.wasPressedThisFrame && !overUi);
+                if (CourierOptions.HoldFire && !overUi && GameManager.Instance.LightningAmmo > 0)
+                    flashDown |= mouse.rightButton.isPressed || mouse.leftButton.isPressed;
             }
 
             Gamepad gp = Gamepad.current;
             if (gp != null)
             {
-                float stickX = gp.leftStick.x.ReadValue();
+                float stickX = gp.dpad.x.IsActuated(.2f) ? gp.dpad.x.ReadValue() : gp.leftStick.x.ReadValue();
                 if (Mathf.Abs(stickX) > 0.2f)
                 {
                     moveX = Mathf.Clamp(stickX, -1f, 1f);
@@ -401,6 +427,8 @@ namespace VesperTwilightCourier
                 jumpCurrentlyHeld |= gp.buttonSouth.isPressed;
                 glideShiftHeld |= gp.rightTrigger.isPressed || gp.rightShoulder.isPressed;
                 flashDown |= gp.buttonWest.wasPressedThisFrame;
+                if (CourierOptions.HoldFire && GameManager.Instance.LightningAmmo > 0)
+                    flashDown |= gp.buttonWest.isPressed;
             }
 #elif ENABLE_LEGACY_INPUT_MANAGER
             moveX = Input.GetAxisRaw("Horizontal");
@@ -618,6 +646,7 @@ namespace VesperTwilightCourier
 
         public void ApplyKnockback(Vector2 impulse, float lockDuration = 0.2f)
         {
+            if (Silk) Silk.BreakThread();
             knockbackLockTimer = lockDuration;
             SetGlidingState(false);
             rb.linearVelocity = impulse;
@@ -627,6 +656,7 @@ namespace VesperTwilightCourier
         {
             rb.gravityScale = baseGravityScale;
             rb.linearVelocity = Vector2.zero;
+            if (Silk) Silk.BreakThread(true);
             dashReady=true;
             dashTime=dashBuffer=0;
             coyoteTimer = 0f;

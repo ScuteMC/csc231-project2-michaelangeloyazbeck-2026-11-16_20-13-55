@@ -4,8 +4,9 @@ Shader "Vesper/Star Loom"
     {
         _Ascent ("Ascent", 2D) = "black" {}
         _Arena ("Arena", 2D) = "black" {}
-            _Vista ("World", 2D) = "black" {}
- [PerRendererData] _MainTex ("Sprite", 2D) = "white" {} }
+        _Vista ("World", 2D) = "black" {}
+        [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
+    }
     SubShader
     {
         Tags { "Queue"="Transparent" "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" }
@@ -144,7 +145,14 @@ Shader "Vesper/Star Loom"
                     else light *= .83;
                     return half4(world*(1-opacity)+light,1);
                 }
-                return half4(light,opacity);
+                // Long west-to-east track slowly reveals the first clock and distant aqueduct.
+                float2 reach = (uv-.5)*min(float2(1,1),float2(aspect/1.77778,1.77778/aspect))*.76;
+                reach += float2(.39+.22*_Route,.46+.003*clamp(_Sky.y,0,30));
+                float3 city = SAMPLE_TEXTURE2D(_Vista,sampler_Vista,reach).rgb;
+                float depth = smoothstep(.14,.8,uv.y);
+                float fog = sin(uv.y*21+sin(x*4-t*.16))*.014+.021;
+                city = city*(.31+.48*depth) + tint*fog*(1-depth);
+                return half4(city*(1-opacity)+light*.85,1);
             }
             ENDHLSL
         }

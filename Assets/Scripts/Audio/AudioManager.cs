@@ -90,10 +90,10 @@ namespace VesperTwilightCourier
             }
 
             Instance = this;
-            float legacyVolume = PlayerPrefs.GetFloat(LegacyVolumePrefKey, defaultVolume);
-            MusicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumePrefKey, legacyVolume));
-            EffectsVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(EffectsVolumePrefKey, legacyVolume));
-            isMuted = PlayerPrefs.GetInt(MutePrefKey, 0) == 1;
+            float legacyVolume = CourierSave.GetFloat(LegacyVolumePrefKey, defaultVolume);
+            MusicVolume = Mathf.Clamp01(CourierSave.GetFloat(MusicVolumePrefKey, legacyVolume));
+            EffectsVolume = Mathf.Clamp01(CourierSave.GetFloat(EffectsVolumePrefKey, legacyVolume));
+            isMuted = CourierSave.GetInt(MutePrefKey, 0) == 1;
 
             EnsureAudioSources();
             LoadChapterAudio();
@@ -211,24 +211,24 @@ namespace VesperTwilightCourier
         public void SetMusicVolume(float volume)
         {
             MusicVolume = Mathf.Clamp01(volume);
-            PlayerPrefs.SetFloat(MusicVolumePrefKey, MusicVolume);
-            PlayerPrefs.Save();
+            CourierSave.SetFloat(MusicVolumePrefKey, MusicVolume);
+            CourierSave.Save();
             ApplyAudioSettings();
         }
 
         public void SetEffectsVolume(float volume)
         {
             EffectsVolume = Mathf.Clamp01(volume);
-            PlayerPrefs.SetFloat(EffectsVolumePrefKey, EffectsVolume);
-            PlayerPrefs.Save();
+            CourierSave.SetFloat(EffectsVolumePrefKey, EffectsVolume);
+            CourierSave.Save();
             ApplyAudioSettings();
         }
 
         public void SetMuted(bool muted)
         {
             isMuted = muted;
-            PlayerPrefs.SetInt(MutePrefKey, isMuted ? 1 : 0);
-            PlayerPrefs.Save();
+            CourierSave.SetInt(MutePrefKey, isMuted ? 1 : 0);
+            CourierSave.Save();
             ApplyAudioSettings();
         }
 

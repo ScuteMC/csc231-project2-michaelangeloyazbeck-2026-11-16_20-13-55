@@ -255,6 +255,7 @@ namespace VesperTwilightCourier
             if (!Fighting && x >= -11.5f)
             {
                 Fighting = true;
+                GameManager.Instance?.Record?.Boss(2);
                 Health = Life - HitsPerPhase*(savedPhase-1);
                 entrance.SetActive(true);
                 UIManager.Instance?.UpdateObjective("THE HOLLOW SUN",string.Empty);

@@ -284,6 +284,7 @@ namespace VesperTwilightCourier
             }
 
             arenaEngaged = true;
+            GameManager.Instance?.Record?.Boss(0);
             if (arenaGateObject != null)
             {
                 arenaGateObject.SetActive(true);

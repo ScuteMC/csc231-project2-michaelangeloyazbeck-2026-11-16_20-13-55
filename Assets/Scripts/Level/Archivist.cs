@@ -160,6 +160,7 @@ namespace VesperTwilightCourier
             if(!Fighting && x>=-11.5f)
             {
                 Fighting=true;
+                GameManager.Instance?.Record?.Boss(1);
                 Health=turned ? 6:12;
                 pattern=turned ? 2:0;
                 entrance.SetActive(true);

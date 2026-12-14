@@ -25,7 +25,11 @@ namespace VesperTwilightCourier
             var shader = Resources.Load<Shader>("StarLoom");
             if (!shader || !shader.isSupported) { enabled = false; return; }
             sky = new Material(shader);
-            if (game.CurrentLevel > 0)
+            if (game.CurrentLevel == 0)
+            {
+                sky.SetTexture("_Vista", Resources.Load<Texture2D>("Visions/Noctis"));
+            }
+            else if (game.CurrentLevel > 0)
             {
                 string district = game.CurrentLevel == 1 ? "Archive" : "Crown";
                 sky.SetTexture("_Vista", Resources.Load<Texture2D>("Visions/" + district));
@@ -54,6 +58,7 @@ namespace VesperTwilightCourier
 
         public void Ripple(Vector3 origin, bool gold = false)
         {
+            if (CourierOptions.Calm) return;
             wave = 0;
             waveOrigin = origin;
             warm = gold;
@@ -81,7 +86,7 @@ namespace VesperTwilightCourier
             if (!sky || !game) return;
             float dt = game.IsPlaying ? Time.deltaTime :
                 game.CurrentState == GameState.Paused || game.CurrentState == GameState.Settings ? 0 : Time.unscaledDeltaTime;
-            elapsed += dt;
+            elapsed += CourierOptions.Calm ? dt * .17f : dt;
             wave = Mathf.Min(1, wave + dt*1.25f);
             float height = view.orthographicSize*2;
             plane.localScale = new Vector3(height*Mathf.Max(3,view.aspect),height*1.05f,1);

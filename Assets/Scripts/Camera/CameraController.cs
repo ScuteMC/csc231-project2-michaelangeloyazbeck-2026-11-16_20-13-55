@@ -66,6 +66,7 @@ namespace VesperTwilightCourier
 
         public void TriggerZoomPunch(float deltaOrtho, float duration = 0.25f)
         {
+            if (CourierOptions.Calm) return;
             zoomPunchDelta = deltaOrtho;
             zoomPunchDuration = Mathf.Max(0.05f, duration);
             zoomPunchTimer = zoomPunchDuration;
@@ -215,6 +216,8 @@ namespace VesperTwilightCourier
 
         public void TriggerShake(float duration, float magnitude)
         {
+            if (CourierOptions.Calm) return;
+            if (shakeTimer <= 0f) shakeMagnitude = 0f;
             shakeDuration = Mathf.Max(duration, 0.01f);
             shakeTimer = Mathf.Max(shakeTimer, shakeDuration);
             shakeMagnitude = Mathf.Max(shakeMagnitude, magnitude);
