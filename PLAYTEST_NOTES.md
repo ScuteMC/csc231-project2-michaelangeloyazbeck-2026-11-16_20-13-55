@@ -1,8 +1,22 @@
 # Playtest Notes — Vesper: Twilight Courier
 
+## Night Post · December 14, 2026
+
+The final Unity Play Mode check used the normal scene starts and crossed all 18 lanterns in order. It recovered all nine letters using 13 swings, unlocked all three levels, defeated each keeper and performed the final rescue dash. The test clock ran at 50 simulated frames per second. The driver could read the map and enemy positions. These times cannot establish the first-time player target.
+
+| Level | Active game time | Lanterns | Letters | Lives lost |
+| --- | ---: | ---: | ---: | ---: |
+| Noctis Reach | 1:12.4 | 5 | 3 | 0 |
+| Floodgate Archive | 1:50.2 | 6 | 3 | 0 |
+| Eclipse Crown | 2:15.0 | 7 | 3 | 1 |
+
+The triple swing originally allowed Vesper to fly above the fifth Crown lantern. Removing the upper limit made that crossing count at 49.6 seconds. The regression test now checks for skipped lanterns and requires the final one before victory. Run Unity with the project path and **-batchmode -nographics -executeMethod Project3RouteProbe.Run -fullCampaign -withLetters**. Leave out **-quit** because the test closes the editor after Play Mode.
+
+Earlier checks covered a standard route without silk shortcuts, the one-life Vigil, individual letter approaches at 30, 50 and 120 simulated frames per second, and keyboard, mouse and controller menu input. MenuProbe uses synthetic results for screen transitions and checks that practice leaves the record intact. The campaign driver uses actual movement and combat. Batch saves stay inside the editor test session. A fresh human timing pass and hosted WebGL test remain outstanding.
+
 ## Project 3 · Starfall revision · December 13, 2026
 
-The latest Unity Play Mode run started with only Level 1 complete. A scripted driver used movement, jump, glide, dash and fire through both levels. It knew the geometry and could read target positions. It used no teleports during the timed runs. The route checks observed the completion save reach two and then three. The test restored the editor's previous completion value on exit.
+The Starfall Unity Play Mode run started with only Level 1 complete. A scripted driver used movement, jump, glide, dash and fire through both levels. It knew the geometry and could read target positions. It used no teleports during the timed runs. The route checks observed the completion save reach two and then three. The test restored the editor's previous completion value on exit.
 
 | Route | In-game time | Checkpoints | Respawns | Game overs |
 | --- | ---: | ---: | ---: | ---: |
