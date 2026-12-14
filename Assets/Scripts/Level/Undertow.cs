@@ -22,6 +22,9 @@ namespace VesperTwilightCourier
 
         void Start()
         {
+            // Preserve a learning margin in the first race, then demand a clean reversal or dash chain.
+            duration = horizontal ? (transform.position.x < 400 ? 9.35f : 9.15f)
+                                  : (transform.position.x < 200 ? 13.3f : 12.4f);
             var center = new GameObject("Advancing edge");
             front = center.transform;
             front.SetParent(transform,false);
@@ -111,7 +114,7 @@ namespace VesperTwilightCourier
             // any faster than the displayed deadline until the clock expires.
             if (horizontal)
             {
-                chase = Mathf.Max(chase, Mathf.Max(edge, d-9.5f));
+                chase = Mathf.Max(chase, Mathf.Max(edge, d-7.2f));
                 edge = chase;
             }
             front.localPosition=horizontal ? new Vector3(edge,3) : new Vector3((finishX-transform.position.x)/2,edge);

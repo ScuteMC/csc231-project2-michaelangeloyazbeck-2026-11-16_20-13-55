@@ -532,7 +532,7 @@ namespace VesperTwilightCourier
 
             if (playerHealth != null)
             {
-                playerHealth.Heal(10);
+                playerHealth.Heal(CurrentLevel == 2 ? 4 : CurrentLevel == 1 ? 6 : 10);
             }
 
             if (playerController != null)
@@ -638,7 +638,7 @@ namespace VesperTwilightCourier
             checkpointLightningSnapshot = Mathf.Max(checkpointLightningSnapshot, LightningAmmo);
             if (playerHealth != null)
             {
-                playerHealth.Heal(35);
+                playerHealth.Heal(CurrentLevel == 2 ? 15 : CurrentLevel == 1 ? 23 : 35);
             }
 
             if (UIManager.Instance != null)

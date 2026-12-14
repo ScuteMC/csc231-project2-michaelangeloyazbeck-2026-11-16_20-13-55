@@ -84,16 +84,16 @@ namespace VesperTwilightCourier
             }
             if (radius>0)
             {
-                radius += dt*(quick ? 9.5f : 7);
+                radius += dt*(quick ? 11.5f : 8.6f);
                 if (!touched && Mathf.Abs(offset.magnitude-radius)<.71f)
                 {
                     touched = true;
-                    gm.playerHealth.TakeDamage(20, transform.position);
+                    gm.playerHealth.TakeDamage(25, transform.position);
                 }
                 if (radius>8.5f)
                 {
                     radius = 0;
-                    cooldown = 1.1f;
+                    cooldown = .71f;
                     aura.color = Ice;
                 }
                 DrawRing(radius, Rose);
@@ -101,7 +101,7 @@ namespace VesperTwilightCourier
             }
             if (charge>0)
             {
-                float warning = quick ? .72f : .96f;
+                float warning = quick ? .61f : .82f;
                 charge += dt;
                 float t = Mathf.Clamp01(charge/warning);
                 bell.transform.localRotation = Quaternion.Euler(0,0,23*Mathf.Sin(t*Mathf.PI*2));

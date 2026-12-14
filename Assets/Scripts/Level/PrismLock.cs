@@ -22,6 +22,8 @@ namespace VesperTwilightCourier
 
         void Awake()
         {
+            // Narrow both the rendered rails and the collision test, leaving the introductory gate intact.
+            if (transform.position.x > 25f) halfWindow *= relay ? .84f : .91f;
             wall = GetComponent<BoxCollider2D>();
             EyeY = transform.position.y;
             rails = new Transform[2];

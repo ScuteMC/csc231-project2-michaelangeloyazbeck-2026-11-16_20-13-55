@@ -32,11 +32,20 @@ Hold **C** or **LB** near a brass star. Ride the full swing for height, or relea
 
 Enable **Race my echo** to follow your fastest delivery. The echo fades out in boss arenas. A clear without damage earns a separate mark. Reach a boss to unlock practice from the last lantern. Finish the campaign to unlock **The Vigil**, a one-life boss rush with its own clock.
 
+### What changes as you climb
+
+| Challenge | Noctis Reach | Floodgate Archive | Eclipse Crown |
+| --- | --- | --- | --- |
+| Health per shard | 10 | 6 | 4 |
+| Health per lantern | 35 | 23 | 15 |
+| Timed sections | No chase | Drain two stacks in 13.3 and 12.4 seconds | Escape two eclipses in 9.35 and 9.15 seconds |
+| Movement | Glide and ride steam | Dash through moving openings | Chain narrower openings, use wind and avoid faster bells |
+
 ### The courier’s key
 
 From the Archive onward, jump, face the direction of travel and press **X**, **left Ctrl** or **gamepad B** to dash in the air. Gold locks consume a dash. Blue locks break and give it back. Aim at the moving diamond and dash just before you reach it. Landing also refills the dash. On long crossings, keep holding glide between diamonds.
 
-The first flooded stack teaches a reversal. Run right along the lower shelves, glide up the steam and turn left. Shoot the red seal on the upper gallery. Once the ink drains, head right again. The next stack has a longer climb and less time. At the vault, move clear of the Archivist’s stamps and ink drops, then shoot the blue key when the bird descends. Each opening allows up to three hits.
+The first flooded stack teaches a reversal. Run right along the lower shelves, glide up the steam and turn left. Shoot the red seal on the upper gallery. Once the ink drains, head right again. The next stack has a longer climb and less time. At the vault, move clear of the Archivist’s stamps and ink drops, then shoot the blue key when the bird descends. Each opening allows up to two hits. In the second phase a stamp targets you during the rain. Move off the marked column before returning fire.
 
 ### The bells
 
@@ -48,11 +57,11 @@ Press **Q** or the gamepad’s **north face button** just before an attack conne
 
 ### The Hollow Sun
 
-The chains close behind you at the last lantern. Face the blue seals and fire. Once the last seal breaks, dodge the next cast. The heart glows blue for up to two hits after each attack. Watch the diamonds orbiting it to count the remaining hits.
+The chains close behind you at the last lantern. Face the blue seals and fire. Once the last seal breaks, dodge the next cast. The heart glows blue for up to two hits in the first two phases and one in the last. Watch the diamonds orbiting it to count the remaining hits.
 
 1. **High Water** closes in from both sides. Jump the waves, move between the columns and stay low for the first half of Second Toll.
-2. **Carbon Copy** records three positions and strikes each in turn. Run away from the echoes. In Needle’s Eye, dash through the moving diamond for two extra bolts and a fresh dash.
-3. **Black Meridian** raises the opening. Destroy both seals, then jump into the central vent and hold glide. Rise above the flood and face the heart when it turns blue. The two wisps replenish bolts and a little health.
+2. **Carbon Copy** records four positions and strikes each in turn. Run away from the echoes. In Needle’s Eye, dash through the moving diamond for two extra bolts and a fresh dash.
+3. **Black Meridian** raises the opening. Destroy both seals, then jump into the central vent and hold glide. Rise above the flood, dodge the delayed column sideways and face the heart when it turns blue. The two wisps replenish bolts and a little health.
 
 When only one hit remains, the heart turns gold. Ride the vent and **dash right through the heart** to free Vespera. Missed the dash? Return to the central lift to refill it. Follow the flames to the last beacon.
 

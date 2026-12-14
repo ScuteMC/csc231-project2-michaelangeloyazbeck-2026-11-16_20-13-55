@@ -30,6 +30,8 @@ namespace VesperTwilightCourier
                 var wing = Layer(transform, spike, new Vector2(i * 1.13f, .13f), .48f, Gold, 4);
                 wing.transform.localRotation = Quaternion.Euler(0, 0, i * (airborne ? 65 : 28));
             }
+            if (gameObject.scene.name == Campaign.SceneName(2)) armor += 2;
+            else if (airborne) armor++;
             pips = new SpriteRenderer[armor];
             for (int i = 0; i < armor; i++)
                 pips[i] = Layer(transform, diamond, new Vector2((i - (armor-1)*.5f)*.39f, 1.52f), .34f, Ice, 7);
@@ -65,7 +67,7 @@ namespace VesperTwilightCourier
             {
                 ray = null;
                 open = true;
-                cooldown = airborne ? 1.38f : 1.75f;
+                cooldown = gm.CurrentLevel == 2 ? .98f : airborne ? 1.14f : 1.38f;
             }
             if (Mathf.Abs(dx) > 13 || gm.playerHealth.IsDead) return;
 
@@ -78,7 +80,7 @@ namespace VesperTwilightCourier
                 open = false;
                 AudioManager.Instance?.PlayBossTelegraph();
                 ray = airborne
-                    ? new SunRay(transform.parent, white, new Vector2(x + dx, floor + 5), new Vector2(2.55f, 14), .82f, 29)
+                    ? new SunRay(transform.parent, white, new Vector2(x + dx, floor + 5), new Vector2(3.1f, 14), .74f, 30)
                     : new SunRay(transform.parent, white, new Vector2(x - 4, floor + .57f), new Vector2(18, 1.08f), 1.02f, 24);
             }
             dial.transform.Rotate(0, 0, (open ? -40 : 128) * Time.deltaTime);

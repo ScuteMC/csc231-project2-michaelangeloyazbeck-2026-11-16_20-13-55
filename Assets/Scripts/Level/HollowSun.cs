@@ -164,10 +164,10 @@ namespace VesperTwilightCourier
             if (!Fighting || LastThread || !HeartOpen || immunity > 0) return false;
             immunity = .24f;
             Health--;
-            if (++openingHits >= 2)
+            if (++openingHits >= (Phase == 3 ? 1 : 2))
             {
                 core.enabled = false;
-                recovery = Mathf.Min(recovery,.59f);
+                recovery = Mathf.Min(recovery,.43f);
             }
             CameraController.Instance?.TriggerShake(.13f,.16f);
             GameManager.Instance.sky?.Ripple(HeartPosition);
@@ -285,10 +285,10 @@ namespace VesperTwilightCourier
                 UpdateHud();
             }
             if (!volley.Tick(player,gm.playerHealth)) return;
-            if (Remaining > 0) recovery = 1.35f;
+            if (Remaining > 0) recovery = .88f;
             else
             {
-                recovery = Phase == 3 ? 3.1f : 2.43f;
+                recovery = Phase == 3 ? 2.08f : Phase == 2 ? 1.72f : 1.91f;
                 openingHits = 0;
                 core.enabled = true;
                 AudioManager.Instance?.PlayResonance();

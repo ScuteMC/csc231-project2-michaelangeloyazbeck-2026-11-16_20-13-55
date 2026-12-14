@@ -78,10 +78,10 @@ namespace VesperTwilightCourier
                 UIManager.Instance?.ShowBanner("THE FIRST NAME  ·  VESPERA",3);
                 return true;
             }
-            if(Health%3==0)
+            if(Health%2==0)
             {
                 receiver.enabled=key.enabled=false;
-                rest=1.24f;
+                rest=.86f;
                 turned=Health<=6;
                 if(Health==6)
                 {
@@ -106,7 +106,7 @@ namespace VesperTwilightCourier
                     {
                         float lane=x+5*i;
                         if(Mathf.Abs(lane)<13)
-                            rays.Add(new SunRay(transform,white,(Vector2)transform.position+new Vector2(lane,6),new Vector2(2.64f,13),1,24));
+                            rays.Add(new SunRay(transform,white,(Vector2)transform.position+new Vector2(lane,6),new Vector2(2.95f,13),.84f,25));
                     }
                     rest=1.52f;
                 }
@@ -121,7 +121,7 @@ namespace VesperTwilightCourier
             {
                 // Fire a fan above the player's head. Its downward arc spreads out toward the floor.
                 Hud("INK RAIN   ·   THREAD THE GAPS OR PARRY");
-                int n=Phase==1 ? 4 : 6;
+                int n=Phase==1 ? 5 : 7;
                 for(int i=-n;i<=n;i++)
                 {
                     float angle=i*1.12f/n;
@@ -133,10 +133,16 @@ namespace VesperTwilightCourier
                     hit.isTrigger=true;
                     hit.radius=.29f;
                     var drop=bead.AddComponent<EnemyProjectile>();
-                    drop.Initialize(new Vector2(Mathf.Sin(angle),-Mathf.Cos(angle))*6,orb,18,2.3f);
+                    drop.Initialize(new Vector2(Mathf.Sin(angle),-Mathf.Cos(angle))*(Phase==1 ? 7 : 8),orb,21,2.3f);
                     drops.Add(drop);
                 }
-                rest=1.76f;
+                if (Phase == 2)
+                {
+                    Hud("INK RAIN  ·  LEAVE THE MARKED COLUMN");
+                    rays.Add(new SunRay(transform, white, (Vector2)transform.position + new Vector2(x,6),
+                        new Vector2(3.2f,13), .95f, 25));
+                }
+                rest=1.6f;
             }
         }
 
@@ -196,7 +202,7 @@ namespace VesperTwilightCourier
             {
                 if(open<0)
                 {
-                    open=Phase==1 ? 2.45f : 2.06f;
+                    open=Phase==1 ? 1.95f : 1.58f;
                     receiver.enabled=key.enabled=true;
                     AudioManager.Instance?.PlayCollect();
                     Hud("FIRE AT THE BLUE KEY");

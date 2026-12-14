@@ -238,13 +238,13 @@ namespace VesperTwilightCourier
                     break;
                 case 2 when variation == 0:
                     Name = "CARBON COPY";
-                    Hint = "RUN FROM YOUR THREE ECHOES";
-                    Echo(0); Echo(.51f); Echo(1.02f);
+                    Hint = "RUN FROM FOUR ECHOES";
+                    Echo(0); Echo(.42f); Echo(.84f); Echo(1.26f);
                     break;
                 case 2 when variation == 1:
                     Name = "NEEDLE’S EYE";
                     Hint = "DASH THROUGH THE DIAMOND";
-                    Passage(side,1.65f,5.65f,1.96f);
+                    Passage(side,1.85f,5.35f,1.78f);
                     break;
                 case 2:
                     Name = "COUNTERPOINT";
@@ -259,18 +259,19 @@ namespace VesperTwilightCourier
                     break;
                 case 3 when variation == 0:
                     Name = "RED TIDE";
-                    Hint = "RIDE THE VENT ABOVE THE FLOOD";
-                    Line(new Vector2(0,1.94f), new Vector2(26,3.88f), 2.03f, .67f);
+                    Hint = "RISE  ·  SLIP SIDEWAYS FROM THE ECHO";
+                    Line(new Vector2(0,1.94f), new Vector2(26,3.88f), 1.90f, .78f);
+                    Echo(.92f);
                     break;
                 case 3 when variation == 1:
                     Name = "BLACK MERIDIAN";
                     Hint = "RISE THEN DASH THROUGH";
-                    Passage(side,4.05f,9.55f,1.97f);
+                    Passage(side,4.65f,9.1f,1.74f);
                     break;
                 default:
                     Name = "EXTINCTION";
                     Hint = "SLIP BETWEEN ECHOES THEN RISE";
-                    Echo(0); Echo(.51f);
+                    Echo(0); Echo(.48f); Echo(1.0f);
                     Line(new Vector2(0,1.7f), new Vector2(26,3.4f), 1.72f, .52f,.82f);
                     break;
             }
@@ -290,7 +291,7 @@ namespace VesperTwilightCourier
                     continue;
                 }
                 if (!s.Tick(time, player, ref impact)) continue;
-                health.TakeDamage(17 + owner.Phase * 3, s.root.position);
+                health.TakeDamage(18 + owner.Phase * 4, s.root.position);
                 if (health.IsDead || player.transform.position.x < owner.transform.position.x - 13.5f)
                     return false;
             }
