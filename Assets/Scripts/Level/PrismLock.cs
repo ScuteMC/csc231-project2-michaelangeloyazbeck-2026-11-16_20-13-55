@@ -24,6 +24,8 @@ namespace VesperTwilightCourier
         {
             // Narrow both the rendered rails and the collision test, leaving the introductory gate intact.
             if (transform.position.x > 25f) halfWindow *= relay ? .84f : .91f;
+            // Keep the first static gates still. Later moving eyes sweep a little faster.
+            if (drift > 0) frequency *= relay ? 1.10f : 1.06f;
             wall = GetComponent<BoxCollider2D>();
             EyeY = transform.position.y;
             rails = new Transform[2];

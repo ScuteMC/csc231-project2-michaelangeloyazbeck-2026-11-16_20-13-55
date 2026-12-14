@@ -1,5 +1,20 @@
 # Playtest Notes — Vesper: Twilight Courier
 
+## Stamp and Star · December 15, 2026
+
+The standard run used a fresh test save and the original moves. It crossed all 18 lanterns in order, unlocked the three routes, defeated all bosses and ended with the golden dash. The second run started in the Archive, used the stamp dive during a flood and returned stars in the Wind Chapel and the final arena. These Unity Play Mode runs used a scripted player with knowledge of the map at 50 simulated frames per second.
+
+| Route | Standard run | Lives lost | With the new counters | Lives lost |
+| --- | ---: | ---: | ---: | ---: |
+| Noctis Reach | 1:13.0 | 1 | — | — |
+| Floodgate Archive | 2:41.2 | 3 | 2:15.5 | 2 |
+| Eclipse Crown | 3:18.7 | 3 | 3:09.4 | 4 |
+
+- Run Unity in batch mode with `-executeMethod Project3RouteProbe.Run -fullCampaign` for the standard run. Replace `-fullCampaign` with `-counterRoute` for the second route. The test verifies five Bookmites in the Archive, three in the Crown and six Storm Rays including the one at the last two seals. One earlier run exceeded the test's death limit after repeated attempts at the second flood. The game now shows how to stop the ink as you approach each flood's Bookmite.
+- A separate `-fullCampaign -withLetters` run recovered all nine letters with 13 swings. The driver used the original route controls between swings.
+- `-executeMethod MenuProbe.Run` staged a dive, a dash cancel, a moving Bookmite and the first two stars with simulated keyboard and controller input. The dive restored a dash and a bolt. The 1.5-second ink freeze survived pause and ended on schedule. The first star did no damage. The next star returned on Y and awarded two bolts.
+- The Windows build passed the scene and combat checks and launched under Direct3D 11. All 201 files in the ZIP matched the build. Human timing, physical controller testing and hosted browser play remain separate checks.
+
 ## Night Post · December 14, 2026
 
 The final Unity Play Mode check used the normal scene starts and crossed all 18 lanterns in order. It recovered all nine letters using 13 swings, unlocked all three levels, defeated each keeper and performed the final rescue dash. The test clock ran at 50 simulated frames per second. The driver could read the map and enemy positions. These times cannot establish the first-time player target.

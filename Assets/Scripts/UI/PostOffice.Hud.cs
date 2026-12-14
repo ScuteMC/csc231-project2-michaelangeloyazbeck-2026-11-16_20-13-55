@@ -7,6 +7,8 @@ namespace VesperTwilightCourier
     {
         Text mailCount, split, swingCue;
         RectTransform signal;
+        RectTransform counter;
+        float counterUntil;
         Image threadMeter;
         int stampMask = -1;
         public Text ChaseClock { get; private set; }
@@ -160,7 +162,7 @@ namespace VesperTwilightCourier
 
         public void SwingSignal(SilkSwing silk, bool visible)
         {
-            visible &= !Game.IsArenaRun;
+            visible &= !Game.IsArenaRun && (!counter || !counter.gameObject.activeSelf);
             if (signal.gameObject.activeSelf != visible) signal.gameObject.SetActive(visible);
             if (!visible) return;
             swingCue.text = !silk.Attached ? silk.MustRearm ? "LET GO  ·  HOLD AGAIN" : "HOLD  C / LB  TO SWING" :
@@ -169,8 +171,29 @@ namespace VesperTwilightCourier
             threadMeter.fillAmount = silk.Attached ? Mathf.InverseLerp(-1.25f, .52f, silk.Angle) : 0;
         }
 
+        // The route objective uses the top banner at both lesson sites. Keep the
+        // technique visible independently, in the same space as a swing cue.
+        public void ShowCounter(bool ray)
+        {
+            if (!counter)
+            {
+                counter = Corner(ui.hudPanel.transform, "Enemy lesson", new Vector2(.5f, 0), 0, 24, 506, 77);
+                Box(counter, "Ink", 0, 0, 506, 77, Alpha(Ink, .96f));
+                Icon(counter, ray ? "StormRay" : "Bookmite", 14, 13, 79, 51);
+                Label(counter, ray ? "STORM RAY   ·   RETURN TO SENDER" : "BOOKMITE   ·   STAMP DIVE",
+                    104, 6, 390, 30, 21, Gold, TextAnchor.MiddleLeft, true, true);
+                Label(counter, ray ? "Parry the pink star with Q or pad Y." : "Jump above it, then tap S or D-pad Down.",
+                    104, 34, 390, 33, 21, Paper, TextAnchor.MiddleLeft, false, true);
+                Rule(counter, 0, 76, 506);
+            }
+            counter.gameObject.SetActive(true);
+            counterUntil = Time.time + 3.4f;
+        }
+
         public void RefreshRun(float seconds)
         {
+            if (counter && counter.gameObject.activeSelf && Time.time >= counterUntil)
+                counter.gameObject.SetActive(false);
             if (stampMask != Letters.Mask)
             {
                 stampMask = Letters.Mask;

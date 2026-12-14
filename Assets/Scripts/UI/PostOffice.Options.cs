@@ -6,7 +6,7 @@ namespace VesperTwilightCourier
     public sealed partial class PostOffice
     {
         readonly Text[] topics = new Text[5], directions = new Text[5], inputs = new Text[5];
-        readonly SealButton[] sections = new SealButton[3];
+        readonly SealButton[] sections = new SealButton[4];
         SealButton calm, hold, echo, screen;
         Text music, sound;
         static readonly (string name, string input, string tip)[][] Guide =
@@ -29,6 +29,14 @@ namespace VesperTwilightCourier
             },
             new (string, string, string)[]
             {
+                ("Stamp", "In air   /   S or D-pad Down", "From the Archive, dive to the floor to scatter nearby ink. Dash to cancel a dive."),
+                ("Bookmite", "Dive onto its red cover", "Stamp the wax seal to bounce, refill your dash and earn a bolt. Rising ink pauses for 1.5 seconds."),
+                ("Storm Ray", "Watch the dotted line", "In the Crown, the line turns pink when the ray stops aiming. Move away or parry the star."),
+                ("Return", "Q   /   pad Y at impact", "A parried star flies back to the ray, breaks it and refills your dash. The first star is harmless."),
+                ("Last seal", "Return a star in phase III", "A return breaks one of the Hollow Sun’s seals. You can also open both with lightning.")
+            },
+            new (string, string, string)[]
+            {
                 ("Letters", "Three on each route", "Watch the sky above the brass rings. Open Letters from pause for a clue. You keep every recovery."),
                 ("Faster runs", "Race your echo", "Switch on the echo in Settings to follow your fastest delivery. Lanterns show the time difference."),
                 ("No hits", "Keep your health", "Clear a full route without taking damage to earn its no-hit mark. A successful parry counts as safe."),
@@ -41,11 +49,11 @@ namespace VesperTwilightCourier
         {
             var page = Page(ui.tutorialPanel, GameState.Tutorial);
             Header(page, "How to play", "C O U R I E R ’ S    G U I D E");
-            var labels = new[] { "Movement", "Combat", "Mastery" };
-            for (int i = 0; i < 3; ++i)
+            var labels = new[] { "Movement", "Combat", "New enemies", "Mastery" };
+            for (int i = 0; i < sections.Length; ++i)
             {
                 int index = i;
-                sections[i] = Action(page, labels[i], 80 + i * 378, 147, 363, 48, () => Help(index));
+                sections[i] = Action(page, labels[i], 80 + i * 284, 147, 268, 48, () => Help(index));
             }
             for (int i = 0; i < topics.Length; ++i)
             {

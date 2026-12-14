@@ -25,6 +25,8 @@ On Windows the first launch uses borderless fullscreen. Use **F11**, **Alt+Enter
 | ![Vault encounter](Screenshots/NightPost/archivist.png) | ![The eclipse chase](Screenshots/NightPost/eclipse.png) |
 | **The third swing** | **The Hollow Sun** |
 | ![Three stars above the bells](Screenshots/NightPost/three-stars.png) | ![At the central lift](Screenshots/NightPost/hollow-sun.png) |
+| **Bookmite · Stamp dive** | **Storm Ray · Return to sender** |
+| ![A Bookmite patrols the shelf under a gold arrow](Screenshots/NightPost/bookmite.png) | ![A Storm Ray launches its first pink star in the Wind Chapel](Screenshots/NightPost/storm-ray.png) |
 
 ### The Night Post
 
@@ -38,6 +40,7 @@ Enable **Race my echo** to follow your fastest delivery. The echo fades out in b
 | --- | --- | --- | --- |
 | Health per shard | 10 | 6 | 4 |
 | Health per lantern | 35 | 23 | 15 |
+| Time on a fragile ledge before it breaks | 0.65 seconds | About 0.59 seconds | 0.52 seconds |
 | Timed sections | No chase | Drain two stacks in 13.3 and 12.4 seconds | Escape two eclipses in 9.35 and 9.15 seconds |
 | Movement | Glide and ride steam | Dash through moving openings | Chain narrower openings, use wind and avoid faster bells |
 
@@ -45,11 +48,25 @@ Enable **Race my echo** to follow your fastest delivery. The echo fades out in b
 
 From the Archive onward, jump, face the direction of travel and press **X**, **left Ctrl** or **gamepad B** to dash in the air. Gold locks consume a dash. Blue locks break and give it back. Aim at the moving diamond and dash just before you reach it. Landing also refills the dash. On long crossings, keep holding glide between diamonds.
 
-The first flooded stack teaches a reversal. Run right along the lower shelves, glide up the steam and turn left. Shoot the red seal on the upper gallery. Once the ink drains, head right again. The next stack has a longer climb and less time. At the vault, move clear of the Archivist’s stamps and ink drops, then shoot the blue key when the bird descends. Each opening allows up to two hits. In the second phase a stamp targets you during the rain. Move off the marked column before returning fire.
+The first flooded stack teaches a reversal. Run right along the lower shelves, glide up the steam and turn left. Shoot the red seal on the upper gallery. Once the ink drains, head right again. The next stack has a longer climb and less time.
+
+### Bookmites and the stamp dive
+
+From the Archive onward, tap **S**, **Down Arrow** or **D-pad Down** in the air to dive. A landing scatters ink drops within reach. Dash before landing to cancel a dive over a gap.
+
+The first Bookmite on the Locksmith shelf is harmless. Jump onto its cover for a short bounce or dive onto its wax seal for a high rebound, a fresh dash and one bolt. A direct stamp in a flooding stack also stops the rising ink for 1.5 seconds. Watch the blue countdown and use the rebound to reach the steam. The others flash red before they charge. Five Bookmites guard the Archive, and three have made it up to the Crown.
+
+At the vault, move clear of the Archivist’s stamps and ink drops, then shoot the blue key when the bird descends. Each opening allows up to two hits. In the second phase, step out of the marked column during **Ink Rain**. For **Spilled Ink**, stay low, move sideways out of the stamp, then jump the floor sweep.
 
 ### The bells
 
-A gold ring contracts as a Cantor prepares to sound. Shoot its eye or dash through the bell to silence it. The expanding red rim deals damage. Use the current to get through the gates while the eclipse is chasing you. An amber wind pushes you back.
+A gold ring contracts as a Cantor prepares to sound. Shoot its eye or dash through the bell to silence it. The expanding red rim deals damage. Use the current to get through the gates while the eclipse is chasing you. An amber wind pushes you back. On the last chase, silence the bell on approach and dash across the next two gaps. Touch down on each ledge to refill your dash.
+
+### Return to sender
+
+Five Storm Rays watch the Crown. At the Wind Chapel the first star is harmless. The dotted line turns pink when the ray commits to a path. Step away or press **Q** or **gamepad Y** just before impact to send the star back, defeat the ray and refill your dash. A sixth ray guards the Hollow Sun's last two seals. A returned star breaks one of them. Lightning still works on both.
+
+The **New enemies** page under **How to play** covers both counters. Open it from pause to review the controls while the clock is stopped.
 
 ### Shadow Stitch
 
@@ -60,8 +77,8 @@ Press **Q** or the gamepad’s **north face button** just before an attack conne
 The chains close behind you at the last lantern. Face the blue seals and fire. Once the last seal breaks, dodge the next cast. The heart glows blue for up to two hits in the first two phases and one in the last. Watch the diamonds orbiting it to count the remaining hits.
 
 1. **High Water** closes in from both sides. Jump the waves, move between the columns and stay low for the first half of Second Toll.
-2. **Carbon Copy** records four positions and strikes each in turn. Run away from the echoes. In Needle’s Eye, dash through the moving diamond for two extra bolts and a fresh dash.
-3. **Black Meridian** raises the opening. Destroy both seals, then jump into the central vent and hold glide. Rise above the flood, dodge the delayed column sideways and face the heart when it turns blue. The two wisps replenish bolts and a little health.
+2. **Carbon Copy** records four positions and strikes each in turn. Run away from the echoes. In Needle’s Eye, dash through the moving diamond for two extra bolts and a fresh dash. During Counterpoint, leave both marks behind and glide over the closing waves.
+3. **Black Meridian** raises the opening. Destroy both seals, then jump into the central vent and hold glide. When an echo marks your position, dash sideways through the moving diamond. Rise above the flood during Red Tide and face the heart when it turns blue. The two wisps replenish bolts and a little health.
 
 When only one hit remains, the heart turns gold. Ride the vent and **dash right through the heart** to free Vespera. Missed the dash? Return to the central lift to refill it. Follow the flames to the last beacon.
 
@@ -70,6 +87,7 @@ Losing a life during either boss returns you to the lantern and preserves the ph
 ### Code walkthrough
 
 - `ShadowStitch.cs` checks the parry window before `PlayerHealth.cs` spends a shield or health. The cooldown follows game time and stops when paused.
+- `RouteEncounters.cs` places each Bookmite and Storm Ray at fixed coordinates. `Bookmite.cs` checks for a downward stamp before landing. `StormRay.cs` locks its aim, checks the star's path across each frame and reverses the shot only on a successful parry.
 - `StarLoom.cs` places a camera-sized plane behind the city. `StarLoom.shader` draws the aurora, eclipse and ripples using the camera aspect ratio, time and the position of the Hollow Sun.
 
 - `Campaign.cs` tracks the highest consecutive completion in Unity's `PlayerPrefs`. `GameManager.cs` records it when a beacon is reached and controls selection, replay, and continue. `UIManager.cs` reads the same save to mark each route locked, unlocked, or complete.
@@ -127,6 +145,8 @@ At the summit of District VI, past a **safe Vestibule Checkpoint (`Arch_6_Sanctu
 | **Jump** | `Space`, `W`, or `Up` Arrow (hold for higher jump) | South Button (`A` / Cross) |
 | **Shadow-Cloak Glide** | Hold `Shift` (or `Space` after apex) | Right bumper or right trigger |
 | **Air dash in Levels 2 and 3** | `X` or `Left Ctrl` in the air | East Button (`B` / Circle) |
+| **Stamp dive in Levels 2 and 3** | Tap `S` or Down Arrow in the air | D-pad Down or flick the left stick down |
+| **Return a star in Level 3** | Tap `Q` just before impact | North button (`Y` / Triangle) |
 | **Swing** | Hold C | Hold LB |
 | **Shadow Stitch** | `Q` | North Button (`Y` / Triangle) |
 | **Shoot Storm-Lightning** | `Left-Click` (on playfield), `Right-Click`, `E`, or `F` | West Button (`X` / Square) |
@@ -137,7 +157,7 @@ At the summit of District VI, past a **safe Vestibule Checkpoint (`Arch_6_Sanctu
 
 ## Settings and guide
 
-Separate music and effects sliders, mute, reduced motion and flashes, hold to fire and race echo are available from the title or pause menu. Choose **How to play** for Movement, Combat and Mastery. Use the arrows or stick to change focus and Enter or A to select.
+Separate music and effects sliders, mute, reduced motion and flashes, hold to fire and race echo are available from the title or pause menu. Choose **How to play** for Movement, Combat, New enemies and Mastery. Use the arrows or stick to change focus and Enter or A to select.
 
 ## Original Project 2 video and screenshots
 

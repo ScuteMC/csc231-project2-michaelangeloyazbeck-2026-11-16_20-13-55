@@ -50,7 +50,7 @@ namespace VesperTwilightCourier
             }
         }
 
-        public void TakeDamage(int amount, Vector2 sourcePosition)
+        public void TakeDamage(int amount, Vector2 sourcePosition, System.Action onParried = null)
         {
             if (IsInvulnerable || IsDead)
             {
@@ -63,7 +63,13 @@ namespace VesperTwilightCourier
             }
 
             if (playerController && playerController.IsDashing) return;
-            if (TryGetComponent(out ShadowStitch stitch) && stitch.CatchHit()) return;
+            if (TryGetComponent(out ShadowStitch stitch) && stitch.CatchHit())
+            {
+                onParried?.Invoke();
+                return;
+            }
+            // A practice star can be returned without costing health or a shield.
+            if (amount <= 0) return;
 
             if (HasAetherShield)
             {

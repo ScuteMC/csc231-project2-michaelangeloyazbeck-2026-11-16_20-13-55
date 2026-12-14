@@ -101,6 +101,7 @@ namespace VesperTwilightCourier
         public static bool DemoGlideHeld;
         public static bool DemoFlashDown;
         public static bool DemoDashDown;
+        public static bool DemoStampDown;
         public static bool DemoSilkHeld;
 #endif
 
@@ -118,6 +119,44 @@ namespace VesperTwilightCourier
         public bool CanDash => dashReady && !IsDashing && GameManager.Instance && GameManager.Instance.CurrentLevel > 0;
         public void RechargeDash() => dashReady = true;
 
+        public bool IsStamping { get; private set; }
+        bool stampLift;
+
+        void ReadStamp()
+        {
+            if (!GameManager.Instance || GameManager.Instance.CurrentLevel < 1) return;
+            bool pressed = Keyboard.current?.sKey.wasPressedThisFrame == true ||
+                           Keyboard.current?.downArrowKey.wasPressedThisFrame == true ||
+                           Gamepad.current?.dpad.down.wasPressedThisFrame == true ||
+                           Gamepad.current?.leftStick.down.wasPressedThisFrame == true;
+#if UNITY_EDITOR
+            if (DemoInputOverrideActive) { pressed = DemoStampDown; DemoStampDown = false; }
+#endif
+            if (!pressed || isGrounded || IsDashing || IsStamping || knockbackLockTimer > 0) return;
+            if (Silk) Silk.BreakThread();
+            IsStamping = true;
+            stampLift = false;
+            jumpBufferTimer = coyoteTimer = 0;
+            AudioManager.Instance?.PlaySurge();
+        }
+
+        // A stamp can be cancelled with a dash. A direct hit springs the courier
+        // back up, while an ordinary landing only disperses nearby ink.
+        public void FinishStamp(bool rebound)
+        {
+            if (!IsStamping) return;
+            IsStamping = false;
+            Vector2 impact = transform.position;
+            GameManager.Instance.sky?.Ripple(impact, true);
+            foreach (var hit in Physics2D.OverlapCircleAll(impact, 2.65f))
+                if (hit.TryGetComponent(out EnemyProjectile ink)) Destroy(ink.gameObject);
+            if (!rebound) return;
+            stampLift = true;
+            peakFallSpeed = 0;
+            RechargeDash();
+            Bounce(jumpForce * 1.17f);
+        }
+
         private void DashInput()
         {
             if (!GameManager.Instance || GameManager.Instance.CurrentLevel <= 0) return;
@@ -130,6 +169,7 @@ namespace VesperTwilightCourier
             dashBuffer = pressed ? .13f : Mathf.Max(0,dashBuffer-Time.deltaTime);
             if (!CanDash || isGrounded || dashBuffer <= 0 || knockbackLockTimer > 0) return;
             if (Silk && (Silk.Attached || Silk.Flying)) Silk.BreakThread();
+            IsStamping = stampLift = false;
             dashTime=.16f;
             dashBuffer=0;
             dashDirection=FacingDirection;
@@ -196,6 +236,7 @@ namespace VesperTwilightCourier
             }
             HandleSpriteFacing();
             DashInput();
+            ReadStamp();
             if (aetherFlashPressedThisFrame)
             {
                 fireBufferTimer = 0.10f;
@@ -235,6 +276,18 @@ namespace VesperTwilightCourier
 
             CheckGround();
             if(isGrounded) dashReady=true;
+            if (isGrounded && IsStamping) FinishStamp(false);
+            if (isGrounded || rb.linearVelocity.y <= 0) stampLift = false;
+            if (IsStamping)
+            {
+                rb.gravityScale = 0;
+                wasInUpdraftLift = false;
+                SetGlidingState(false);
+                peakFallSpeed = maxFallSpeed;
+                rb.linearVelocity = new Vector2(Mathf.MoveTowards(rb.linearVelocity.x,
+                    horizontalInput * moveSpeed * .55f, 95f * Time.fixedDeltaTime), maxFallSpeed);
+                return;
+            }
             if (IsDashing)
             {
                 dashTime = Mathf.Max(0,dashTime-Time.fixedDeltaTime);
@@ -273,7 +326,7 @@ namespace VesperTwilightCourier
             bool inUpdraft = currentUpdraftSpeed > 0f;
 
             // Variable jump height cut when jump key is released early while ascending
-            if (!jumpHeld && !isGliding && rb.linearVelocity.y > 0f && !inUpdraft && !(Silk && Silk.Flying))
+            if (!jumpHeld && !isGliding && !stampLift && rb.linearVelocity.y > 0f && !inUpdraft && !(Silk && Silk.Flying))
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
             }
@@ -646,6 +699,7 @@ namespace VesperTwilightCourier
 
         public void ApplyKnockback(Vector2 impulse, float lockDuration = 0.2f)
         {
+            IsStamping = stampLift = false;
             if (Silk) Silk.BreakThread();
             knockbackLockTimer = lockDuration;
             SetGlidingState(false);
@@ -654,6 +708,7 @@ namespace VesperTwilightCourier
 
         public void ResetMotionAndTimers()
         {
+            IsStamping = stampLift = false;
             rb.gravityScale = baseGravityScale;
             rb.linearVelocity = Vector2.zero;
             if (Silk) Silk.BreakThread(true);

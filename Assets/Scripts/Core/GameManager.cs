@@ -113,6 +113,7 @@ namespace VesperTwilightCourier
                 sky = Camera.main.gameObject.AddComponent<StarLoom>();
                 playerController.gameObject.AddComponent<ShadowStitch>();
                 if (CurrentLevel >= 0) playerController.EquipSilk(CurrentLevel);
+                if (CurrentLevel > 0) gameObject.AddComponent<RouteEncounters>().Build(this);
             }
 
             CollectibleShard[] shardsInScene = Object.FindObjectsByType<CollectibleShard>(FindObjectsSortMode.None);

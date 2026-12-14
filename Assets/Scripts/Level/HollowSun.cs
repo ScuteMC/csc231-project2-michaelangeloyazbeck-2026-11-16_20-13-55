@@ -137,10 +137,18 @@ namespace VesperTwilightCourier
         {
             string action = LastThread ? "RIDE THE VENT  ·  DASH THROUGH GOLD WITH X / B" :
                 volley.Active ? $"{volley.Name}  ·  {volley.Hint}" :
+                Phase == 3 && Remaining == 2 ? "SHOOT THE SEALS OR PARRY THE PINK STAR" :
                 Remaining > 0 ? "SHOOT THE BLUE SEALS" :
                 core.enabled ? Phase == 3 ? "GLIDE IN THE VENT  ·  SHOOT THE HEART" : "FIRE AT THE BLUE HEART" :
                 Phase == 3 ? "RIDE THE CENTRAL VENT  ·  WAIT FOR BLUE" : "WATCH HER EYES  ·  WAIT FOR BLUE";
             UIManager.Instance?.UpdateBossHud(true,Health,Life,Remaining,Phase == 1 ? 1 : 2,Phase,action);
+        }
+
+        internal void ReturnStar()
+        {
+            if (!Fighting || Phase != 3 || Remaining == 0) return;
+            // The ray watches the right seal. If it is already open, break the left one.
+            StrikeLock(locks[1].gameObject.activeSelf ? 1 : 0);
         }
 
         bool StrikeLock(int index)

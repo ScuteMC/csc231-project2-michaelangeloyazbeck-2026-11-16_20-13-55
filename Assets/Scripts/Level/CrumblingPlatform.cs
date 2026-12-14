@@ -73,6 +73,14 @@ namespace VesperTwilightCourier
         private IEnumerator CrumbleCycleRoutine()
         {
             isTriggered = true;
+            // Shorter footing on the paper shelves and, finally, the glass steps.
+            // Keep the authored delay for Noctis and for stand-alone test scenes.
+            float duration = shakeDuration * (Campaign.FindLevel(gameObject.scene.name) switch
+            {
+                1 => .90f,
+                2 => .80f,
+                _ => 1f
+            });
 
             if (debrisParticles != null)
             {
@@ -80,10 +88,10 @@ namespace VesperTwilightCourier
             }
 
             float elapsed = 0f;
-            while (elapsed < shakeDuration)
+            while (elapsed < duration)
             {
                 elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, shakeDuration));
+                float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration));
                 float shakeX = Mathf.Sin(elapsed * 72f) * shakeAmplitude * (0.4f + 0.6f * t);
                 float shakeY = Mathf.Cos(elapsed * 55f) * shakeAmplitude * 0.35f;
                 visualTransform.localPosition = restVisualLocalPos + new Vector3(shakeX, shakeY, 0f);

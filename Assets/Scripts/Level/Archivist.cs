@@ -99,9 +99,9 @@ namespace VesperTwilightCourier
             AudioManager.Instance?.PlayWarning();
             if(next==0 || next==2)
             {
-                Hud(next==0 ? "INK STAMP   ·   MOVE" : "SPILLED INK   ·   KEEP LOW THEN JUMP");
                 if(next==0)
                 {
+                    Hud("INK STAMP   ·   MOVE");
                     for(int i=-Phase;i<=Phase;i++)
                     {
                         float lane=x+5*i;
@@ -112,7 +112,12 @@ namespace VesperTwilightCourier
                 }
                 else
                 {
+                    // The second phase stamps the old lane between the two sweeps.
+                    Hud(Phase == 2 ? "SPILLED INK  ·  STEP ASIDE THEN JUMP" : "SPILLED INK  ·  KEEP LOW THEN JUMP");
                     rays.Add(new SunRay(transform,white,(Vector2)transform.position+Vector2.up*3.5f,new Vector2(26,2),.94f,22));
+                    if (Phase == 2)
+                        rays.Add(new SunRay(transform, white, (Vector2)transform.position + new Vector2(x,6),
+                            new Vector2(2.95f,13), 1.36f, 25));
                     rays.Add(new SunRay(transform,white,(Vector2)transform.position+Vector2.up*.64f,new Vector2(26,1.22f),1.89f,22));
                     rest=2.35f;
                 }
@@ -202,7 +207,7 @@ namespace VesperTwilightCourier
             {
                 if(open<0)
                 {
-                    open=Phase==1 ? 1.95f : 1.58f;
+                    open=Phase==1 ? 1.95f : 1.50f;
                     receiver.enabled=key.enabled=true;
                     AudioManager.Instance?.PlayCollect();
                     Hud("FIRE AT THE BLUE KEY");

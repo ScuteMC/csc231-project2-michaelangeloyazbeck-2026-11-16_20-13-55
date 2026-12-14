@@ -9,7 +9,7 @@ public static partial class LevelBuilder
         if (!Application.isBatchMode) throw new System.InvalidOperationException("Run from Unity batch mode.");
         foreach (string name in new[] { "Archive", "Crown", "Custodian", "Vespera", "Ledger", "Choir",
             "Vault", "Zenith", "Cantor", "FirstCourier", "NightPost", "Postmark", "Loom", "Noctis",
-            "Chain", "Oath", "Home", "Reply" })
+            "Chain", "Oath", "Home", "Reply", "Bookmite", "StormRay" })
             if (!Resources.Load<Texture2D>("Visions/"+name))
                 throw new System.Exception("Missing illustration " + name);
         foreach (string name in new[] { "Tideglass", "AboveTheBells", "Escapement", "BlackMeridian", "Aerie", "Cistern",

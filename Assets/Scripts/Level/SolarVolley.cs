@@ -248,8 +248,8 @@ namespace VesperTwilightCourier
                     break;
                 case 2:
                     Name = "COUNTERPOINT";
-                    Hint = "LEAVE THE MARK THEN GLIDE";
-                    Echo(0);
+                    Hint = "DODGE TWO MARKS THEN GLIDE";
+                    Echo(0); Echo(.42f);
                     Clasp(.51f,.78f);
                     break;
                 case 3 when !lift:
@@ -265,8 +265,10 @@ namespace VesperTwilightCourier
                     break;
                 case 3 when variation == 1:
                     Name = "BLACK MERIDIAN";
-                    Hint = "RISE THEN DASH THROUGH";
+                    Hint = "RISE  ·  DASH AWAY FROM THE MARK";
                     Passage(side,4.65f,9.1f,1.74f);
+                    // Mark the takeoff lane before the gap reaches the central vent.
+                    Echo(.85f);
                     break;
                 default:
                     Name = "EXTINCTION";

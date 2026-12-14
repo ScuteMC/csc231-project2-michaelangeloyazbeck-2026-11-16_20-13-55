@@ -42,6 +42,10 @@ internal static partial class Project3RouteProbe
     private static bool AllLevels => Environment.GetCommandLineArgs().Contains("-fullCampaign") || Vigil;
     private static bool Vigil => Environment.GetCommandLineArgs().Contains("-vigil");
     private static bool WithLetters => Environment.GetCommandLineArgs().Contains("-withLetters");
+    private static readonly bool CounterRoute = Environment.GetCommandLineArgs().Contains("-counterRoute");
+    private static Bookmite[] books;
+    private static StormRay[] rays;
+    private static bool frozeInk;
     private static float nextShot;
     private static float stalled;
     private static float previousX;
@@ -118,7 +122,14 @@ internal static partial class Project3RouteProbe
                 .Select(child => child.GetComponent<BoxCollider2D>()).OrderBy(roof => roof.bounds.min.x).ToArray();
             locks = route.GetComponentsInChildren<PrismLock>();
             owl = route.GetComponentInChildren<Archivist>();
-            seen = new int[20];
+            seen = new int[24];
+            frozeInk = false;
+            books = UnityEngine.Object.FindObjectsByType<Bookmite>().OrderBy(b => b.transform.position.x).ToArray();
+            rays = UnityEngine.Object.FindObjectsByType<StormRay>().OrderBy(r => r.transform.position.x).ToArray();
+            if (books.Length != (currentLevel == 1 ? 5 : currentLevel == 2 ? 3 : 0) ||
+                rays.Length != (currentLevel == 2 ? 6 : 0))
+                throw new Exception("Unexpected enemy count in " + Campaign.Title(currentLevel));
+            Debug.Log($"ENCOUNTERS level {currentLevel + 1} books={books.Length} rays={rays.Length}");
             reading = -1;
             jumpUntil = 0;
             guards = route.GetComponentsInChildren<SealKeeper>();
@@ -152,6 +163,12 @@ internal static partial class Project3RouteProbe
                 throw new Exception("Missing final lantern in " + Campaign.Title(currentLevel));
             if (WithLetters && Letters.Recovered(currentLevel) < 3)
                 throw new Exception($"Letters missed on route {currentLevel} mask={Letters.Mask}");
+            if (CounterRoute && currentLevel == 1 && !books[0].Broken)
+                throw new Exception("Missed the stamp lesson");
+            if (CounterRoute && currentLevel == 1 && !frozeInk)
+                throw new Exception("Missed the stamp in both flooding stacks");
+            if (CounterRoute && currentLevel == 2 && (!rays[0].Returned || !rays[^1].Returned))
+                throw new Exception("Missed a star return at the chapel or the arena");
             if (currentLevel == 2)
             {
                 if (sun.Health!=0 || sun.exit.activeSelf || sun.beacon.isLockedByBoss) throw new Exception("Finale incomplete");
@@ -219,6 +236,12 @@ internal static partial class Project3RouteProbe
                 Shot(7,owl && owl.Fighting && owl.Health==11,"Run_Key");
                 Shot(8,owl && owl.Fighting && owl.Health==5,"Run_Owl");
                 Shot(9,x>566,"Run_Ledger");
+                Shot(10,x>52,"Run_Bookmite");
+                Shot(12,player.IsStamping,"Run_Dive");
+                Shot(13,books[0].Broken && pos.y>5,"Run_Bounce");
+                Shot(14,owl && owl.Fighting && UIManager.Instance.bossStateText.text.Contains("STEP ASIDE"),"Run_StampLanes");
+                Shot(15,x>146 && x<150 && pos.y<10,"Run_StampHint");
+                Shot(16,frozeInk,"Run_HeldInk");
             }
             else
             {
@@ -240,6 +263,12 @@ internal static partial class Project3RouteProbe
                 Shot(15,x>754,"Run_Dawn");
                 Shot(16,sun && sun.Fighting && sun.Health==1 && Mathf.Abs(sun.HeartPosition.x-743.55f)<.08f,"Run_Door");
                 Shot(17,sun && sun.Health==0 && x>749,"Run_Rescue");
+                Shot(18,sun && sun.AttackName=="BLACK MERIDIAN" && sun.WarningTime is >.24f and <.32f,"Run_Meridian");
+                Shot(19,sun && sun.AttackName=="COUNTERPOINT" && sun.WarningTime is >.14f and <.24f,"Run_Counterpoint");
+                Shot(20,rays[0].Outbound,"Run_Star");
+                Shot(21,rays[^1].Outbound,"Run_StarSeal");
+                Shot(22,x>112 && x<115,"Run_Watcher");
+                Shot(23,x>413 && x<418,"Run_Crossing");
             }
         }
         if (visuals)
@@ -351,6 +380,7 @@ internal static partial class Project3RouteProbe
             report = elapsed + 2;
         }
         if(elapsed>460) throw new Exception("Driver stalled");
+        if (CounterRoute && DriveCounters(player, pos, elapsed)) return;
         if (owl && owl.Fighting)
         {
             float lane=550+Mathf.Sin(elapsed*1.76f)*7;
@@ -484,6 +514,21 @@ internal static partial class Project3RouteProbe
         float px=pos.x;
         float py=pos.y;
         int dirX=1;
+        if (currentLevel==2 && px>=640 && px<679)
+        {
+            // Silence the bell before it can knock the courier back in the timed sprint.
+            if(px<648 && elapsed>=nextShot && player.FacingDirection>0)
+            {
+                PlayerController.DemoFlashDown=true;
+                nextShot=elapsed+.32f;
+            }
+            if(!player.IsGrounded && player.CanDash && player.FacingDirection>0 &&
+                ((px>654 && px<659 && py>25.55f) || (px>666 && px<671 && py>26)))
+            {
+                PlayerController.DemoDashDown=true;
+                Debug.Log($"SPRINT {elapsed:F2} at {pos}");
+            }
+        }
         bool stack1=currentLevel==1 && px>108 && px<168;
         bool stack2=currentLevel==1 && px>355 && px<433;
         bool stack3=currentLevel==2 && px>330 && px<349;
@@ -557,6 +602,64 @@ internal static partial class Project3RouteProbe
             }
             break;
         }
+    }
+
+    // Exercise the new actions on the ordinary route, using input and game state only.
+    private static bool DriveCounters(PlayerController player, Vector3 pos, float elapsed)
+    {
+        if (currentLevel == 1 && !books[0].Broken && pos.x is > 51 and < 63)
+        {
+            float dx = books[0].transform.position.x - pos.x;
+            if (dx < 4.3f && player.IsGrounded) PlayerController.DemoJumpDown = true;
+            PlayerController.DemoJumpHeld = true;
+            if (dx < 1.05f && pos.y > books[0].Floor + 1.65f && !player.IsStamping)
+            {
+                PlayerController.DemoStampDown = true;
+                Debug.Log($"STAMP input at {pos} t={elapsed:F2}");
+            }
+            return true;
+        }
+        if (currentLevel == 1)
+        {
+            foreach (var mite in books)
+            {
+                if (!mite.Flood || !mite.Flood.Running) continue;
+                if (mite.Broken)
+                {
+                    if (!frozeInk && mite.Flood.InkFrozen)
+                    {
+                        Debug.Log($"INK HELD at {pos} with {mite.Flood.SecondsLeft:F2}s left");
+                        frozeInk = true;
+                    }
+                    continue;
+                }
+                float dx = mite.transform.position.x - pos.x;
+                float height = pos.y - mite.Floor;
+                if (dx < -.1f || dx > 8 || height < 1.4f || height > 7 || player.IsGrounded) continue;
+                // Carry the glide across the gap, then drop onto the moving book.
+                PlayerController.DemoGlideHeld = PlayerController.DemoJumpHeld = true;
+                if (dx < 1.35f && !player.IsStamping)
+                {
+                    PlayerController.DemoStampDown = true;
+                    Debug.Log($"FLOOD STAMP at {pos} over {mite.transform.position}");
+                }
+                return true;
+            }
+        }
+        if (currentLevel != 2) return false;
+        var watcher = rays[0];
+        if (sun.Fighting && sun.Phase == 3 && sun.Remaining > 0)
+            watcher = rays[^1];
+        else if (pos.x < 112 || pos.x > 116) return false;
+        if (watcher.Returned) return false;
+        PlayerController.DemoMoveX = 0;
+        PlayerController.DemoGlideHeld = PlayerController.DemoJumpHeld = false;
+        if (watcher.Outbound && Vector2.Distance(watcher.StarPosition, pos + Vector3.up * .82f) < 2.4f)
+        {
+            player.GetComponent<ShadowStitch>().Weave();
+            Debug.Log($"RETURN input at {pos} t={elapsed:F2} seals={sun.Remaining}");
+        }
+        return true;
     }
 
     private static void Finish(int result)

@@ -13,7 +13,8 @@ namespace VesperTwilightCourier
         public StormRelay drain;
         public bool Running { get; private set; }
         public float SecondsLeft => Mathf.Max(0,duration-age);
-        float age, grace, chase;
+        float age, grace, chase, frozen;
+        public bool InkFrozen => Running && frozen > 0;
         bool cleared;
         Transform front;
         Text clock;
@@ -57,6 +58,24 @@ namespace VesperTwilightCourier
 
         void OnDestroy() { if (flow) Destroy(flow); }
 
+        public void FreezeInk()
+        {
+            if (!Running || horizontal) return;
+            frozen = 1.5f;
+            lastTick = 0;
+            ShowFreeze();
+        }
+
+        void ShowFreeze()
+        {
+            // Negative ticks distinguish tenths of frozen time from full race seconds.
+            int tenths = Mathf.CeilToInt(frozen * 10);
+            if (lastTick == -tenths) return;
+            lastTick = -tenths;
+            clock.color = Ice;
+            clock.text = $"INK HELD  ·  {tenths / 10}.{tenths % 10} s";
+        }
+
         void SetClock(int second)
         {
             if(lastTick==second) return;
@@ -97,6 +116,7 @@ namespace VesperTwilightCourier
                 if(d<0 || p.x>=finishX || p.y<transform.position.y-2 || (drain && drain.IsCharged)) return;
                 Running=true;
                 age=0;
+                frozen=0;
                 lastTick=-1;
                 grace=0;
                 chase=-7;
@@ -106,8 +126,11 @@ namespace VesperTwilightCourier
             }
             if(p.x>=finishX || (drain && drain.IsCharged)) {StopRace(true); return;}
             if(d < -1f || p.y<transform.position.y-6f) {StopRace(false); return;}
-            age+=Time.deltaTime;
-            SetClock(Mathf.CeilToInt(SecondsLeft));
+            float held = Mathf.Min(frozen, Time.deltaTime);
+            frozen -= held;
+            age += Time.deltaTime - held;
+            if (InkFrozen) ShowFreeze();
+            else SetClock(Mathf.CeilToInt(SecondsLeft));
             float fraction=age/duration;
             float edge=Mathf.Lerp(-7,horizontal ? finishX-transform.position.x : rise,horizontal ? fraction : fraction*fraction);
             // The leading edge stays within sight, but never gains on a stationary runner

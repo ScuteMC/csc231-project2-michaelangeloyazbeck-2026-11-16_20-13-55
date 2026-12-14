@@ -100,10 +100,10 @@ namespace VesperTwilightCourier
 
             if(dashCaption)
             {
-                dashCaption.text=movement.CanDash ? "X / B   DASH" : movement.IsDashing ? "DASHING" : "LAND TO FILL";
+                dashCaption.text=movement.IsStamping ? "STAMP" : movement.CanDash ? "X / B   DASH" : movement.IsDashing ? "DASHING" : "LAND TO FILL";
                 dashCaption.color=movement.CanDash ? Color.white : EclipseArt.Gold;
             }
-            if (movement.IsDashing) wake = .21f;
+            if (movement.IsDashing || movement.IsStamping) wake = .21f;
             else wake = Mathf.Max(0,wake-dt);
             bool guard = active>0 || echo>0;
             for (int i = 0; i < stitches.Length; i++)
@@ -115,9 +115,10 @@ namespace VesperTwilightCourier
                     float side = i%2 == 0 ? 1 : -1;
                     float line = i/2f;
                     thread.enabled = true;
-                    thread.transform.localPosition = new Vector3(-movement.FacingDirection*line*.38f,
-                        .82f + side*(.18f + .19f*Mathf.Sin(line*.66f + Time.time*33)),0);
-                    thread.transform.localRotation = Quaternion.Euler(0,0,side*8*Mathf.Sin(line+Time.time*26));
+                    float offset = side*(.18f + .19f*Mathf.Sin(line*.66f + Time.time*33));
+                    thread.transform.localPosition = movement.IsStamping ? new Vector3(offset, .6f+line*.36f, 0) :
+                        new Vector3(-movement.FacingDirection*line*.38f, .82f + offset, 0);
+                    thread.transform.localRotation = Quaternion.Euler(0,0,(movement.IsStamping ? 90 : 0)+side*8*Mathf.Sin(line+Time.time*26));
                     var hue = Color.Lerp(EclipseArt.Ice,EclipseArt.Gold,line/7.5f);
                     hue.a = tDash*(1-line*.11f);
                     thread.color = hue;

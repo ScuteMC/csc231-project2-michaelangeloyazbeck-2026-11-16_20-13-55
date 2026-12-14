@@ -163,6 +163,69 @@ internal static class MenuProbe
         if (filename != null) PlaytestCapture.Frame("Menu_" + filename);
     }
 
+    // These isolated input checks stage a landing and a stationary parry.
+    // Project3RouteProbe separately traverses both levels from their starts.
+    static IEnumerator StampChecks()
+    {
+        var player = Game.playerController;
+        Game.playerHealth.TeleportTo(new Vector3(5,5));
+        yield return Wait(3);
+        yield return Tap(Key.S);
+        Require(player.IsStamping, "Keyboard stamp");
+        yield return Tap(Key.X);
+        Require(player.IsDashing && !player.IsStamping, "Cancel the stamp with a dash");
+
+        var mite = UnityEngine.Object.FindObjectsByType<Bookmite>().Single(m => m.Floor == 4);
+        var pool = UnityEngine.Object.FindObjectsByType<Undertow>().Single(p => p.transform.position.x < 200);
+        Game.playerHealth.TeleportTo(mite.transform.position + Vector3.up * 4.25f);
+        yield return Wait(3);
+        Require(pool.Running && !pool.InkFrozen, "Reached a rising stack");
+        int ammo = Game.LightningAmmo;
+        yield return Press(GamepadButton.DpadDown);
+        Require(player.IsStamping, "D-pad stamp");
+        for (int i = 0; i < 20 && !mite.Broken; ++i) yield return null;
+        Require(mite.Broken && pool.InkFrozen && !player.IsStamping && player.CanDash &&
+            player.GetComponent<Rigidbody2D>().linearVelocity.y > 0 && Game.LightningAmmo > ammo, "Stamp rewards");
+        float left = pool.SecondsLeft;
+        yield return Wait(23);
+        Check(GameState.Playing, "FrozenInk");
+        Require(pool.SecondsLeft == left, "Ink stopped during stamp reward");
+        Game.TogglePause();
+        yield return Wait(12);
+        Require(pool.InkFrozen && pool.SecondsLeft == left, "Pause preserved the freeze");
+        Game.ResumeGame();
+        yield return Wait(81);
+        Require(!pool.InkFrozen && pool.Running && pool.SecondsLeft < left, "Ink resumed");
+        Debug.Log("STAMP AND INK CHECKS PASSED");
+    }
+
+    static IEnumerator StarChecks()
+    {
+        var ray = UnityEngine.Object.FindObjectsByType<StormRay>().OrderBy(r => r.transform.position.x).First();
+        Game.playerHealth.TeleportTo(new Vector3(113,3.7f));
+        int hp = Game.playerHealth.CurrentHealth;
+        for (int i = 0; i < 150 && !ray.Outbound; ++i) yield return null;
+        Require(ray.Outbound, "First star visible");
+        for (int i = 0; i < 90 && ray.Outbound; ++i) yield return null;
+        Require(Game.playerHealth.CurrentHealth == hp && !ray.Returned, "First star is harmless");
+        for (int i = 0; i < 240; ++i)
+        {
+            if (ray.Outbound && Vector2.Distance(ray.StarPosition, Game.playerController.Silk.Grip) < 2.4f) break;
+            yield return null;
+        }
+        Require(ray.Outbound && Vector2.Distance(ray.StarPosition, Game.playerController.Silk.Grip) < 2.4f,
+            "Second star arrived");
+        int bolts = Game.LightningAmmo;
+        yield return Press(GamepadButton.North);
+        // Parry hit-stop runs on real time. Count game seconds for the return flight.
+        float deadline = Game.ElapsedTime + 1.2f;
+        while (!ray.Returned && Game.ElapsedTime < deadline) yield return null;
+        Debug.Log($"RETURN RESULT hp={Game.playerHealth.CurrentHealth}/{hp} bolts={Game.LightningAmmo}/{bolts} returned={ray.Returned}");
+        Require(ray.Returned && Game.playerHealth.CurrentHealth == hp && Game.LightningAmmo == bolts + 2,
+            "Gamepad Y star return");
+        Debug.Log("STORM RAY CHECKS PASSED");
+    }
+
     static IEnumerator Scenario()
     {
         yield return Wait(22);
@@ -220,6 +283,12 @@ internal static class MenuProbe
         yield return Tap(Key.RightArrow);
         yield return Tap(Key.Enter);
         Check(GameState.Tutorial, "Combat");
+        yield return Tap(Key.RightArrow);
+        yield return Tap(Key.Enter);
+        Check(GameState.Tutorial, "New enemies");
+        Require(View.tutorialPanel.GetComponentsInChildren<Text>().Any(t => t.text == "Bookmite") &&
+                View.tutorialPanel.GetComponentsInChildren<Text>().Any(t => t.text == "Storm Ray"),
+            "Stamp and star return guide");
         yield return Tap(Key.Escape);
         Check(GameState.Paused);
         Game.OpenSettings();
@@ -258,12 +327,14 @@ internal static class MenuProbe
         yield return Wait(20);
         Check(GameState.Playing);
         Require(Game.CurrentLevel == 1, "Level two entered");
+        yield return StampChecks();
         Game.CompleteLevel();
         yield return Wait();
         Check(GameState.Victory, "Win2");
         Game.ContinueCampaign();
         yield return Wait(20);
         Check(GameState.Playing);
+        yield return StarChecks();
         Game.CompleteLevel();
         yield return Wait();
         Check(GameState.Victory, "Win3");
