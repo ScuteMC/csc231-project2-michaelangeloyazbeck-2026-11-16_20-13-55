@@ -8,9 +8,9 @@ The December 14 version remains at [99e0461](https://github.com/ScuteMC/csc231-p
 
 ### Browser build status
 
-The Windows package is playable. A hosted WebGL build and an itch.io link remain outstanding. Unity's [free plan](https://docs.unity.com/en-us/devops/pricing/free-plan) is a possible route once the [Dashboard](https://cloud.unity.com/) is signed in and the organization shows unused free build time with no paid overages.
+Unity Build Automation completed WebGL build 1 on December 15 with Unity `6000.5.1f1` on Windows Micro. The build used a Unity Version Control snapshot of [e6fbf40](https://github.com/ScuteMC/csc231-project2-michaelangeloyazbeck-2026-11-16_20-13-55/commit/e6fbf40ecdd13b9ab47925b3ea57421e6cb40366) with the Unity Cloud project link added. The source is on the [final difficulty branch](https://github.com/ScuteMC/csc231-project2-michaelangeloyazbeck-2026-11-16_20-13-55/tree/codex/final-difficulty). The December 14 snapshot remains on GitHub's `main` branch.
 
-For a one-time cloud build, use the [public Git repository](https://github.com/ScuteMC/csc231-project2-michaelangeloyazbeck-2026-11-16_20-13-55) and branch `codex/final-difficulty`. Keep Git LFS enabled. Use the repository root, Unity `6000.5.1f1`, WebGL, a standard Windows builder and manual triggering. The branch enables [decompression fallback](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/PlayerSettings.WebGL-decompressionFallback.html) in Player Settings so a cloud build uses it even when the custom editor menu is skipped. Check that the [itch.io ZIP](https://itch.io/docs/creators/html5) opens directly to `index.html` and its supporting folders.
+The [release packaging script](Tools/web/package.py) places the [16:9 launcher](Tools/web/index.html) at the ZIP root. It checks the Unity loader, WebAssembly module, data, framework and streaming font license before replacing an earlier upload package.
 
 ## Evidence against the brief
 
@@ -24,7 +24,7 @@ For a one-time cloud build, use the [public Git repository](https://github.com/S
 | Saved progression and level select | Completion unlocks the next card. The level picker shows locked, open and completed routes. Normal games save to PlayerPrefs. Checkpoint locations are for the current attempt. Practice and the Vigil have separate rules. |
 | Navigation and settings | Title, guide, story, HUD, pause, victory, defeat, journal and settings. Pause gives resume, restart, level select and exit. Victory offers replay and level select, plus continue where applicable. Defeat offers a retry. Music and effects are independent. See [MenuProbe](Assets/Editor/MenuProbe.cs) for the input and scene transition checks. |
 | Existing repository and daily pushes | The local origin/main reflog records pushes every day from December 10 through 14, Beirut time. The previous recorded push was November 26. Earlier coverage of the two-week assignment cannot be inferred from these five days. |
-| Browser release | **Open.** The required itch.io game must launch in a browser. A Windows download cannot satisfy this requirement. The installed editor lacks Web Build Support. No working itch.io URL has been verified. |
+| Browser release | Unity Cloud produced the WebGL player. The repackaged player launched in Chrome and reached Noctis Reach during local testing. See [release checks](PLAYTEST_NOTES.md) for the scope of testing. |
 
 ## Explain the implementation
 
@@ -41,5 +41,5 @@ Use the game and code together. Trace each example before describing it in your 
 ## Remaining grading checks
 
 - Observe a new player without coaching. Record active play time, falls and retries for each stage. A scripted driver knows the coordinates and cannot establish first-time pacing.
-- Build with Unity 6000.5.1f1 Web Build Support using **Vesper → Build itch.io Web ZIP**. Upload the archive as a browser game. Test the hosted page signed out, start Level 1, clear it, refresh and verify that Level 2 is still open. Check sound after the first click, pause, retry, fullscreen and the ending. Provide the repository and playable URL together, including access details if restricted.
+- Check that clearing the first route and reloading the hosted game keeps Level 2 open. Test sound after the first click, pause, retry, fullscreen and the ending. Provide the repository and playable URL together.
 - The brief allows AI help and reserves ideas, level design and decisions for the student. The original character and first level predate this expansion. Codex contributed substantial Project 3 design decisions, layouts, story, code, artwork direction, music and automated testing. Document the division accurately and check how the instructor will assess delegated design. A walkthrough cannot establish personal authorship.

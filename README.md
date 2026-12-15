@@ -14,7 +14,7 @@ A 2D Gothic action-platformer for **Unity 6000.5.1f1** (URP 2D, Unity Input Syst
 | **2 · Floodgate Archive** | Dash through glass, climb above the rising ink and double back along the upper galleries to drain each stack. Open the ledger by taking the brass key from the Archivist. |
 | **3 · Eclipse Crown** | Chain dashes in a tailwind, silence the winged bells and outrun two eclipses. At the summit, find out why the first courier never returned. |
 
-Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. The title's **Play** button opens level select. The campaign saves each level completion automatically and unlocks the next route. The pause menu has settings, resume, restart, level select, and quit. The older gallery and gameplay demonstration at the end are from Project 2.
+Choose **Play → Noctis Reach** to start. Each completed delivery saves automatically and unlocks the next route. Press **P** to pause, read the guide, adjust settings, restart or return to level select. Open **Letters** for clues about the nine missing envelopes. For the editor, open `Assets/Scenes/SampleScene.unity` and press Play. The older gallery and video at the end are from Project 2.
 
 On Windows the first launch uses borderless fullscreen. Use **F11**, **Alt+Enter**, or **Settings → Fullscreen** to switch to a resizable window or back. Your choice is saved.
 
@@ -195,8 +195,10 @@ A deep design synthesis in [`GAME_DESIGN_RULES.md`](GAME_DESIGN_RULES.md) docume
 ## Builds and itch.io release
 
 - **Windows**. Choose **Vesper → Build Windows Standalone Player**. The executable and its support files go in `Builds/Project3Windows`.
-- **Browser**. Add **Web Build Support** to Unity 6000.5.1f1 in Unity Hub. Choose **Vesper → Build itch.io Web ZIP** to create `Builds/VesperTwilightCourier-WebGL.zip`. This includes `index.html` at the archive root and all three campaign scenes.
-- **itch.io**. Create an HTML Game, upload the WebGL ZIP, and mark the file for browser play. For restricted access, use itch.io's password option and verify the link in a signed-out browser before sharing it. [itch.io HTML5 upload guide](https://itch.io/docs/creators/html5) · [Project access controls](https://itch.io/docs/creators/access-control)
+- To build locally, install **Web Build Support** for Unity 6000.5.1f1. Choose **Vesper → Build itch.io Web ZIP** for the standard Unity player.
+- For the cloud build, copy the current `Assets`, `Packages` and `ProjectSettings` with Git LFS files fetched into the linked Unity Version Control workspace. Check in the snapshot, then run **Vesper WebGL** manually. GitHub pushes do not update this snapshot. All three scenes are enabled in campaign order. The project uses Unity's decompression fallback.
+- To apply the [responsive launcher](Tools/web/index.html) to the downloaded WebGL ZIP, run `python Tools/web/package.py "path/to/downloaded-build.zip"` with Python 3.9 or later. The [packager](Tools/web/package.py) keeps the Unity player files and streaming assets, verifies their checksums and the font license, and writes `Builds/VesperTwilightCourier-WebGL.zip`. Supply a different source path from the destination.
+- On itch.io, select **HTML**, upload the resulting ZIP, mark it for browser play and choose **Click to launch in fullscreen**. Verify access in a signed-out browser. [HTML5 upload guide](https://itch.io/docs/creators/html5) · [Project access controls](https://itch.io/docs/creators/access-control)
 
 ---
 

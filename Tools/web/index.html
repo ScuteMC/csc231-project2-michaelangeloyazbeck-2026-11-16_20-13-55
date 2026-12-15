@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vesper: Twilight Courier</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #060a15;
+      color: #fff6dc;
+      font-family: Georgia, "Times New Roman", serif;
+      --gold: #ffd077;
+    }
+    body { margin: 0; height: 100vh; height: 100dvh; display: grid; place-items: center; overflow: hidden; }
+    main {
+      position: relative;
+      width: min(100vw, 177.77778vh);
+      width: min(100vw, 177.77778dvh);
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
+    }
+    canvas { display: block; width: 100%; height: 100%; outline: none; }
+    canvas:fullscreen { width: 100vw; height: 100vh; object-fit: contain; background: #060a15; }
+    #loading {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0b1023f2, #0b102374 40%, transparent 62%),
+                  #10182d url("NightPost.png") center / cover;
+      font-size: 1.55vw;
+      font-size: 1.55cqw;
+    }
+    section { position: absolute; width: 43%; left: 3%; top: 50%; transform: translateY(-50%); text-align: center; }
+    h1 { margin: 0; line-height: 1; font-weight: 400; font-size: 5.55em; letter-spacing: .025em; }
+    h2 { margin: .55em 0 1.8em; font-size: 1.15em; letter-spacing: .23em; color: var(--gold); }
+    .rule { display: flex; align-items: center; gap: .8em; width: 78%; margin: auto; color: var(--gold); }
+    .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+    progress:not([hidden]) { display: block; margin: 2em auto .8em; width: 78%; height: .36em; border: 0; background: #303d5b; }
+    progress::-webkit-progress-bar { background: #303d5b; }
+    progress::-webkit-progress-value { background: var(--gold); }
+    progress::-moz-progress-bar { background: var(--gold); }
+    #message { display: block; margin: .6em auto; max-width: 90%; line-height: 1.35; }
+    button { font: inherit; color: inherit; background: #263354; border: 1px solid var(--gold); padding: .45em 1.6em; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Vesper: Twilight Courier"></canvas>
+    <div id="loading">
+      <section>
+        <h1>VESPER</h1>
+        <h2>TWILIGHT COURIER</h2>
+        <div class="rule" aria-hidden="true">✦</div>
+        <progress id="bar" aria-label="Game download" value="0" max="1"></progress>
+        <span id="message" role="status">Opening the night post…</span>
+        <button id="retry" hidden>Try again</button>
+        <noscript>Enable JavaScript to play.</noscript>
+      </section>
+    </div>
+  </main>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("loading");
+    const bar = document.getElementById("bar");
+    const message = document.getElementById("message");
+    const retry = document.getElementById("retry");
+    const player = __UNITY_FILES__;
+    retry.onclick = () => location.reload();
+    canvas.oncontextmenu = event => event.preventDefault();
+    function failed(reason) {
+      console.error(reason);
+      loading.hidden = false;
+      bar.hidden = true;
+      retry.hidden = false;
+      message.textContent = /webgl|graphics context/i.test(String(reason))
+        ? "The game needs WebGL 2. Check your browser’s graphics acceleration and reload."
+        : "The game couldn’t load. Check your connection and try again.";
+    }
+    const loader = document.createElement("script");
+    loader.src = player.loader;
+    loader.onerror = () => failed("Could not download the Unity loader.");
+    loader.onload = async () => {
+      try {
+        await createUnityInstance(canvas, {
+          ...player.config,
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.25),
+          showBanner: (text, kind) => kind === "error" ? failed(text) : console.warn(text)
+        }, value => {
+          if (!retry.hidden) return;
+          bar.value = value;
+          message.textContent = value >= .9 ? "Lighting the lanterns…" :
+            "Loading Noctis Reach  ·  " + Math.floor(value * 100) + "%";
+        });
+        if (!retry.hidden) return;
+        loading.hidden = true;
+        canvas.focus({preventScroll: true});
+      } catch (error) {
+        failed(error);
+      }
+    };
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>

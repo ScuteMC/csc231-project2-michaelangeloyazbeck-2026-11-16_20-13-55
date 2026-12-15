@@ -1,5 +1,13 @@
 # Playtest Notes — Vesper: Twilight Courier
 
+## WebGL release · December 15, 2026
+
+Unity Cloud built revision `e6fbf40` with the project linked to Unity Version Control. The 85,776,058-byte download matched Unity’s checksum. The [itch.io packager](Tools/web/package.py) verified the player file checksums and retained the Crimson Text license. All three Brotli streams decoded successfully. The upload contains seven files, including the launcher at the ZIP root.
+
+The upload ZIP was served over loopback to Chrome without extracting it. The title, level select, opening story and Noctis Reach rendered. A fresh save showed Levels 2 and 3 locked. Movement, pause, resume and collecting the first shard worked. The HUD changed from 0/45 to 1/45. Chrome logged a warning about the optional URP upscaling shader and messages about audio metadata while sounds loaded. No JavaScript errors appeared in this test.
+
+Separate launcher fixtures tested 800 × 600, 1240 × 510 and 640 × 360 windows, plus recovery UI for a missing loader. ZIP fixtures covered flat and nested Unity exports, missing WebAssembly, invalid paths and preservation of the last good package.
+
 ## Stamp and Star · December 15, 2026
 
 The standard run used a fresh test save and the original moves. It crossed all 18 lanterns in order, unlocked the three routes, defeated all bosses and ended with the golden dash. The second run started in the Archive, used the stamp dive during a flood and returned stars in the Wind Chapel and the final arena. These Unity Play Mode runs used a scripted player with knowledge of the map at 50 simulated frames per second.
