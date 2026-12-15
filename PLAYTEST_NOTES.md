@@ -1,8 +1,32 @@
 # Playtest Notes — Vesper: Twilight Courier
 
+## Public release and download recovery · December 15, 2026
+
+The [public profile](https://scurtle.itch.io/) listed [Vesper](https://scurtle.itch.io/vesper-twilight-courier) with **Play in browser** in a signed-out session. The link led to **Run game** without a password, login or payment prompt. The browser version is `VesperTwilightCourier-WebGL-Resume.zip` (88,457,725 bytes). The earlier file is hidden on itch.io.
+
+### Live itch.io check
+
+The signed-out player reconnected at 51% and advanced to 52% without a reload. The first download took about eight and a half minutes on this connection. All three prologue pages displayed. Level 1 was available, with the two later levels locked. In Noctis Reach the player moved right, collected two shards, paused, resumed, jumped and defeated an enemy with a bolt. The HUD showed 2/45 shards and the bolt count dropped from 5 to 4. Restarting returned the player to the opening checkpoint with 0/45.
+
+The test browser declined fullscreen inside the embed. The launcher showed its temporary fallback, and the player could still return to the level, move and collect a shard. The audio context resumed after input. The browser logged an optional URP upscaling shader warning. This check covered the start of the game. The full campaign runs below used Unity Play Mode.
+
+### Download and display tests
+
+On the first release, network errors interrupted the 77 MB game data request and forced the entire file to restart.
+
+The revised ZIP contains 88 files. Its 74 data pieces and 9 WebAssembly pieces matched their SHA-256 hashes. Reassembling both streams reproduced the original Unity files byte for byte. The framework, loader, launcher art and font license were unchanged.
+
+A local test server returned HTTP 503 once for one piece and four times for another. Chrome retried the first automatically and displayed **Resume download** for the second. The request log showed only those two pieces were fetched more than once. After resuming, the title, level picker, story and Noctis Reach rendered successfully.
+
+A second test used the final ZIP. The server sent a piece containing incorrect bytes, a truncated WebAssembly piece and four HTTP 503 responses for a third piece. The browser fetched those pieces 2, 2 and 5 times respectively. Every other request ran once. The game reached the title and the movement, combat and enemy guides opened. Their bindings matched the public instructions.
+
+The final launcher handled two outcomes in local tests. One browser switched the game from 1280 × 720 to 1536 × 960 and back. When desktop Chrome declined fullscreen, the launcher showed a temporary message and the menu remained usable. **Hold to fire** survived a reload in Chrome. These tests used the release player over localhost.
+
+Run `python -B -m unittest discover -s Tools/web` to check the packager with small fixtures. The tests cover split files, hashes, files that require HTTP encoding headers, nested exports and preserving an earlier release when packaging fails.
+
 ## WebGL release · December 15, 2026
 
-Unity Cloud built revision `e6fbf40` with the project linked to Unity Version Control. The 85,776,058-byte download matched Unity’s checksum. The [itch.io packager](Tools/web/package.py) verified the player file checksums and retained the Crimson Text license. All three Brotli streams decoded successfully. The upload contains seven files, including the launcher at the ZIP root.
+Unity Cloud built revision `e6fbf40` with the project linked to Unity Version Control. The 85,776,058-byte download matched Unity’s checksum. The [itch.io packager](Tools/web/package.py) verified the player file checksums and retained the Crimson Text license. All three Brotli streams decoded successfully. The initial upload contained seven files, including the launcher at the ZIP root.
 
 The upload ZIP was served over loopback to Chrome without extracting it. The title, level select, opening story and Noctis Reach rendered. A fresh save showed Levels 2 and 3 locked. Movement, pause, resume and collecting the first shard worked. The HUD changed from 0/45 to 1/45. Chrome logged a warning about the optional URP upscaling shader and messages about audio metadata while sounds loaded. No JavaScript errors appeared in this test.
 

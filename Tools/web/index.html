@@ -41,11 +41,18 @@
     progress::-moz-progress-bar { background: var(--gold); }
     #message { display: block; margin: .6em auto; max-width: 90%; line-height: 1.35; }
     button { font: inherit; color: inherit; background: #263354; border: 1px solid var(--gold); padding: .45em 1.6em; cursor: pointer; }
+    #display-note {
+      position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%);
+      width: max-content; max-width: 88%; padding: .55em .85em;
+      background: #0b1023f5; border: 1px solid #ffd077; text-align: center;
+      font-size: clamp(14px, 1.55cqw, 24px); line-height: 1.35; pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <main>
     <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Vesper: Twilight Courier"></canvas>
+    <div id="display-note" role="status" hidden></div>
     <div id="loading">
       <section>
         <h1>VESPER</h1>
@@ -67,28 +74,116 @@
     const player = __UNITY_FILES__;
     retry.onclick = () => location.reload();
     canvas.oncontextmenu = event => event.preventDefault();
+
+    // Unity calls requestFullscreen without handling its promise. A browser can
+    // decline the request even after a click. Keep the game playable in place.
+    if (canvas.requestFullscreen) {
+      const enter = canvas.requestFullscreen.bind(canvas);
+      const note = document.getElementById("display-note");
+      let pending, clearNote;
+      canvas.requestFullscreen = options => {
+        if (document.fullscreenElement === canvas) return Promise.resolve();
+        if (!pending) {
+          note.hidden = true;
+          pending = enter(options).catch(() => {
+            note.textContent = "Fullscreen unavailable here. Try your browser’s fullscreen control.";
+            note.hidden = false;
+            clearTimeout(clearNote);
+            clearNote = setTimeout(() => { note.hidden = true; }, 6000);
+          }).finally(() => { pending = null; });
+        }
+        return pending;
+      };
+    }
+
     function failed(reason) {
       console.error(reason);
+      if (!retry.hidden) return;
       loading.hidden = false;
       bar.hidden = true;
       retry.hidden = false;
-      message.textContent = /webgl|graphics context/i.test(String(reason))
+      message.textContent = /does not support (graphics API )?["']?WebGL|WebGL (?:2 )?context|graphics context/i.test(String(reason))
         ? "The game needs WebGL 2. Check your browser’s graphics acceleration and reload."
         : "The game couldn’t load. Check your connection and try again.";
     }
-    const loader = document.createElement("script");
-    loader.src = player.loader;
-    loader.onerror = () => failed("Could not download the Unity loader.");
-    loader.onload = async () => {
+
+    // Each part is immutable. A stalled transfer never discards the parts already checked.
+    const groups = Object.entries(player.parts || {});
+    const parts = groups.flatMap(([, chunks]) => chunks);
+    const total = parts.reduce((sum, [, size]) => sum + size, 0);
+    const ready = new Map();
+    let received = 0;
+    function transferProgress() {
+      const fraction = total ? received / total : 0;
+      bar.value = fraction;
+      message.textContent = "Loading Noctis Reach  ·  " + Math.floor(fraction * 100) + "%";
+    }
+    async function download([url, length, hash]) {
+      for (let attempt = 0; ; ++attempt) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 75000);
+        try {
+          const response = await fetch(url, {
+            signal: controller.signal, cache: attempt ? "reload" : "force-cache"
+          });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          const bytes = await response.arrayBuffer();
+          if (bytes.byteLength !== length) throw new Error("Incomplete download");
+          const digest = await crypto.subtle.digest("SHA-256", bytes);
+          const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+          if (hex !== hash) throw new Error("Downloaded data did not match the release");
+          ready.set(url, new Blob([bytes]));
+          received += length;
+          transferProgress();
+          return;
+        } catch (error) {
+          if (attempt >= 3) throw error;
+          message.textContent = "Reconnecting…  ·  " + Math.floor(received * 100 / total) + "% saved";
+          await new Promise(resolve => setTimeout(resolve, 750 * (2 ** attempt)));
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+    }
+    async function start() {
+      retry.hidden = true;
+      bar.hidden = false;
+      transferProgress();
+      const queue = parts.filter(([url]) => !ready.has(url));
+      let interrupted = false;
+      async function worker() {
+        while (!interrupted && queue.length) {
+          try { await download(queue.shift()); }
+          catch (error) { interrupted = true; console.warn(error); }
+        }
+      }
+      await Promise.all(Array.from({length: Math.min(4, queue.length)}, worker));
+      if (interrupted) {
+        message.textContent = "Download paused. Check your connection, then pick up where you left off.";
+        retry.textContent = "Resume download";
+        retry.onclick = start;
+        retry.hidden = false;
+        return;
+      }
+      retry.textContent = "Try again";
+      retry.onclick = () => location.reload();
+      const config = {...player.config};
+      const urls = [];
       try {
+        for (const [key, chunks] of groups) {
+          const blob = new Blob(chunks.map(([url]) => ready.get(url)), {type: "application/octet-stream"});
+          config[key] = URL.createObjectURL(blob);
+          urls.push(config[key]);
+        }
+        ready.clear();
         await createUnityInstance(canvas, {
-          ...player.config,
+          ...config,
           devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.25),
           showBanner: (text, kind) => kind === "error" ? failed(text) : console.warn(text)
         }, value => {
           if (!retry.hidden) return;
-          bar.value = value;
-          message.textContent = value >= .9 ? "Lighting the lanterns…" :
+          bar.value = total ? 1 : value;
+          message.textContent = bar.value >= .9 ? "Lighting the lanterns…" :
             "Loading Noctis Reach  ·  " + Math.floor(value * 100) + "%";
         });
         if (!retry.hidden) return;
@@ -96,8 +191,14 @@
         canvas.focus({preventScroll: true});
       } catch (error) {
         failed(error);
+      } finally {
+        for (const url of urls) URL.revokeObjectURL(url);
       }
-    };
+    }
+    const loader = document.createElement("script");
+    loader.src = player.loader;
+    loader.onerror = () => failed("Could not download the Unity loader.");
+    loader.onload = () => start().catch(failed);
     document.body.appendChild(loader);
   </script>
 </body>

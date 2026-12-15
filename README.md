@@ -1,5 +1,9 @@
 # Vesper: Twilight Courier · CSC 231 Project 3
 
+**[Play Vesper on itch.io](https://scurtle.itch.io/vesper-twilight-courier)** · [Scurtle’s creator profile](https://scurtle.itch.io/)
+
+Choose **Run game** in a desktop browser. The first load transfers about 84 MB. If your connection drops, keep the tab open and choose **Resume download** when it appears. No account, password or payment is required. Use **Settings → Reduce motion and flashes** before playing if needed.
+
 A 2D Gothic action-platformer for **Unity 6000.5.1f1** (URP 2D, Unity Input System, uGUI). Project 3 expands the original Project 2 level into a three-level campaign.
 
 ![Vesper carries the final letter over Noctis Reach](Screenshots/NightPost/title.png)
@@ -197,7 +201,7 @@ A deep design synthesis in [`GAME_DESIGN_RULES.md`](GAME_DESIGN_RULES.md) docume
 - **Windows**. Choose **Vesper → Build Windows Standalone Player**. The executable and its support files go in `Builds/Project3Windows`.
 - To build locally, install **Web Build Support** for Unity 6000.5.1f1. Choose **Vesper → Build itch.io Web ZIP** for the standard Unity player.
 - For the cloud build, copy the current `Assets`, `Packages` and `ProjectSettings` with Git LFS files fetched into the linked Unity Version Control workspace. Check in the snapshot, then run **Vesper WebGL** manually. GitHub pushes do not update this snapshot. All three scenes are enabled in campaign order. The project uses Unity's decompression fallback.
-- To apply the [responsive launcher](Tools/web/index.html) to the downloaded WebGL ZIP, run `python Tools/web/package.py "path/to/downloaded-build.zip"` with Python 3.9 or later. The [packager](Tools/web/package.py) keeps the Unity player files and streaming assets, verifies their checksums and the font license, and writes `Builds/VesperTwilightCourier-WebGL.zip`. Supply a different source path from the destination.
+- To apply the [responsive launcher](Tools/web/index.html) to the downloaded WebGL ZIP, run `python Tools/web/package.py "path/to/downloaded-build.zip" Builds/VesperTwilightCourier-WebGL-Resume.zip` with Python 3.9 or later. The [packager](Tools/web/package.py) checks the Unity files and font license, then splits the large data and WebAssembly downloads into 1 MiB pieces. The browser checks each piece against its SHA-256 hash and retries missing pieces before starting Unity. Serve the ZIP contents over HTTPS or localhost so the browser can verify the hashes.
 - On itch.io, select **HTML**, upload the resulting ZIP, mark it for browser play and choose **Click to launch in fullscreen**. Verify access in a signed-out browser. [HTML5 upload guide](https://itch.io/docs/creators/html5) · [Project access controls](https://itch.io/docs/creators/access-control)
 
 ---

@@ -8,6 +8,10 @@ The December 14 version remains at [99e0461](https://github.com/ScuteMC/csc231-p
 
 ### Browser build status
 
+**[Play the WebGL release](https://scurtle.itch.io/vesper-twilight-courier)** · [GitHub source](https://github.com/ScuteMC/csc231-project2-michaelangeloyazbeck-2026-11-16_20-13-55/tree/codex/final-difficulty)
+
+Published December 15, 2026. The [public creator profile](https://scurtle.itch.io/) links to Vesper. Choose **Run game** on a desktop browser. The game is free and requires no sign-in or password.
+
 Unity Build Automation completed WebGL build 1 on December 15 with Unity `6000.5.1f1` on Windows Micro. The build used a Unity Version Control snapshot of [e6fbf40](https://github.com/ScuteMC/csc231-project2-michaelangeloyazbeck-2026-11-16_20-13-55/commit/e6fbf40ecdd13b9ab47925b3ea57421e6cb40366) with the Unity Cloud project link added. The source is on the [final difficulty branch](https://github.com/ScuteMC/csc231-project2-michaelangeloyazbeck-2026-11-16_20-13-55/tree/codex/final-difficulty). The December 14 snapshot remains on GitHub's `main` branch.
 
 The [release packaging script](Tools/web/package.py) places the [16:9 launcher](Tools/web/index.html) at the ZIP root. It checks the Unity loader, WebAssembly module, data, framework and streaming font license before replacing an earlier upload package.
@@ -24,7 +28,7 @@ The [release packaging script](Tools/web/package.py) places the [16:9 launcher](
 | Saved progression and level select | Completion unlocks the next card. The level picker shows locked, open and completed routes. Normal games save to PlayerPrefs. Checkpoint locations are for the current attempt. Practice and the Vigil have separate rules. |
 | Navigation and settings | Title, guide, story, HUD, pause, victory, defeat, journal and settings. Pause gives resume, restart, level select and exit. Victory offers replay and level select, plus continue where applicable. Defeat offers a retry. Music and effects are independent. See [MenuProbe](Assets/Editor/MenuProbe.cs) for the input and scene transition checks. |
 | Existing repository and daily pushes | The local origin/main reflog records pushes every day from December 10 through 14, Beirut time. The previous recorded push was November 26. Earlier coverage of the two-week assignment cannot be inferred from these five days. |
-| Browser release | Unity Cloud produced the WebGL player. The repackaged player launched in Chrome and reached Noctis Reach during local testing. See [release checks](PLAYTEST_NOTES.md) for the scope of testing. |
+| Browser release | The [public itch.io page](https://scurtle.itch.io/vesper-twilight-courier) launches the WebGL player. See [release checks](PLAYTEST_NOTES.md) for the scope of testing. |
 
 ## Explain the implementation
 
@@ -41,5 +45,5 @@ Use the game and code together. Trace each example before describing it in your 
 ## Remaining grading checks
 
 - Observe a new player without coaching. Record active play time, falls and retries for each stage. A scripted driver knows the coordinates and cannot establish first-time pacing.
-- Check that clearing the first route and reloading the hosted game keeps Level 2 open. Test sound after the first click, pause, retry, fullscreen and the ending. Provide the repository and playable URL together.
+- On itch.io, test the Level 2 unlock after clearing the first route and reloading. Confirm audible music and effects, fullscreen on the presentation device, a retry after defeat and the final ending. The [signed-out browser check](PLAYTEST_NOTES.md) covers starting the campaign, movement, combat, pause, resume and restart.
 - The brief allows AI help and reserves ideas, level design and decisions for the student. The original character and first level predate this expansion. Codex contributed substantial Project 3 design decisions, layouts, story, code, artwork direction, music and automated testing. Document the division accurately and check how the instructor will assess delegated design. A walkthrough cannot establish personal authorship.
